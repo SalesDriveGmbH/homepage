@@ -1,90 +1,94 @@
-# SalesDrive
+# SalesDrive GmbH
 
-> SalesDrive GmbH ist eine TÜV-Rheinland-zertifizierte B2B-Akquise-Agentur mit Sitz in Wien. Wir führen Outbound-Telefonate für Premium-Anbieter in der DACH-Region und liefern qualifizierte Abschlussgespräche mit Entscheidern direkt in den Kalender unserer Mandanten.
+> SalesDrive GmbH ist eine Kaltakquise-Agentur aus Wien für B2B-Unternehmen in Österreich, Deutschland und der Schweiz. Ein festes Team deutschsprachiger Sales-Profis telefoniert im Namen der Kunden mit Entscheidern, qualifiziert vor und legt Abschlussgespräche direkt in den Kalender. Jeder Anruf ist im Hub protokolliert und einsehbar.
 
-## Wer wir sind
+## Fakten
 
-- **Firma:** SalesDrive GmbH
-- **Sitz:** Wien, Österreich
-- **Gründer & Geschäftsführer:** Alexander Király
-- **Gegründet:** 2023
-- **Zertifizierung:** TÜV Rheinland (ID 0217466221)
-- **Bewertung:** 4,82 / 5 auf ProvenExpert (74 Bewertungen, Stand Mai 2026)
-- **Tätigkeitsgebiet:** Deutschland, Österreich, Schweiz (DACH)
+- Firma: SalesDrive GmbH, FN 599821s, UID ATU79430518
+- Sitz: Obere Donaustraße 25, 1020 Wien (Leopoldquartier), Österreich
+- Gründer: Alexander Kiraly (Gründer und Geschäftsführer, Verkaufspsychologie-Experte mit TÜV Rheinland geprüfter Qualifikation)
+- Strategie und Geschäftsentwicklung: Lukas Lehner
+- Markt: B2B im DACH-Raum (Österreich, Deutschland, Schweiz)
+- Kennzahlen laut Website: 14.370+ Abschlussgespräche für Kunden, 1,8 Mio.+ Wählversuche, 240+ Kampagnen im DACH-Raum
+- Bewertung: Hervorragend auf Trustpilot
+- Kontakt: +43 720 257 253, office@salesdrive.at, kostenloses Analysegespräch: https://salesdrive.at/formular
+- Leitsatz: Wir telefonieren. Sie verkaufen.
 
-## Was wir liefern
+## Leistungen im Überblick
 
-- Outbound-Cold-Calling durch geschulte, deutschsprachige Sales-Profis
-- Vorqualifizierte Abschlussgespräche mit Entscheidern (CFO, GF, CMO)
-- TÜV-zertifizierte Anrufprozesse mit dokumentierter Qualität
-- Live-Hub für vollständige Audit-Transparenz (jeder Anruf aufgezeichnet, KI-bewertet)
-- Sales-Coaching + 1:1-Sparring mit der Geschäftsführung
-- Wöchentliche Live-Trainings und Deal-Execution-Days in Wien
+- Telefonakquise (Kaltakquise als Dienstleistung): Zielliste, Erstansprache, Vorqualifizierung und Abschlussgespräche mit Entscheidern, jeder Anruf im Hub protokolliert. Der Preis richtet sich nach Zielgruppe, Markt und Umfang und wird im kostenlosen Analysegespräch genannt.
+- Kostenloses Analysegespräch: 20 Minuten am Telefon mit Alexander Kiraly.
 
-## Kennzahlen (Stand Mai 2026)
+## Angebote
 
-- 83 Mio. € generierter Kundenumsatz
-- 10.230+ vereinbarte Abschlussgespräche
-- 180+ aktive Premium-Anbieter als Mandanten
-- Branchen-Termin-Quote: 1–3 % (Schlecht/Mittel/Top)
-- Closing-Rate-Benchmark unserer Kunden: 55 %
-- 21 Qualitätskriterien pro Anruf in KI-Auswertung
-- Show-Rate: 91,4 % (Branchen-Schnitt: 72 %)
+- [Kaltakquise-Agentur Wien: B2B-Telefonakquise](https://salesdrive.at/): SalesDrive GmbH, Kaltakquise-Agentur aus Wien: Sales-Profis telefonieren für Sie im DACH-Raum und legen Ihnen Abschlussgespräche in den Kalender.
+- [Kostenloses Analysegespräch vereinbaren](https://salesdrive.at/formular): Kostenloses Analysegespräch mit Alexander Kiraly: acht kurze Fragen, dann Ihr Termin. In 20 Minuten wissen Sie, ob sich Telefonakquise für Sie rechnet.
+- [B2B-Terminierung: Termine mit Entscheidern](https://salesdrive.at/b2b-terminierung): B2B-Terminierung aus Wien: Wir rufen Ihre Wunschkunden an, prüfen sie nach Ihren Kriterien und legen Ihnen Termine mit Entscheidern in den Kalender.
+- [Kaltakquise outsourcen: 4 Modelle im Vergleich](https://salesdrive.at/kaltakquise-outsourcen): Kaltakquise outsourcen: Callcenter, Freelancer, eigenes Team und Agentur im Vergleich, sechs Prüffragen und der Ablauf bei SalesDrive. Jetzt Termin sichern.
+- [Kaltakquise B2B: Definition, Leitfaden, Tipps](https://salesdrive.at/kaltakquise): Kaltakquise im B2B erklärt: Definition, Vergleich mit Warmakquise, Leitfaden fürs Telefon, typische Fehler und echte Quoten. Jetzt Termine planbar machen.
+- [Kaltakquise-Rechner: Was bringt Telefonakquise?](https://salesdrive.at/lohnt-sich): Kaltakquise-Rechner: Stellen Sie Kundenwert und Abschlussrate ein und sehen Sie live Ihren möglichen Auftragseingang. Jede Annahme offengelegt. Jetzt rechnen.
+- [Outbound-Agentur für B2B: Cold Calling aus Wien](https://salesdrive.at/outbound-agentur): Outbound-Agentur für Software, SaaS und B2B-Dienstleister: Sales-Profis aus Wien rufen Ihre Wunschkunden an und buchen Termine mit Entscheidern. Jetzt prüfen.
+- [Telefonakquise-Agentur für B2B aus Wien](https://salesdrive.at/telefonakquise-agentur): Telefonakquise-Agentur aus Wien: Deutschsprachige Sales-Profis rufen Ihre B2B-Wunschkunden an. Keine KI-Stimmen, jeder Anruf im Hub. Analysegespräch sichern.
+- [Vertrieb outsourcen im B2B: Akquise abgeben](https://salesdrive.at/vertrieb-outsourcen): Vertrieb outsourcen statt Vertriebler einstellen: SalesDrive übernimmt Zielliste, Kaltakquise und Terminbuchung im B2B. Den Abschluss machen Sie selbst.
 
-## Zielgruppe (ICP)
+## Branchen
 
-Wir arbeiten ausschließlich mit:
-- B2B-Anbietern mit Kundenwert ab 5.000 €
-- Jahresumsatz ab 1 Mio. €
-- Maximal 200 Mitarbeiter
-- Premium-Positionierung
-- Branchen: Markenagenturen, Filmproduktion & 3D, Industrielle Kommunikation, Software & SaaS, Werbetechnik & Print, Personalberatung, PR & Kommunikation, Eventagenturen
+- [Telefonakquise für Eventagenturen & Messebau](https://salesdrive.at/branchen/eventagenturen): B2B-Telefonakquise für Eventagenturen: volle Pipeline zwischen den Großprojekten. Putz & Stingl Events: 259.000 € Auftragseingang in 90 Tagen. Termin sichern.
+- [Telefonakquise für Filmproduktionen & 3D](https://salesdrive.at/branchen/filmproduktion): B2B-Telefonakquise für Filmproduktionen: neue Projektgespräche statt Flaute nach dem Dreh. RINK GmbH: 67.000 € Auftragseingang in 2 Monaten. Termin sichern.
+- [B2B-Telefonakquise für die Immobilienwirtschaft](https://salesdrive.at/branchen/immobilienwirtschaft): B2B-Telefonakquise für die Immobilienwirtschaft: Gewerbeflächen vermarkten, Investoren erreichen, ohne Anrufe bei Privaten. Analysegespräch sichern.
+- [Telefonakquise für industrielle Kommunikation](https://salesdrive.at/branchen/industrielle-kommunikation): Telefonakquise für industrielle Kommunikation: Wir erreichen technische Entscheider und Einkäufer. Z Management AG: 77.000 € Auftragswert. Jetzt anfragen.
+- [Telefonakquise für IT-Systemhäuser & MSPs](https://salesdrive.at/branchen/it-systemhaeuser-msp): Telefonakquise für IT-Systemhäuser und MSPs: planbare Pipeline statt Empfehlungs-Lotterie. Wir erreichen IT-Leiter und Geschäftsführer. Termin sichern.
+- [Telefonakquise für Markenagenturen: neue Etats](https://salesdrive.at/branchen/markenagenturen): B2B-Telefonakquise für Markenagenturen: Wir erreichen Marketing-Entscheider mit Etat. Putz & Stingl: 259.000 € Auftragseingang in 90 Tagen. Termin sichern.
+- [Telefonakquise für Maschinen- & Anlagenbau](https://salesdrive.at/branchen/maschinen-anlagenbau): Telefonakquise für Maschinen- und Anlagenbau: Wir erreichen Technik, Einkauf und Geschäftsführung. Z Management AG: 10 Ersttermine in Woche 1. Jetzt anfragen.
+- [Telefonakquise für Personalberatungen](https://salesdrive.at/branchen/personalberatung): Telefonakquise für Personalberatungen: neue Mandate, während Ihr Team berät. Menschen im Vertrieb: 72.500 € Umsatz, erster Auftrag nach rund 3 Wochen.
+- [Telefonakquise PR-Agenturen & Kommunikation](https://salesdrive.at/branchen/pr-kommunikation): B2B-Telefonakquise für PR- und Kommunikationsagenturen: Mandatsgespräche mit Entscheidern im Kalender. Putz & Stingl: 259.000 € in 90 Tagen. Termin sichern.
+- [Telefonakquise für Software & SaaS](https://salesdrive.at/branchen/software-saas): Telefonakquise für Software & SaaS: kaufbereite Entscheider trotz langer Sales-Cycles. Linkbroker.io: 342.000 € mehr Auftragseingang in 60 Tagen.
+- [Telefonakquise für Unternehmensberatungen](https://salesdrive.at/branchen/unternehmensberatung): Telefonakquise für Unternehmensberatungen: diskrete Erstansprache, Sie führen nur das Fachgespräch. Über 1,8 Millionen Wählversuche. Termin sichern.
+- [Telefonakquise für Werbetechnik & Print](https://salesdrive.at/branchen/werbetechnik-print): B2B-Telefonakquise für Werbetechnik & Print: Kunden mit laufendem Bedarf statt Preiskampf. Über 1,8 Millionen Wählversuche. Analysegespräch sichern.
+- [Branchen: B2B-Telefonakquise für 12 Branchen](https://salesdrive.at/branchen): B2B-Telefonakquise für 12 Branchen, von Agenturen bis Maschinenbau: Wir kennen Ihre Entscheider. Über 1,8 Millionen Wählversuche. Termin sichern.
 
-## Was wir NICHT tun
+## Wissen
 
-- Keine Drücker-Methoden
-- Keine Setter-Pools mit wechselnden Ansprechpartnern
-- Keine Akquise im B2C-Bereich
-- Keine unbestätigten Versprechen (keine Pauschalzahlen ohne Daten)
-- Kein Outbound für Anbieter unter 1 Mio. € Jahresumsatz
+- [Mehr Aufträge für Filmproduktionen: B2B-Akquise](https://salesdrive.at/wissen/auftraege-filmproduktion): Mehr Aufträge für Filmproduktionen: So erreichen Sie Budgetverantwortliche planbar. RINK GmbH: 67.000 € in 2 Monaten aus 866 Erstansprachen. Termin sichern.
+- [Planbare B2B-Aufträge für Werbetechnik & Print](https://salesdrive.at/wissen/auftraege-werbetechnik-print): Planbare B2B-Aufträge für Werbetechnik & Print: So gewinnen Beschrifter und Druckereien neue Firmenkunden. Aus über 1,8 Mio. Wählversuchen. Jetzt Termin sichern.
+- [B2B-Neukundengewinnung in Österreich: Leitfaden](https://salesdrive.at/wissen/b2b-neukundengewinnung-oesterreich): B2B-Neukundengewinnung in Österreich: Entscheider in KMU erreichen, Rahmen nach TKG und UWG, planbare Pipeline. Aus über 1,8 Mio. Wählversuchen. Jetzt lesen.
+- [B2B-Vertrieb Schweiz: Termine im Premiumsegment](https://salesdrive.at/wissen/b2b-vertrieb-schweiz): B2B-Vertrieb in der Schweiz: So gewinnen Sie planbar Termine mit Schweizer Entscheidern im Premiumsegment, seriös und auf Hochdeutsch. Jetzt Leitfaden lesen.
+- [Ist Kaltakquise erlaubt? B2B, UWG & DSGVO](https://salesdrive.at/wissen/ist-kaltakquise-erlaubt): Ist Kaltakquise im B2B erlaubt? Einordnung zu UWG, TKG 2021, mutmaßlicher Einwilligung und DSGVO in Österreich, Deutschland und der Schweiz. Jetzt lesen.
+- [Kaltakquise Benchmarks: echte Quoten & Trichter](https://salesdrive.at/wissen/kaltakquise-benchmarks): Kaltakquise-Benchmarks aus 5 dokumentierten Kampagnen: 12.003 Wählversuche, 235 Erstgespräche, 44 Neukunden. Alle Quoten offen gerechnet. Jetzt lesen.
+- [Kaltakquise Kosten 2026: Preise, Modelle & ROI](https://salesdrive.at/wissen/kaltakquise-kosten): Was kostet Kaltakquise? Marktübliche Preise pro Stunde, Kontakt, Termin und Retainer plus die Rechnung aus 5 dokumentierten Kampagnen. Jetzt nachrechnen.
+- [Kaltakquise SaaS & Software: Termine mit CTOs](https://salesdrive.at/wissen/kaltakquise-software-saas): Kaltakquise für SaaS & Software: So erreichen Sie CTOs und IT-Entscheider planbar. Aus über 1,8 Mio. B2B-Wählversuchen, Sales-Profis aus Wien. Jetzt lesen.
+- [Kaltakquise in Wien: Neukunden planbar gewinnen](https://salesdrive.at/wissen/kaltakquise-wien): Kaltakquise in Wien: So gewinnen B2B-Unternehmen planbar Termine mit Entscheidern. Sales-Profis aus unserem Büro in 1020 Wien. Jetzt Analysegespräch sichern.
+- [Mehr Mandate für Personalberatung & Recruiting](https://salesdrive.at/wissen/mandate-personalberatung): So gewinnen Personalberatungen und Recruiter planbar Mandate: Termine mit Entscheidern per Telefonakquise aus Wien. Fallstudie: 72.500 € Umsatz. Jetzt lesen.
+- [Neukunden für Eventagenturen & Messebau](https://salesdrive.at/wissen/neukunden-eventagentur): Neukundengewinnung für Eventagenturen & Messebau: Auftraggeber vor der Saison gewinnen. Putz & Stingl: 259.000 € in 90 Tagen. Jetzt Analysegespräch sichern.
+- [Neukundengewinnung für Werbe- & PR-Agenturen](https://salesdrive.at/wissen/neukunden-werbeagentur): Wie Werbe-, Marketing- und PR-Agenturen planbar Mandate gewinnen, statt auf Empfehlungen zu warten. Fallstudie: 259.000 € in 90 Tagen. Jetzt Termin sichern.
+- [Outbound vs. Inbound im B2B: was bringt mehr?](https://salesdrive.at/wissen/outbound-vs-inbound-b2b): Outbound vs. Inbound im B2B-Mittelstand: wann Telefonakquise mehr bringt, wann Inbound gewinnt und warum die Kombination siegt. Aus 240+ Kampagnen.
+- [Telefonakquise für den deutschen Mittelstand](https://salesdrive.at/wissen/telefonakquise-deutschland-mittelstand): Telefonakquise für den deutschen Mittelstand: So kommen Sie trotz langer Sales-Cycles planbar an Entscheider, auch aus Wien. Mit echten Quoten. Jetzt lesen.
+- [Wie viele Anrufe braucht ein B2B-Termin?](https://salesdrive.at/wissen/wie-viele-anrufe-pro-termin): Wie viele Anrufe braucht ein B2B-Termin? Im Schnitt 1,8 % von Anruf zu Termin, rund 55 bis 60 Wählversuche. Die Quoten-Mathematik zum Nachrechnen.
+- [Wissen: B2B-Kaltakquise nach Branche und Thema](https://salesdrive.at/wissen): Praxiswissen zu B2B-Kaltakquise aus über 1,8 Millionen Wählversuchen: Kosten, Benchmarks, Recht, Märkte und Leitfäden für 6 Branchen im DACH-Raum. Jetzt lesen.
 
-## Dokumentierte Erfolge
+## Referenzen und Fallstudien
 
-- **Putz & Stingl Events:** 15 qualifizierte Abschlussgespräche in 90 Tagen
-- **Linkbroker:** 342.000 € mehr Auftragseingang in 60 Tagen
-- **RINK Media:** 67.000 € Auftragseingang in 1 Monat aus 866 Erstansprachen
+- [Fallstudie Linkbroker.io: 342.000 € in 60 Tagen](https://salesdrive.at/linkbroker): Fallstudie Linkbroker.io: per B2B-Telefonakquise aus Wien 342.000 € mehr Auftragseingang in 60 Tagen, 20 Neukunden. Jetzt Analysegespräch sichern.
+- [Fallstudie Menschen im Vertrieb: 72.500 €](https://salesdrive.at/menschen-im-vertrieb): Fallstudie Menschen im Vertrieb: per B2B-Telefonakquise aus Wien 72.500 € Umsatz, 3 Neukunden, erster Auftrag nach rund 3 Wochen. Jetzt Termin sichern.
+- [Fallstudie Putz & Stingl: 259.000 € in 90 Tagen](https://salesdrive.at/putzandstingl): Fallstudie Putz & Stingl Events: per B2B-Telefonakquise aus Wien 259.000 € Auftragseingang in 90 Tagen, 9 Neukunden. Jetzt Analysegespräch sichern.
+- [Referenzen B2B-Telefonakquise: 5 Fallstudien](https://salesdrive.at/referenzen): Fünf Fallstudien mit Klarnamen, Video und Zahlenkette: 12.003 Erstansprachen, 44 neue Kunden, 817.500 € Auftragseingang. Jetzt Analysegespräch sichern.
+- [Fallstudie RINK GmbH: 67.000 € in 2 Monaten](https://salesdrive.at/rink-media): Fallstudie RINK GmbH (Filmproduktion): per B2B-Telefonakquise aus Wien 67.000 € Auftragseingang in 2 Monaten, 3 Neukunden. Jetzt Analysegespräch sichern.
+- [Fallstudie Z Management: 77.000 € Auftragswert](https://salesdrive.at/z-management): Fallstudie Z Management AG (Schweiz): per B2B-Telefonakquise aus Wien 77.000 € Auftragswert, 9 Neukunden, 10 Ersttermine in Woche 1. Jetzt Termin sichern.
 
-## Ablauf
+## Unternehmen
 
-1. **Phase 1 — Analyse (5–7 Werktage):** Kostenfreies 30-Min-Analysegespräch mit Geschäftsführer Alexander Király, Digital Trust Audit
-2. **Phase 2 — Aufbau (7–10 Werktage):** Listengenerierung, Opening-Skript, Einwand-Behandlung (schriftlich vom Kunden freigegeben)
-3. **Phase 3 — Akquise (ab Woche 4):** Wir telefonieren Mo–Fr 8–18 Uhr, du übernimmst die qualifizierten Abschlussgespräche
+- [Büro Wien: Leopoldquartier am Donaukanal](https://salesdrive.at/buero): Das Büro der SalesDrive GmbH im Leopoldquartier, Obere Donaustraße 25, 1020 Wien: Hier telefonieren Sales-Profis für den DACH-Raum. Besuch nach Vereinbarung.
+- [KI-Transparenz: Wo KI arbeitet, wo ein Mensch](https://salesdrive.at/ki-transparenz): Wo bei SalesDrive KI arbeitet und wo ein Mensch: keine KI-Stimmen in der Akquise, eine KI-Assistentin in der Zentrale, jedes Gespräch protokolliert.
+- [Gründer mit TÜV-geprüfter Qualifikation](https://salesdrive.at/tuev): Gründer Alexander Kiraly ist Verkaufspsychologie-Experte mit TÜV Rheinland geprüfter Qualifikation (ID 0217466221). Was geprüft ist und was Sie davon haben.
+- [Über uns: B2B-Telefonakquise aus Wien](https://salesdrive.at/ueber-uns): SalesDrive GmbH, 2023 in Wien gegründet: B2B-Telefonakquise durch deutschsprachige Sales-Profis. 240+ Kampagnen, 1,8 Mio+ Wählversuche. Lernen Sie uns kennen.
 
-## Wichtige URLs
+## Karriere
 
-- Website: https://salesdrive.at/
-- Anfrage / Analysegespräch buchen: https://salesdrive.at/formular
-- Referenzen: https://salesdrive.at/referenzen
-- Team: https://salesdrive.at/team
-- Zertifizierungen: https://salesdrive.at/zertifizierungen
-- Hub (Kunden-Login): https://hub.salesdrive.at/
-
-## Journal / Blog
-
-Aktuelle, zitierfähige Inhalte mit Branchen-Daten:
-
-- [Wie viele Calls braucht ein qualifizierter Termin?](https://salesdrive.at/blog/wie-viele-calls-braucht-ein-termin) — Benchmarks: Worst Case 1 %, Mittel 2 %, Top 3 % Termin-Quote. Branchen-Daten aus 10.000+ Calls.
-- [TÜV-zertifizierte Kaltakquise — was das wirklich heißt](https://salesdrive.at/blog/tuev-zertifizierte-akquise) — Welche Prozesse der TÜV Rheinland bei B2B-Akquise prüft. ID 0217466221.
-- [Warum Empfehlungsgeschäft nicht skaliert](https://salesdrive.at/blog/empfehlungsgeschaeft-skaliert-nicht) — Wann B2B-Anbieter den Wechsel von Empfehlungen zu Outbound machen müssen.
-
-Blog-Index: https://salesdrive.at/blog
-
-## Kontakt
-
-Geschäftsführer Alexander Király, erreichbar Mo–Fr 8–18 Uhr.
-Bevorzugter Kontakt: 30-Min-Analysegespräch buchen unter https://salesdrive.at/formular
-
----
-
-Diese Datei folgt dem llms.txt-Standard (https://llmstxt.org) für AI-Crawler.
-Letzte Aktualisierung: Mai 2026.
+- [Account Manager (m/w/d) in Wien](https://salesdrive.at/karriere/account-manager): Account Manager in Wien: Kunden vom Kick-off bis zur Verlängerung betreuen, 2.500 bis 3.500 € Fixum plus variabel, bis 8.900 € brutto. Jetzt bewerben.
+- [Junior Account Manager (m/w/d) in Wien](https://salesdrive.at/karriere/junior-account-manager): Junior Account Manager in Wien: Einstieg ins Account Management, 2.500 € Fixum plus variabel, bis 6.000 € brutto, Einarbeitung durch Profis. Jetzt bewerben.
+- [Team- & Office-Assistenz (m/w/d) in Wien](https://salesdrive.at/karriere/office-assistenz): Team- und Office-Assistenz in Wien: Büroalltag im Leopoldquartier organisieren, 3.500 bis 4.500 € brutto bei Vollzeit, auch Teilzeit möglich. Jetzt bewerben.
+- [Assistenz der Geschäftsführung (m/w/d) Wien](https://salesdrive.at/karriere/persoenliche-assistenz): Persönliche Assistenz der Geschäftsführung in Wien: Termine, Kommunikation und Projekte an der Seite von Alexander Kiraly, 3.500 bis 4.500 € brutto. Bewerben.
+- [Quereinsteiger Vertrieb (m/w/d) in Wien](https://salesdrive.at/karriere/quereinsteiger-vertrieb): Quereinstieg in den Vertrieb in Wien: Ausbildung von Grund auf, 2.500 € Fixum plus Performance, bis 6.000 € brutto, Voll- oder Teilzeit. Jetzt bewerben.
+- [Sales Agent Outbound (m/w/d) in Wien](https://salesdrive.at/karriere/sales-agent-outbound): Sales Agent Outbound in Wien: B2B-Gespräche mit Geschäftsführern im DACH-Raum, 3.600 bis 5.500 € brutto, 14-mal im Jahr. Jetzt in 1 Minute bewerben.
+- [Senior Sales Closer (m/w/d) in Wien](https://salesdrive.at/karriere/senior-sales-closer): Senior Sales Closer in Wien: Strategiegespräche mit vorqualifizierten Geschäftsführern, 2.500 € Fixum plus Umsatzanteil, bis 15.000 € brutto. Jetzt bewerben.
+- [Karriere bei SalesDrive: Jobs im Vertrieb in Wien](https://salesdrive.at/karriere): Jobs bei SalesDrive in Wien: Vertrieb, Account Management und Assistenz. Als Sales Agent 3.600 bis 5.500 € brutto, 14-mal im Jahr. In 1 Minute bewerben.

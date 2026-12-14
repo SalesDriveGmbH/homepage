@@ -1,0 +1,79 @@
+/* Logo-Wand #kunden: Raster, das seitlich ausläuft. Markup: pages/_logos.py (LW_HTML), Pause-Knopf: lw.js. */
+.lgx{--lgl:#e7e8ed;--cw:min(124px,calc((100vw - 64px) / 10));--ch:calc(var(--cw) * .74);--pad:calc(var(--ch) * .62);position:relative;margin:clamp(20px,2.4vw,34px) calc(50% - 50vw) 0;padding-block:var(--pad);overflow:hidden}
+/* Zellmaße auf ganze Pixel, damit alle Rasterlinien gleich scharf sind */
+@supports (width:round(down,10.5px,1px)){.lgx{--cw:round(down,min(124px,calc((100vw - 64px) / 10)),1px);--ch:round(calc(var(--cw) * .74),1px);--pad:round(calc(var(--ch) * .62),1px);margin-top:round(clamp(20px,2.4vw,34px),1px)}}
+/* Linien: senkrechte und waagrechte als getrennte Ebenen (eine 2D-Zellkachel verliert in Chromium bei manchen Zellbreiten Linien),
+   mittig auf die Logospalten ausgerichtet; leere Randzellen blenden aus */
+.lgx::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,var(--lgl) 1px,transparent 1px),linear-gradient(180deg,var(--lgl) 1px,transparent 1px);background-size:var(--cw) 100%,100% var(--ch);background-position:calc(50% + var(--cw) / 2) 0,0 var(--pad);--lgf:calc(50% - 5 * var(--cw));-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--lgf)),linear-gradient(270deg,transparent,#000 var(--lgf)),linear-gradient(180deg,transparent,#000 var(--pad),#000 calc(100% - var(--pad)),transparent);-webkit-mask-composite:source-in,source-in;mask-image:linear-gradient(90deg,transparent,#000 var(--lgf)),linear-gradient(270deg,transparent,#000 var(--lgf)),linear-gradient(180deg,transparent,#000 var(--pad),#000 calc(100% - var(--pad)),transparent);mask-composite:intersect}
+/* Unter 1600 px ist wenig Platz neben dem Raster (bei 1440 nur 100 px): Linien schon innerhalb der äußeren Spalte ausblenden (Logos bleiben unmaskiert) */
+@media(max-width:1599px){.lgx::before{--lgf:calc(50% - 4 * var(--cw))}}
+.lgx-l{position:relative;display:grid;grid-template-columns:repeat(10,var(--cw));grid-auto-rows:var(--ch);justify-content:center;margin:0;padding:0;list-style:none}
+.lgx-l li{position:relative;display:grid;place-items:center;min-width:0}
+.lgx-l img{position:relative;z-index:1;display:block;width:calc(var(--p) * var(--cw));max-width:calc(var(--cw) * .79);height:auto}
+.lgx-l .lgx-h img{width:min(calc(var(--cw) * .88),108px);max-width:none}
+/* RINK: gelbes Original auf dunklem Plättchen, wie auf der eigenen Website */
+.lgx-l .lgx-d img{box-sizing:content-box;background:#141519;border-radius:8px;padding:5px}
+@media(hover:hover) and (min-width:835px){
+  .lgx-l li::before{content:"";position:absolute;inset:1px 0 0 1px;background:#f4f9fc;opacity:0;transition:opacity .4s var(--e)}
+  .lgx-l img{transition:transform .5s var(--e2)}
+  .lgx-l li:hover::before{opacity:1}
+  .lgx-l li:hover img{transform:translateY(-3px)}
+}
+.lgx-pw{display:none}
+/* Mobil: vier Zeilen laufen langsam seitlich durch (je Logo eine Transform-Animation, nahtlos ohne Lücke) */
+@media(max-width:834px){
+  .lgx{--cw:124px;--ch:78px;--pad:calc(var(--ch) * .45);margin-top:clamp(20px,5vw,30px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
+  .lgx::before{background-image:linear-gradient(180deg,var(--lgl) 1px,transparent 1px);background-size:100% var(--ch);background-position:0 var(--pad);-webkit-mask-image:linear-gradient(180deg,transparent,#000 var(--pad),#000 calc(100% - var(--pad)),transparent);mask-image:linear-gradient(180deg,transparent,#000 var(--pad),#000 calc(100% - var(--pad)),transparent)}
+  .lgx-l{grid-template-columns:100%;grid-template-rows:repeat(4,var(--ch));justify-content:stretch}
+  /* Zeile 1 und 3 laufen nach links und beginnen mit dem ersten Logo am linken Rand; Zeile 2 und 4 laufen nach rechts */
+  .lgx-l li{--T:64s;grid-column:1;grid-row:var(--r);justify-self:start;width:var(--cw);height:100%;box-shadow:inset -1px 0 0 var(--lgl);will-change:transform;backface-visibility:hidden;animation:lgxm var(--T) linear calc(var(--T) * (var(--c) - 9) / 10) infinite}
+  .lgx-l li:nth-child(n+11){--T:72s;animation-direction:reverse;animation-delay:calc(var(--T) * var(--c) / -10)}
+  .lgx-l li:nth-child(n+21){--T:60s;animation-direction:normal;animation-delay:calc(var(--T) * (var(--c) - 9) / 10)}
+  .lgx-l li:nth-child(n+31){--T:68s;animation-direction:reverse;animation-delay:calc(var(--T) * var(--c) / -10)}
+  .lgx.is-paused .lgx-l li,.lgx:hover .lgx-l li,.lgx:focus-within .lgx-l li{animation-play-state:paused}
+  .lgx-pw:not([hidden]){display:flex;justify-content:center;margin-top:10px}
+  .lgx-p{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 14px;border:1px solid #dfe3ea;border-radius:999px;background:#fff;color:#4b5565;font:600 13px/1 Manrope,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .lgx-p svg{fill:currentColor}
+  .lgx-p .lgx-pp,.lgx-p[aria-pressed="true"] .lgx-pi{display:none}
+  .lgx-p[aria-pressed="true"] .lgx-pp{display:inline}
+  .lgx-p[aria-pressed="true"]{border-color:#3ea8d0;color:#1d6f8f}
+  .lgx-p:focus-visible{outline:2px solid #3ea8d0;outline-offset:2px}
+}
+@keyframes lgxm{from{transform:translate3d(calc(var(--cw) * 9),0,0)}to{transform:translate3d(calc(var(--cw) * -1),0,0)}}
+/* Weniger Bewegung: ruhiges Raster mit vier Spalten (unter 420 px drei), kein Pause-Knopf nötig */
+@media(max-width:834px) and (prefers-reduced-motion:reduce){
+  .lgx{--cw:calc((100vw - 16px) / 4);--ch:clamp(64px,19vw,80px);padding-inline:8px;-webkit-mask-image:none;mask-image:none}
+  .lgx-l{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:var(--ch)}
+  .lgx-l li,.lgx-l li:nth-child(n){grid-column:auto;grid-row:auto;justify-self:stretch;width:auto;animation:none;will-change:auto;transform:none}
+  .lgx-l li:nth-child(4n){box-shadow:none}
+  /* Größe wie am Desktop deckeln: breite 4er-Zellen (bis 834 px) sind nur 80 px hoch, sonst ragen hohe Logos aus der Zelle */
+  .lgx-l img{width:calc(var(--p) * min(var(--cw) * 1.08, 124px));max-width:calc(var(--cw) - 16px)}
+  .lgx-l .lgx-h img{width:min(calc(var(--cw) - 6px),124px)}
+  .lgx-pw:not([hidden]){display:none}
+}
+@media(max-width:420px) and (prefers-reduced-motion:reduce){
+  .lgx{--cw:calc((100vw - 16px) / 3);--ch:clamp(64px,21vw,84px)}
+  .lgx-l{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lgx-l li:nth-child(4n){box-shadow:inset -1px 0 0 var(--lgl)}
+  .lgx-l li:nth-child(3n){box-shadow:none}
+  .lgx-l img{width:calc(var(--p) * var(--cw))}
+  .lgx-l .lgx-h img{width:min(calc(var(--cw) - 8px),112px)}
+}
+/* V99 Handy: mehr Luft zwischen den Logos, weniger Leerraum */
+@media(max-width:834px) and (prefers-reduced-motion:no-preference){
+  .lgx{--cw:156px;--ch:74px;--pad:14px;margin-bottom:0!important}
+  .lgx-l img{width:calc(var(--p) * var(--cw) * .82);max-width:calc(var(--cw) * .62);max-height:calc(var(--ch) * .6);object-fit:contain}
+  .lgx-l .lgx-h img{width:calc(var(--cw) * .62);max-width:none}
+  .lgx-l .lgx-d img{max-height:calc(var(--ch) * .62)}
+}
+/* V99 Laufband: Zeilen über data-r statt nth-child, Abstand je Zeile nach Anzahl Logos */
+@media(max-width:834px) and (prefers-reduced-motion:no-preference){
+  .lgx-l li,.lgx-l li:nth-child(n){animation:lgxn var(--T) linear infinite!important;animation-direction:normal!important;animation-delay:calc(var(--T) * (var(--c) - (var(--n) - 1)) / var(--n))!important}
+  .lgx-l li[data-r="1"]{--T:64s}
+  .lgx-l li[data-r="2"]{--T:72s}
+  .lgx-l li[data-r="3"]{--T:60s}
+  .lgx-l li[data-r="4"]{--T:68s}
+  .lgx-l li[data-r="2"],.lgx-l li[data-r="4"]{animation-direction:reverse!important;animation-delay:calc(var(--T) * var(--c) / var(--n) * -1)!important}
+  .lgx.is-paused .lgx-l li,.lgx:hover .lgx-l li,.lgx:focus-within .lgx-l li{animation-play-state:paused!important}
+}
+@keyframes lgxn{from{transform:translate3d(calc(var(--cw) * (var(--n) - 1)),0,0)}to{transform:translate3d(calc(var(--cw) * -1),0,0)}}

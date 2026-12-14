@@ -1,0 +1,213 @@
+/* ix2.css: Startseite, Runde 11.12.2026 (Vorgabe Lukas): größere, mittige Überschriften wie salesdrive.at,
+   Zeitleiste „Wie schnell die ersten Termine kommen“, Hub im MacBook, Vortrag/Podcast/Messe, wenige Eingangsanimationen.
+   Eingangsanimationen nur mit html.ix2 (setzt ix2.js, nicht bei reduzierter Bewegung). Ohne JS ist alles sichtbar. */
+
+/* ---------- Überschriften: größer, mittig, ausgewogen ---------- */
+section>.wrap>.hd,#stimmen>.wrap.hd{max-width:940px;margin-inline:auto;text-align:center}
+section>.wrap>.hd .t1,#stimmen>.wrap.hd .t1{font-size:clamp(34px,4.1vw,58px);line-height:1.06;letter-spacing:-.04em;text-wrap:balance}
+section>.wrap>.hd .lede{max-width:36em;margin-inline:auto;margin-top:20px;font-size:clamp(17px,1.45vw,21px);line-height:1.45;text-wrap:pretty}
+section>.wrap>.hd .chip+.t1,section>.wrap>.hd .chip+h2{margin-top:18px}
+#stimmen>.wrap.hd .rate{justify-content:center}
+#stimmen>.wrap.hd>h2{max-width:none}
+#warum h3.pnh,#warum .pnx{text-align:center}
+#warum .pnx{max-width:44em;margin-inline:auto}
+#fragen .fq-more{text-align:center}
+#buero .obl{text-align:center}
+#vergleich .hd.center{max-width:940px}
+#vergleich .seg{margin-inline:auto}
+.crw .hd{max-width:940px}
+@media(max-width:640px){
+section>.wrap>.hd .t1,#stimmen>.wrap.hd .t1{font-size:clamp(29px,8.6vw,35px);line-height:1.1}
+section>.wrap>.hd .lede{font-size:17px;margin-top:16px}
+}
+
+/* ---------- Zeitleiste: Wie schnell die ersten Termine kommen ---------- */
+#ergebnisse .mtl{max-width:900px;margin-top:clamp(96px,10vw,140px)}
+#ergebnisse .mtl .t1{font-size:clamp(32px,3.8vw,54px)}
+#ergebnisse .mtl .lede{margin-top:18px}
+.tl4{--bd:rgba(255,255,255,.09);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1120px;margin:clamp(40px,4.6vw,60px) auto 0}
+.tlx{position:relative;height:100%;padding:22px 22px 0;background:linear-gradient(180deg,#10151c,#0b0f14);border-block:1px solid var(--bd);border-right:1px solid var(--bd)}
+.tlc{display:flex;flex-direction:column}
+.tlc .tlx{flex:1}
+.tlc.c1 .tlx{border-left:1px solid var(--bd);border-radius:26px 0 0 26px}
+.tlc.c4 .tlx{border-radius:0 26px 26px 0;background:radial-gradient(80% 60% at 50% 70%,rgba(48,209,128,.12),rgba(48,209,128,0) 70%),linear-gradient(180deg,#10151c,#0b0f14)}
+.tlw{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8d9aa6}
+.tlg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}
+.tlg i{position:relative;height:4px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.tlg i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--cy);transform-origin:0 50%}
+.c4 .tlg i::after{background:#30d180}
+.tls{position:relative;height:200px;margin-top:6px}
+/* Woche 1: verstreute Ersttermine */
+.c1 .tls i{position:absolute;left:var(--x);top:var(--y);width:30px;height:15px;margin-left:-15px;border-radius:5px;background:linear-gradient(180deg,#5cc6ea,#2a95cc);box-shadow:0 0 0 1px rgba(150,220,245,.35),0 0 16px 2px rgba(62,168,208,.55)}
+/* Woche 2 und 3: Pillen */
+.tlp{position:absolute;left:0;top:50%;display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:-.01em;color:#e3f5fc;white-space:nowrap;background:rgba(62,168,208,.16);box-shadow:inset 0 0 0 1px rgba(111,205,240,.42),0 10px 30px -10px rgba(62,168,208,.6);transform:translateY(-50%)}
+.tlp>i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--cy3,#6fcdf0);box-shadow:0 0 10px var(--cy)}
+.tlp svg{flex:none;width:15px;height:15px;fill:none;stroke:#8fd6f1;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.c3 .tlp{top:40%}
+/* Nach rund 3 Wochen: grüne Linie, Punkt, Auftrag */
+.tlln{position:absolute;left:22px;top:calc(22% + 18px);bottom:16px;width:2px;margin-left:-1px;border-radius:2px;background:linear-gradient(180deg,#30d180,rgba(48,209,128,.15));transform-origin:50% 0}
+.tldt{position:absolute;left:22px;bottom:10px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#30d180;box-shadow:0 0 0 4px rgba(48,209,128,.2),0 0 14px rgba(48,209,128,.8)}
+.tlp.g{top:22%;color:#dcfbe9;background:rgba(48,209,128,.17);box-shadow:inset 0 0 0 1px rgba(48,209,128,.5),0 10px 30px -10px rgba(48,209,128,.7)}
+.tlp.g svg{stroke:#5fe3a1}
+.tlk{padding:18px 22px 0}
+.tlk b{display:block;font-size:17px;line-height:1.25;letter-spacing:-.015em;color:#fff;hyphens:manual}
+.tlk span{display:block;margin-top:4px;font-size:14px;color:var(--nt,#a1a8b0)}
+@media(max-width:900px){
+.tl4{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;max-width:640px}
+.tlc .tlx,.tlc.c1 .tlx,.tlc.c4 .tlx{border:1px solid var(--bd);border-radius:20px}
+.tlx{padding:18px 16px 0}
+.tls{height:150px}
+.tlk{padding:12px 4px 0}
+.tlln,.tldt{left:16px}
+}
+@media(max-width:400px){
+.tlp{font-size:13px;padding:8px 11px;gap:6px}
+.c1 .tls i{width:24px;height:12px;margin-left:-12px}
+.tlk b{font-size:16px}
+}
+
+/* ---------- Hub im schwarzen MacBook (wie salesdrive.at) ---------- */
+#hub .mbp{position:relative;max-width:1060px;margin:0 auto;perspective:2600px;perspective-origin:50% 0}
+#hub .mbp::after{content:"";position:absolute;left:4%;right:4%;bottom:-34px;height:50px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(16,24,40,.28),rgba(16,24,40,0));z-index:-1;pointer-events:none}
+#hub .mbp-lid{position:relative;padding:16px 16px 20px;border-radius:24px 24px 6px 6px;background:#16171b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 1px #0b0c0e,0 40px 80px -40px rgba(16,24,40,.45);transform-origin:50% 100%}
+#hub .mbp-cam{position:absolute;z-index:2;top:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#2b2d33;box-shadow:inset 0 0 0 1px #3a3d44}
+#hub .mbp-scr{position:relative;overflow:hidden;border-radius:9px 9px 3px 3px;background:#000}
+#hub .mbp-scr::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 38%)}
+#hub .mbp .hwin{border:0;outline:0;border-radius:0;box-shadow:none;transform:none}
+#hub .mbp-base{position:relative;height:17px;width:114%;margin-left:-7%;border-radius:3px 3px 16px 16px/3px 3px 12px 12px;background:linear-gradient(180deg,#4a4c53 0,#2b2c31 30%,#1c1d21 70%,#121316 100%);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 40px -18px rgba(16,24,40,.5)}
+#hub .mbp-base::before{content:"";position:absolute;top:0;left:50%;width:13%;height:7px;transform:translateX(-50%);border-radius:0 0 10px 10px;background:linear-gradient(180deg,#0f1013,#24252a)}
+#hub .hstage{max-width:1240px}
+#hub .hfl.a{right:-10px;top:-40px}
+#hub .hfl.b{left:-24px;top:auto;bottom:120px}
+#hub .hfl.c{right:-24px;bottom:-30px}
+@media(max-width:1068px){#hub .mbp-lid{padding:11px 11px 14px;border-radius:18px 18px 5px 5px}#hub .mbp-cam{top:4px}#hub .mbp-base{height:13px}}
+
+/* ---------- Vortrag, Podcast, Messe (wie salesdrive.at, rund 12 % kleiner) ---------- */
+#buero .obg{display:block;max-width:1120px;margin-inline:auto}
+.mda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1120px;margin:clamp(44px,5vw,64px) auto 0}
+.mdc{position:relative;display:flex;flex-direction:column;margin:0;border-radius:24px;overflow:hidden;background:#121821;color:#fff;box-shadow:0 0 0 1px rgba(16,24,40,.08),0 30px 60px -36px rgba(16,24,40,.5);isolation:isolate;text-decoration:none}
+.mdb{grid-column:span 2}
+.mdi{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0e13}
+.mdi img,.mdf img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mdpl{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);box-shadow:0 14px 34px -10px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mdpl svg{width:28px;height:28px;fill:#0b0c0e;margin-left:3px}
+.mdv:not(.mdb) .mdpl{width:62px;height:62px;margin:-31px}
+.mdv:not(.mdb) .mdpl svg{width:23px;height:23px}
+.mdt{display:block;padding:16px 22px 19px}
+.mdk{display:flex;align-items:center;gap:9px;font-size:14px;color:#a3acb8}
+.mdk .yt{flex:none;width:19px;height:19px;fill:#a3acb8}
+.mdt b{display:block;margin-top:5px;font-size:clamp(17px,1.45vw,20px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.mdf img{position:absolute;inset:0}
+.mdf{min-height:220px}
+@media(hover:hover){.mdc:hover .mdi img,.mdf:hover img{transform:scale(1.035)}.mdv:hover .mdpl{transform:scale(1.08)}}
+.mdc:focus-visible{outline:3px solid var(--cy2);outline-offset:4px}
+/* Podcast-Karte im Spotify-Stil */
+.mdpod{align-items:center;padding:20px 22px 22px;text-align:center;background:radial-gradient(90% 55% at 50% 0%,rgba(255,255,255,.07),rgba(255,255,255,0)),linear-gradient(180deg,#2b2b2d 0%,#19191b 55%,#121213 100%)}
+.pdh{display:flex;align-self:stretch;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#c9cbd0}
+.pdh>span:first-child{display:inline-flex;align-items:center;gap:9px}
+.pdh svg{width:20px;height:20px}
+.pdc{width:min(46%,200px);aspect-ratio:1/1;height:auto;margin-top:18px;border-radius:10px;object-fit:cover;box-shadow:0 18px 40px -14px rgba(0,0,0,.7)}
+.pdt{margin-top:18px;font-size:clamp(19px,1.6vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.pds{margin-top:5px;font-size:15px;color:#c3c6cc}
+.pdw{display:flex;align-items:center;justify-content:center;gap:3px;height:34px;margin-top:18px}
+.pdw i{width:3.5px;height:var(--h);border-radius:3px;background:#1ed760;transform-origin:50% 50%}
+.pdw i:nth-child(n+11){background:rgba(255,255,255,.55)}
+.pdp{display:flex;align-self:stretch;align-items:center;gap:12px;margin-top:16px;font-size:13px;color:#b6b9bf}
+.pdp small{font-size:inherit;font-variant-numeric:tabular-nums}
+.pdp i{position:relative;flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.pdp em{position:absolute;left:0;top:0;bottom:0;width:36%;border-radius:inherit;background:#fff;transform-origin:0 50%}
+.pdb{display:grid;place-items:center;width:60px;height:60px;margin-top:16px;border-radius:50%;background:#1ed760;box-shadow:0 12px 28px -10px rgba(30,215,96,.7);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.pdb svg{width:24px;height:24px;fill:#000;margin-left:3px}
+.pdn{margin-top:12px;font-size:14px;color:#a9adb4}
+@media(hover:hover){.mdpod:hover .pdb{transform:scale(1.07)}}
+/* Wellenform bewegt sich nur, solange die Karte zu sehen ist */
+@keyframes pdw{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.42)}}
+.mdpod.pdon .pdw i{animation:pdw 1.1s ease-in-out infinite;animation-delay:calc(var(--k) * -83ms)}
+.mdpod.pdon .pdw i:nth-child(3n){animation-duration:.9s}.mdpod.pdon .pdw i:nth-child(3n+1){animation-duration:1.35s}.mdpod.pdon .pdw i:nth-child(4n){animation-duration:1.6s}
+@media(max-width:1068px){.mdpl{width:64px;height:64px;margin:-32px}.mdpl svg{width:24px;height:24px}}
+@media(max-width:860px){
+.mda{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mdb,.mdpod,.mdv{grid-column:span 2}
+.mdf{min-height:0;aspect-ratio:4/3}
+.mda .mdv:not(.mdb){order:5}
+}
+@media(max-width:640px){
+.mdc{border-radius:20px}
+.mda{gap:14px}
+.mdt{padding:14px 16px 16px}
+.mdpl,.mdv:not(.mdb) .mdpl{width:58px;height:58px;margin:-29px}
+.mdpl svg,.mdv:not(.mdb) .mdpl svg{width:22px;height:22px}
+.mdpod{padding:18px 18px 20px}
+.mdf{border-radius:18px}
+}
+
+/* ---------- Eingangsanimationen (nur mit html.ix2) ---------- */
+.ix2 .tl4 .tlg i::after{transform:scaleX(0);transition:transform .5s cubic-bezier(.3,.7,.2,1);transition-delay:calc(var(--c) * .55s + var(--i, 0) * 80ms)}
+.ix2 .tl4 .tlg i:nth-child(2){--i:1}.ix2 .tl4 .tlg i:nth-child(3){--i:2}.ix2 .tl4 .tlg i:nth-child(4){--i:3}.ix2 .tl4 .tlg i:nth-child(5){--i:4}
+.ix2 .tl4.in .tlg i::after{transform:none}
+.ix2 .tl4 .c1 .tls i{opacity:0;transform:scale(.3);transition:opacity .35s ease,transform .6s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(.25s + var(--k) * 70ms)}
+.ix2 .tl4.in .c1 .tls i{opacity:1;transform:none}
+.ix2 .tl4 .tlp{opacity:0;transform:translate(-22px,-50%);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--c) * .55s + .35s)}
+.ix2 .tl4.in .tlp{opacity:1;transform:translateY(-50%)}
+.ix2 .tl4 .c4 .tlp{transition-delay:calc(3 * .55s + 1.05s)}
+.ix2 .tl4 .tlln{transform:scaleY(0);transition:transform .9s cubic-bezier(.3,.7,.2,1) calc(3 * .55s + .3s)}
+.ix2 .tl4.in .tlln{transform:none}
+.ix2 .tl4 .tldt{opacity:0;transform:scale(.2);transition:opacity .3s ease calc(3 * .55s + 1.05s),transform .5s cubic-bezier(.34,1.56,.64,1) calc(3 * .55s + 1.05s)}
+.ix2 .tl4.in .tldt{opacity:1;transform:none}
+.ix2 .tl4 .tlk{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--c) * .55s + .5s)}
+.ix2 .tl4.in .tlk{opacity:1;transform:none}
+/* MacBook kommt aus dem Hintergrund, Bildschirm immer 16:10 (Vorgabe Lukas 13.12.2026) */
+#hub .mbp{perspective:none}
+#hub .mbp-scr{aspect-ratio:16/10;container-type:size}
+#hub .mbp-scr>.hwin{position:absolute;left:0;top:0;width:1168px;min-height:730px;height:730px;transform-origin:0 0;transform:scale(var(--mbk,1))}
+.ix2 #hub .mbp{opacity:0;transform:translateY(70px) scale(.78);filter:blur(6px);transition:opacity 1.1s ease,transform 1.6s cubic-bezier(.16,1,.3,1),filter 1.2s ease}
+.ix2 #hub .mbp.in{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){.ix2 #hub .mbp{opacity:1;transform:none;filter:none;transition:none}}
+/* Das ganze Team geht von der Mitte aus auf */
+.ix2 .crw-st.ax .crw-row,.ix2 .crw-st.ax .crw-grid{clip-path:inset(0 50% 0 50%);transform:scale(1.04);opacity:.4;transition:clip-path 1.5s cubic-bezier(.65,.02,.2,1),transform 1.8s cubic-bezier(.2,.7,.2,1),opacity 1s ease}
+.ix2 .crw-st.ax.in .crw-row,.ix2 .crw-st.ax.in .crw-grid{clip-path:inset(0 0 0 0);transform:none;opacity:1}
+.ix2 .crw-st.ax::after{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.65,.02,.2,1) .5s}
+.ix2 .crw-st.ax.in::after{transform:none}
+/* Medienkacheln steigen leicht versetzt auf */
+.ix2 .mda .mdc{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.ix2 .mda .mdc.in{opacity:1;transform:none}
+.ix2 .mda .mdpod{transition-delay:.12s}.ix2 .mda .mdc:nth-child(4){transition-delay:.1s}.ix2 .mda .mdc:nth-child(5){transition-delay:.2s}
+.ix2 .mdpod .pdp em{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.3,.7,.2,1) .6s}
+.ix2 .mdpod.in .pdp em{transform:none}
+@media(prefers-reduced-motion:reduce){.mdpod.pdon .pdw i{animation:none}}
+/* Kleine Videokachel: Play-Knopf unten links, damit er kein Gesicht verdeckt */
+.mdv:not(.mdb) .mdpl{left:16px;top:auto;bottom:14px;margin:0}
+/* Häufige Fragen: Liste mittig unter der mittigen Überschrift */
+#fragen .faq{max-width:960px;margin-inline:auto}
+.ix2-0 .ax,.ix2-0 .ax *,.ix2-0 .ax ::before,.ix2-0 .ax ::after,.ix2-0 .ax::after{transition:none!important}
+/* Zeitleiste am Handy: Pillen passen in die halbe Spalte */
+@media(max-width:480px){
+.tlx{padding:16px 12px 0}
+.tlp{font-size:12px;padding:7px 9px;gap:5px}
+.tlp svg{width:12px;height:12px}
+.tlp>i{width:6px;height:6px}
+.tlln,.tldt{left:12px}
+.tlw{font-size:11px;letter-spacing:.1em}
+}
+/* Im MacBook gilt immer das Desktop-Layout des Hubs, unabhängig von der Fensterbreite */
+#hub .mbp .happ{grid-template-columns:220px minmax(0,1fr)}
+#hub .mbp .hsd{display:flex}
+#hub .mbp .hmain{padding:22px 24px 24px}
+#hub .mbp .kon{display:flex}
+#hub .mbp .lc{flex-wrap:nowrap;gap:12px;font-size:13px}
+#hub .mbp .lc span{flex-basis:auto;order:0;padding-left:0}
+#hub .mbp .hg1{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}
+#hub .mbp .hg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#hub .mbp .hsplit{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+#hub .mbp .hsplit .note2b{order:0}
+#hub .mbp .gcard{padding:22px 24px}
+#hub .mbp .gcard .row{grid-template-columns:150px minmax(0,1fr) minmax(0,.9fr);gap:22px}
+#hub .mbp .gcard .row>div:last-child{grid-column:auto}
+#hub .mbp .gring{width:150px;height:150px}
+#hub .mbp .gring .c b{font-size:40px}
+#hub .mbp .gcard h5{font-size:30px}
+#hub .mbp .gstat{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#hub .mbp .gstat b{font-size:26px}
+#hub .mbp .htbl .hm{display:table-cell}
+#hub .mbp .it2 .bt{display:flex}
+#hub .mbp .hg2 .it2 .t b,#hub .mbp .it2 .t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:inherit}

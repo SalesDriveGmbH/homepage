@@ -1,0 +1,220 @@
+/* sub_firma.css · Zusatzstile für /ueber-uns,/buero,/tuev,/ki-transparenz (Präfix sbfirma-) */
+.sbfirma-more{margin-top:28px;padding:0 8px}
+.sbfirma-acts{margin-top:30px;padding:0 8px}
+
+.sbfirma-pr-c,.sbfirma-bk,.sbfirma-med a{border:1px solid var(--fb);outline:1px solid var(--fo);outline-offset:7px;box-shadow:0 0 0 7px var(--fsh);background:#fff}
+.sbfirma-gr-r{font-size:15px;font-weight:600;color:var(--ink2)}
+.sbfirma-gr-s{display:flex;flex-wrap:wrap;gap:12px 28px;margin:4px 0;padding:0;list-style:none}
+.sbfirma-gr-s li{display:flex;flex-direction:column}
+.sbfirma-gr-s b{font-size:26px;font-weight:700;letter-spacing:-.03em;background:linear-gradient(100deg,#35aedb 0%,#1d82bf 55%,#165f95 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sbfirma-gr-s span{font-size:13.5px;color:var(--ink3)}
+.sbfirma-gr-l{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.sbfirma-pill{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid rgba(16,24,40,.16);font-size:14.5px;font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+@media(hover:hover){.sbfirma-pill:hover{border-color:var(--cy);color:var(--act)}}
+
+/* Bühne und Podcast */
+.sbfirma-med{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding:8px;margin:8px 0 0;list-style:none}
+.sbfirma-med a{display:flex;flex-direction:column;height:100%;border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:outline-color .35s}
+.sbfirma-med-b{position:relative;display:block;aspect-ratio:16/9;background:#0e1a24;overflow:hidden}
+.sbfirma-med-b img{width:100%;height:100%;object-fit:cover;display:block}
+.sbfirma-med-q{background:#fff}
+.sbfirma-med-q img{object-fit:contain}
+.sbfirma-med-b i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(14,26,36,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.sbfirma-med-b i::after{content:"";position:absolute;left:26px;top:21px;border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.sbfirma-med-x{display:flex;flex-direction:column;gap:6px;padding:20px 22px 24px}
+.sbfirma-med-x small{font-size:12.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--cy2)}
+.sbfirma-med-x b{font-size:18px;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
+.sbfirma-med-x span{font-size:15px;color:var(--ink2)}
+@media(hover:hover){.sbfirma-med a:hover{outline-color:var(--fh)}}
+@media(min-width:760px){.sbfirma-med{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Nachprüfen: TÜV und Trustpilot */
+.sbfirma-pr{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding:8px;margin-top:8px}
+.sbfirma-pr-c{border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;gap:14px}
+.sbfirma-pr-k{font-size:12.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--cy2)}
+.sbfirma-pr-c h3{font-size:clamp(20px,1.8vw,24px);line-height:1.2;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
+.sbfirma-pr-c>p:not([class]){font-size:16px;line-height:1.55;color:var(--ink2)}
+.sbfirma-tp{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sbfirma-tp b{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.sbfirma-tp svg,.sbfirma-tp img{height:28px;width:auto}
+.sbfirma-pr-l{display:flex;flex-direction:column;gap:12px;margin-top:auto}
+@media(min-width:900px){.sbfirma-pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Adresse */
+.sbfirma-adr{font-style:normal;display:flex;flex-direction:column;gap:2px;margin:1.4em 0;padding:16px 18px;border-left:3px solid var(--cy);background:var(--gray);border-radius:0 14px 14px 0;font-size:16px;color:var(--ink2)}
+.gray .sbfirma-adr{background:#fff}
+.sbfirma-adr b{color:var(--ink);font-size:17px}
+
+/* Besuchskarte */
+.sbfirma-bk{border-radius:24px;padding:26px 22px;margin:8px}
+.sbfirma-bk-k{font-size:12.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--cy2)}
+.sbfirma-bk h3{margin-top:6px;font-size:clamp(20px,1.8vw,24px);letter-spacing:-.025em;font-weight:700;color:var(--ink)}
+.sbfirma-bk dl{margin:16px 0 0;display:grid;gap:0}
+.sbfirma-bk dl div{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid rgba(16,24,40,.08)}
+.sbfirma-bk dt{font-size:14px;color:var(--ink3)}
+.sbfirma-bk dd{margin:0;font-size:15.5px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.sbfirma-bk-l{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:20px}
+
+/* Kompetenzen */
+.sbfirma-komp{list-style:none;margin:1em 0 0;padding:0;display:grid;gap:10px}
+.sbfirma-komp li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--gray);font-weight:600;color:var(--ink);font-size:16px;line-height:1.35}
+.sbfirma-komp li span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--cy2);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px rgba(16,24,40,.1)}
+
+@media(prefers-reduced-motion:reduce){.sbfirma-med a,.sbfirma-pill{transition:none}}
+.sbfirma-reg .sb-fk-g b{font-size:clamp(22px,2vw,28px);overflow-wrap:anywhere}
+
+/* =====================================================================================
+   Redesign 2027 (Welle 3) · Firma: Zertifikatskarte,Gründer-Reihen,Kurzprofil,Büro,KI.
+   Dunkel nur über .dark bzw. :not(html)[data-theme="dark"],nie html[data-theme].
+   ===================================================================================== */
+
+/* Prüfzeichen als Zertifikatskarte */
+.sbfirma-zert{position:relative;margin:8px;border-radius:26px;background:#fff;border:1px solid var(--fb);outline:1px solid var(--fo);outline-offset:7px;box-shadow:0 0 0 7px var(--fsh),0 30px 60px -34px rgba(16,24,40,.28);overflow:hidden}
+.sbfirma-zert::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#35aedb,#1d82bf 55%,#165f95)}
+.sbfirma-zert::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;pointer-events:none;
+  background:repeating-radial-gradient(circle at center,rgba(29,130,191,.09) 0 1px,transparent 1px 9px);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.sbfirma-zert-i{position:relative;z-index:1;margin:14px;padding:24px 22px 22px;border-radius:18px;border:1px dashed rgba(29,130,191,.28);display:flex;flex-direction:column;gap:14px}
+.sbfirma-zert-k{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sbfirma-zert-m{display:block;flex:0 1 230px;min-width:0}
+.sbfirma-zert-m img{display:block;width:100%;height:auto}
+.sbfirma-zert-s{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;align-content:center;gap:2px;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#4fc1e8,#1d82bf 60%,#165f95);box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(29,130,191,.35),0 12px 24px -10px rgba(22,95,149,.6)}
+.sbfirma-zert-s svg{width:24px;height:24px}
+.sbfirma-zert-s b{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.sbfirma-zert-t{font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--cy2);margin-top:4px}
+.sbfirma-zert-h{font-size:clamp(20px,1.9vw,25px);line-height:1.18;letter-spacing:-.025em;font-weight:700;color:var(--ink);max-width:22em}
+.sbfirma-zert-n{display:flex;flex-direction:column;gap:1px;padding:14px 0;border-block:1px solid rgba(16,24,40,.09)}
+.sbfirma-zert-n small{font-size:12.5px;color:var(--ink3)}
+.sbfirma-zert-n b{font-size:21px;letter-spacing:-.02em;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:600}
+.sbfirma-zert-n span{font-size:14px;color:var(--ink2)}
+.sbfirma-zert-d{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:0}
+.sbfirma-zert-d dt{font-size:12.5px;color:var(--ink3)}
+.sbfirma-zert-d dd{margin:2px 0 0;font-size:16px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sbfirma-zert-d .sbfirma-zert-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16.5px;letter-spacing:.06em;color:var(--act,#165f95)}
+.sbfirma-zert-ck{font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);margin-top:2px}
+.sbfirma-zert-c{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.sbfirma-zert-c li{padding:6px 12px;border-radius:999px;background:#e9f5fb;color:#0f6c98;font-size:13.5px;font-weight:600;line-height:1.3}
+.sbfirma-zert-l{margin-top:6px}
+.sbfirma-zert-l .pill{max-width:100%;white-space:normal;text-align:center}
+@media(max-width:420px){.sbfirma-zert-i{margin:10px;padding:20px 16px 18px}.sbfirma-zert-s{width:62px;height:62px}.sbfirma-zert-s svg{width:20px;height:20px}.sbfirma-zert-d{grid-template-columns:minmax(0,1fr)}}
+
+/* Nachprüfen (Über uns): Zertifikat neben Trustpilot */
+.sbfirma-pr{align-items:stretch}
+.sbfirma-pr>.sbfirma-pr-c{margin:8px}
+.sbfirma-pr+.sb-st2s,.sbfirma-pr~.sb-st2s{margin-top:56px}
+
+/* Gründer als große Reihen */
+.sbfirma-grsec .sbfirma-gr2+.sbfirma-gr2{margin-top:clamp(64px,8vw,104px)}
+.sbfirma-gr2 .sb-hd{margin-bottom:6px}
+.sbfirma-gr2 .sb-hd h3{font-size:clamp(30px,3.4vw,46px);line-height:1.04;letter-spacing:-.035em}
+.sbfirma-gr2 .sbfirma-gr-r{font-size:16.5px;margin:2px 0 18px}
+.sbfirma-gr2 .sbfirma-gr-s{gap:14px 36px;margin:0 0 18px;padding:16px 0;border-block:1px solid rgba(16,24,40,.09)}
+.sbfirma-gr2 .sbfirma-gr-s b{font-size:clamp(26px,2.6vw,34px)}
+.sbfirma-gr2 .sbfirma-gr-l{margin-top:22px}
+
+/* Kurzprofil: Leistungs-Kacheln und Steckbrief */
+.sbfirma-lk{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.sbfirma-lk a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid rgba(16,24,40,.1);
+  color:var(--ink);font-weight:600;font-size:15.5px;text-decoration:none;transition:border-color .25s,transform .25s}
+.sbfirma-lk i{flex:none;width:28px;height:28px;border-radius:50%;background:#e9f5fb;position:relative}
+.sbfirma-lk i::after{content:"";position:absolute;left:9px;top:10px;width:7px;height:7px;border-top:2px solid var(--cy2);border-right:2px solid var(--cy2);transform:rotate(45deg)}
+@media(hover:hover){.sbfirma-lk a:hover{border-color:var(--cy);transform:translateY(-1px)}}
+@media(min-width:560px){.sbfirma-lk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sbfirma-sb{margin:8px;border-radius:24px;background:#fff;border:1px solid var(--fb);outline:1px solid var(--fo);outline-offset:7px;box-shadow:0 0 0 7px var(--fsh);padding:22px 22px 10px}
+.sbfirma-sb figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;padding-bottom:14px}
+.sbfirma-sb-ic{grid-row:span 2;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#35aedb,#165f95);color:#fff}
+.sbfirma-sb-ic svg{width:22px;height:22px}
+.sbfirma-sb figcaption b{font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.sbfirma-sb figcaption small{font-size:13px;color:var(--ink3)}
+.sbfirma-sb dl{margin:0}
+.sbfirma-sb dl div{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid rgba(16,24,40,.08)}
+.sbfirma-sb dt{font-size:13.5px;color:var(--ink3)}
+.sbfirma-sb dd{margin:0;font-size:15px;font-weight:600;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:420px){.sbfirma-sb{padding:18px 16px 8px}.sbfirma-sb dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* Geschichte: heute */
+.sbfirma-heute{margin-top:clamp(56px,7vw,88px)}
+.sbfirma-src{margin-top:20px;padding:0 8px}
+.sbfirma-mid{text-align:center}
+
+/* Büro: Einstieg,Vortrag */
+.sbfirma-op{margin-top:clamp(48px,6vw,80px)}
+.sbfirma-vk{display:flex;flex-direction:column;margin:26px 8px 8px;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;
+  border:1px solid var(--fb);outline:1px solid var(--fo);outline-offset:7px;box-shadow:0 0 0 7px var(--fsh);background:rgba(255,255,255,.04)}
+.sbfirma-vk-b{position:relative;display:block;aspect-ratio:16/9;overflow:hidden}
+.sbfirma-vk-b img{width:100%;height:100%;object-fit:cover;display:block}
+.sbfirma-vk-b i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(14,26,36,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.sbfirma-vk-b i::after{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.sbfirma-vk-x{display:flex;flex-direction:column;gap:3px;padding:14px 18px 16px}
+.sbfirma-vk-x small{font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--cy3,#7fd3f0)}
+.sbfirma-vk-x b{font-size:17px;color:#fff;letter-spacing:-.015em}
+@media(hover:hover){.sbfirma-vk:hover{outline-color:var(--fh)}}
+@media(min-width:1001px){.sbfirma-vk{flex-direction:row;align-items:center}.sbfirma-vk-b{flex:0 0 46%}}
+
+/* TÜV: Anwendung als Bento */
+.sbfirma-anw .sb-bn .sb-bn-foto.sb-bn-h{min-height:420px}
+
+/* KI-Transparenz: Überblick */
+.sbfirma-ki .sb-bn-dunkel small,.sbfirma-ki .sb-bn-cyan small{opacity:.9}
+
+/* Dunkle Flächen */
+.dark .sbfirma-zert{background:#fff}
+.dark .sbfirma-heute .sb-bt-t{color:#c7c7cc}
+.dark .sbfirma-gr2 .sbfirma-gr-s{border-color:rgba(255,255,255,.14)}
+:not(html)[data-theme="dark"] .sbfirma-lk a{background:#1c1c1e;border-color:rgba(255,255,255,.14);color:#fff}
+:not(html)[data-theme="dark"] .sbfirma-sb{background:#1c1c1e}
+:not(html)[data-theme="dark"] .sbfirma-sb dd,:not(html)[data-theme="dark"] .sbfirma-sb figcaption b{color:#fff}
+:not(html)[data-theme="dark"] .sbfirma-sb dl div{border-color:rgba(255,255,255,.1)}
+@media(prefers-reduced-motion:reduce){.sbfirma-lk a{transition:none}}
+/* Trustpilot-Karte: Fallstudien mit Gesicht */
+.sbfirma-fk-k{margin-top:10px}
+.sbfirma-fk{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.sbfirma-fk a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(16,24,40,.08);text-decoration:none;color:inherit}
+.sbfirma-fk li:first-child a{border-top:0}
+.sbfirma-fk img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 25%}
+.sbfirma-fk span{display:flex;flex-direction:column;min-width:0}
+.sbfirma-fk b{font-size:15px;color:var(--ink);letter-spacing:-.01em}
+.sbfirma-fk small{font-size:13px;color:var(--ink3);overflow-wrap:anywhere}
+.sbfirma-fk em{font-style:normal;font-weight:700;font-size:15px;color:var(--cy2);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(hover:hover){.sbfirma-fk a:hover b{color:var(--act,#165f95)}}
+.sbfirma-pr-c .sbfirma-tp b{font-size:26px}
+.sbfirma-pr-c .sbfirma-tp svg,.sbfirma-pr-c .sbfirma-tp img{height:32px}
+.sbfirma-sb-ic svg,.sbfirma-zert-s svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Nachbesserung Welle 3b ---------- */
+/* Bühnen-Hero: Lede oben bündig mit den Knöpfen (wie Karriere),kein Loch über dem Text */
+@media(min-width:1001px){.sbfirma-hero .sb-bu-l{align-items:start}.sbfirma-hero .sb-bu-l .sb-lede{margin-top:4px}}
+/* Über uns,Handy: beide Gründer im Bild,eine Schwebekarte statt zwei */
+@media(max-width:700px){
+  .sbfirma-hero-uu .sb-hero-b img{aspect-ratio:4/3!important;object-position:100% 28%!important}
+  .sbfirma-hero-uu .sb-hero-m .sb-sw:nth-of-type(2){display:none}
+}
+/* Geschichte: Schwebekarte nicht über der Bildunterschrift */
+@media(min-width:701px){.sbfirma-heute .sb-bt-m .sb-sw-ur{bottom:92px}}
+/* Zahlen: Sales-Team als breite Fotokachel,Bild oben ganz sichtbar,Text darunter */
+.sbfirma-zl .sb-bn-foto>div{min-height:0;padding:0}
+.sbfirma-zl .sb-bn-foto .sb-bn-i{position:relative;inset:auto}
+.sbfirma-zl .sb-bn-foto .sb-bn-i img{aspect-ratio:1452/540;height:auto;object-position:50% 20%}
+.sbfirma-zl .sb-bn-foto .sb-bn-i::after{background:linear-gradient(180deg,rgba(5,8,13,0) 70%,rgba(5,8,13,.55) 100%)}
+.sbfirma-zl .sb-bn-foto .sb-bn-x{margin-top:0;padding:20px 26px 24px}
+@media(min-width:1001px){.sbfirma-zl .sb-bn-foto .sb-bn-x{padding:20px 28px 24px}}
+/* TÜV Anwendung: Textkarten oben bündig */
+.sbfirma-anw .sb-bn-k:not(.sb-bn-foto) .sb-bn-x{margin-top:0}
+/* KI-Transparenz: Fotokachel im Überblick,Artikel ohne Loch zwischen Inhaltsverzeichnis und Text */
+.sbfirma-ki .sb-bn-foto .sb-bn-i img{object-position:50% 30%}
+@media(min-width:1001px){.sbfirma-ki .sb-bn-foto>div{min-height:520px}}
+@media(min-width:1001px){.sb-art-g{grid-template-columns:250px minmax(0,780px);justify-content:start;gap:clamp(56px,6vw,96px)}}
+.sbfirma-bu-x .sb-trust{margin-top:26px}
+@media(min-width:1001px){
+  .sbfirma-hero .sb-beleg{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 34px;margin-top:30px}
+  .sbfirma-hero .sb-beleg li{flex-direction:column;align-items:flex-start;gap:2px;font-size:13.5px;color:var(--ink3)}
+  .sbfirma-hero .sb-beleg li+li::before{display:none}
+  .sbfirma-hero .sb-beleg b{font-size:24px;line-height:1.1;letter-spacing:-.03em;margin:0;background:linear-gradient(100deg,#35aedb 0%,#1d82bf 55%,#165f95 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+@media(max-width:1000px){
+  .sbfirma-hero .sb-bu-l{display:flex;flex-direction:column}
+  .sbfirma-bu-x{display:contents}
+  .sbfirma-hero .sb-bu-l .sb-trust{order:3}
+}
+@media(min-width:1001px){.sbfirma-hero .sb-beleg b{white-space:nowrap}}
+@media(min-width:1001px) and (max-width:1199px){.sbfirma-hero .sb-beleg{gap:0 20px}.sbfirma-hero .sb-beleg b{font-size:19px}.sbfirma-hero .sb-beleg li{font-size:12.5px}}

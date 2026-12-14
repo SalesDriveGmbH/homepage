@@ -11,7 +11,10 @@
  *   CLOSE_LEAD_STATUS_ID    — id of the lead status to assign (e.g. stat_xxx). If omitted, Close picks default.
  *   CLOSE_LEAD_SOURCE_FIELD — custom-field id for "Source/Quelle" (lcf_xxx). Optional.
  *   NOTIFY_WEBHOOK          — Slack / Discord / Make webhook URL to also notify on each lead. Optional.
+ *   RESEND_API_KEY, MAIL_FROM, MELDUNG_TO: Eingangsbestätigung für Anfragen unter 1 Mio € (siehe api/_mails.js).
  */
+
+import { eingang, intern, senden } from './_mails.js';
 
 export const config = { runtime: 'nodejs' };
 
@@ -53,7 +56,9 @@ export default async function handler(req, res) {
   }
 
   const fullName = `${body.vorname} ${body.nachname}`.trim();
+  const ddKandidat = body.dd_kandidat === true || /Sales Due Diligence Kandidat/.test(String(body.anliegen || ''));
   const description = [
+    ddKandidat ? 'Sales Due Diligence Kandidat' : null,
     body.position ? `Position: ${body.position}` : null,
     body.umsatz ? `Jahresumsatz: ${body.umsatz}` : null,
     body.kundenwert ? `Kundenwert: ${body.kundenwert}` : null,
@@ -120,6 +125,30 @@ export default async function handler(req, res) {
           }),
         });
       } catch (e) { /* swallow */ }
+    }
+
+    // Neu 2027: Anfragen unter 1 Mio € bekommen keinen Termin, aber sofort eine persönliche Eingangsbestätigung von Alexander.
+    // Dazu eine interne Meldung an das Team (MELDUNG_TO). Fehler beim Versand blockieren den Ablauf nicht.
+    // V102: Sales Due Diligence Kandidaten bekommen eine eigene Notiz am Lead in Close.
+    if (ddKandidat) {
+      try {
+        await fetch('https://api.close.com/api/v1/activity/note/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Basic ' + Buffer.from(apiKey + ':').toString('base64') },
+          body: JSON.stringify({ lead_id: closeBody.id, note: 'Sales Due Diligence Kandidat\n\n' + (body.anliegen || '') }),
+        });
+      } catch (e) { console.error('[lead] Close Notiz', e); }
+    }
+
+    if (ddKandidat || /^Unter [12] Mio/.test(String(body.umsatz || '')) || String(body.anliegen || '').includes('Kundenwert: Unter 5.000')) {
+      const base = process.env.MAIL_ASSET_BASE || 'https://salesdrive.at';
+      try {
+        const m = eingang({ name: fullName }, base);
+        await senden({ to: body.email, subject: m.subject, html: m.html, text: m.text });
+        const mi = intern({ name: fullName, firma: body.firma, email: body.email, telefon: body.telefon, website: body.website, umsatz: body.umsatz, angebot: body.branche, leadId: closeBody.id }, base);
+        // V102: Diese Anfragen gehen direkt an Alexander Kiraly und Lukas Lehner (MELDUNG_TO_DD überschreibt).
+        await senden({ to: (process.env.MELDUNG_TO_DD || 'a.kiraly@salesdrive.at,l.lehner@salesdrive.at').split(','), subject: 'Sales Due Diligence Kandidat: ' + mi.subject, html: mi.html, text: mi.text, replyTo: body.email });
+      } catch (e) { console.error('[lead] Eingangsmail', e); }
     }
 
     return res.status(200).json({ ok: true, lead_id: closeBody.id });

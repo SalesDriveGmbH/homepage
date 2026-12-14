@@ -1,383 +1,80 @@
-<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-<title>Lohnt sich · Pipeline-Rechner · SalesDrive</title>
-<meta name="description" content="Rechne live durch, was SalesDrive für deine Pipeline bedeutet. Calls pro Monat, Termin-Quote, Closing-Rate und Auftragswert, Ergebnis in 90-Tage-Pipeline." />
-<link rel="canonical" href="https://salesdrive.at/lohnt-sich" />
-<meta name="geo.region" content="AT-9">
-<meta name="geo.placename" content="Wien, Österreich">
-<meta name="geo.position" content="48.2153;16.3793">
-<meta name="ICBM" content="48.2153, 16.3793">
-<link rel="alternate" hreflang="de-AT" href="https://salesdrive.at/lohnt-sich">
-<link rel="alternate" hreflang="de-DE" href="https://salesdrive.at/lohnt-sich">
-<link rel="alternate" hreflang="de-CH" href="https://salesdrive.at/lohnt-sich">
-<link rel="alternate" hreflang="de" href="https://salesdrive.at/lohnt-sich">
-<link rel="alternate" hreflang="x-default" href="https://salesdrive.at/lohnt-sich">
-
-<meta property="og:type" content="website" />
-<meta property="og:locale" content="de_AT" />
-<meta property="og:site_name" content="SalesDrive" />
-<meta property="og:title" content="Lohnt sich · Pipeline-Rechner · SalesDrive" />
-<meta property="og:description" content="Rechne live durch, was SalesDrive für deine Pipeline bedeutet." />
-<meta property="og:url" content="https://salesdrive.at/lohnt-sich" />
-<meta property="og:image" content="https://salesdrive.at/assets/brand/og-image.jpg" />
-
-<meta name="theme-color" content="#000000" />
-<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20260522cc">
-
-<style>
-.subhero { padding: clamp(60px, 9vw, 110px) 0 clamp(28px, 4vw, 48px); text-align: center; position: relative; overflow: hidden; }
-.subhero::before { content: ""; position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: 900px; height: 500px; background: radial-gradient(50% 50% at 50% 50%, rgba(41,151,255,.10), transparent 70%); pointer-events: none; }
-.subhero__inner { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: 0 22px; }
-.subhero__eye { font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-bright); margin-bottom: 16px; display: inline-block; }
-.subhero__title { font-family: var(--display); font-size: clamp(36px, 5.4vw, 64px); font-weight: 600; line-height: 1.05; letter-spacing: -.026em; background: linear-gradient(105deg, #d6f0e0 0%, #b3d8e0 38%, #8aa9c0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .18em; margin-bottom: 14px; }
-.subhero__title em { background: linear-gradient(180deg, #7CD0FF 0%, #2987F0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: normal; }
-.subhero__sub { font-size: clamp(16px, 1.4vw, 19px); line-height: 1.55; color: var(--ink-2); max-width: 620px; margin: 0 auto; }
-
-/* ROI Rechner Styles (gleicher Container wie index) */
-.roi { padding: clamp(40px, 6vw, 80px) 0; position: relative; }
-.roi__panel { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(20px, 3vw, 36px); background: radial-gradient(120% 80% at 50% 0%, rgba(41,151,255,.05), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); border: 1px solid rgba(255,255,255,.10); border-radius: 28px; padding: clamp(24px, 3.5vw, 42px); box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 40px 100px -30px rgba(0,0,0,.7); position: relative; overflow: hidden; }
-.roi__panel::before { content: ""; position: absolute; top: 0; left: 16%; right: 16%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); }
-@media (max-width: 900px) { .roi__panel { grid-template-columns: 1fr; } }
-.roi__inputs { display: flex; flex-direction: column; gap: 18px; }
-.roi__field { display: flex; flex-direction: column; gap: 8px; }
-.roi__field-head { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--display); }
-.roi__field-label { font-size: 13px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
-.roi__field-value { font-family: var(--display); font-size: 19px; font-weight: 700; color: var(--blue-bright); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.roi__field-hint { font-size: 11px; color: var(--ink-3); margin-top: -2px; }
-.roi__scale { display: flex; justify-content: space-between; margin-top: 2px; font-family: var(--display); font-size: 10px; letter-spacing: .04em; color: var(--ink-mute); text-transform: uppercase; }
-.roi__scale b { color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
-.roi__scale-bench b { color: var(--blue-bright); }
-.roi__slider { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; background: linear-gradient(90deg, var(--blue-bright) 0%, var(--blue-bright) var(--fill, 50%), rgba(255,255,255,.08) var(--fill, 50%), rgba(255,255,255,.08) 100%); border-radius: 999px; outline: none; cursor: pointer; }
-.roi__slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(180deg, #ffffff, #d6e8f5); border: 1px solid rgba(0,0,0,.25); box-shadow: 0 4px 12px rgba(41,151,255,.4), 0 0 0 3px rgba(41,151,255,.18); cursor: grab; }
-.roi__slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 1px solid rgba(0,0,0,.25); box-shadow: 0 4px 12px rgba(41,151,255,.4), 0 0 0 3px rgba(41,151,255,.18); cursor: grab; }
-.roi__results { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.roi__metric { position: relative; padding: 18px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.10); border-radius: 16px; overflow: hidden; }
-.roi__metric--big { grid-column: 1 / -1; }
-.roi__metric-label { font-family: var(--display); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
-.roi__metric-value { font-family: var(--display); font-size: clamp(26px, 3.5vw, 38px); font-weight: 700; color: #fff; letter-spacing: -.028em; line-height: 1; font-variant-numeric: tabular-nums; }
-.roi__metric--big .roi__metric-value { font-size: clamp(36px, 5vw, 56px); background: linear-gradient(105deg, #d6f0e0 0%, #6BC9FF 50%, #2997ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.roi__metric-hint { font-size: 11px; color: var(--ink-3); margin-top: 6px; line-height: 1.4; }
-.roi__metric--big .roi__metric-hint { font-size: 12px; }
-.roi__metric-bar { margin-top: 10px; height: 4px; background: rgba(255,255,255,.06); border-radius: 2px; overflow: hidden; }
-.roi__metric-bar-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--blue-bright)); border-radius: 2px; width: var(--w, 0%); transition: width .4s var(--ease-out); }
-
-.roi__cta-bar { margin-top: 22px; display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(20px, 3vw, 40px); align-items: center; padding: clamp(22px, 3vw, 32px) clamp(24px, 3.5vw, 40px); background: radial-gradient(120% 80% at 50% 0%, rgba(41,151,255,.08), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.018)); border: 1px solid rgba(107,201,255,.22); border-radius: 22px; }
-.roi__cta-bar-eye { font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-bright); margin-bottom: 8px; }
-.roi__cta-bar-title { font-family: var(--display); font-size: clamp(22px, 2.6vw, 32px); font-weight: 600; line-height: 1.12; letter-spacing: -.022em; color: #fff; margin-bottom: 6px; }
-.roi__cta-bar-title em { background: linear-gradient(180deg, #7CD0FF 0%, #2987F0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: normal; }
-.roi__cta-bar-sub { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
-.roi__cta-bar-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-@media (max-width: 760px) { .roi__cta-bar { grid-template-columns: 1fr; } }
-</style>
-<style id="sdUnifiedCSS">
-.sdnav{position:sticky;top:0;z-index:100;background:#08090c;border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 10px 30px -16px rgba(0,0,0,.7);transition:box-shadow .3s ease}
-.sdnav.scrolled{background:#08090c;box-shadow:0 16px 40px -18px rgba(0,0,0,.85);border-bottom-color:rgba(255,255,255,.12)}
-.sdnav-in{max-width:1160px;margin:0 auto;padding:0 28px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.sdnav-logo img{height:24px;display:block;filter:none}
-.sdnav-links{display:flex;align-items:center;gap:30px;margin:0 auto}
-.sdnav-links a{font-size:14px;color:rgba(255,255,255,.82);font-weight:500;text-decoration:none;position:relative;white-space:nowrap;transition:color .2s}
-.sdnav-links a:hover{color:#fff}
-.sdnav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:#0a66ff;border-radius:2px;transform:scaleX(0);transition:transform .25s ease;transform-origin:center}
-.sdnav-links a:hover::after{transform:scaleX(1)}
-.sdnav-r{display:flex;align-items:center;gap:20px}
-.sdnav-login{font-size:14px;color:rgba(255,255,255,.7);font-weight:500;text-decoration:none;white-space:nowrap}
-.sdnav-login:hover{color:#fff}
-.sdnav-cta{display:inline-flex;align-items:center;gap:7px;background:#0a66ff;color:#fff;font-size:13.5px;font-weight:600;text-decoration:none;padding:10px 18px;border-radius:999px;white-space:nowrap;transition:background .2s,transform .2s}
-.sdnav-cta:hover{background:#0856d6;transform:translateY(-1px)}
-.sdnav-cta svg{width:13px;height:13px}
-@media(max-width:920px){.sdnav-links,.sdnav-login{display:none}.sdnav-in{height:58px}}
-.sdfoot{background:#0a0a0e;color:#b7b7b1;padding:clamp(56px,7vw,88px) 0 38px;border-top:1px solid rgba(255,255,255,.08);font-family:-apple-system,BlinkMacSystemFont,"Inter Tight",sans-serif}
-.sdfoot a{text-decoration:none}
-.sdfoot-in{max-width:1160px;margin:0 auto;padding:0 28px}
-.sdfoot-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:36px;padding-bottom:42px;border-bottom:1px solid rgba(255,255,255,.1)}
-.sdfoot-brand img{height:24px;filter:brightness(0) invert(1);margin-bottom:16px}
-.sdfoot-brand p{font-size:14px;color:#8e8d85;max-width:300px;line-height:1.6}
-.sdfoot-soc{display:flex;gap:9px;margin-top:18px}
-.sdfoot-soc a{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;color:#cfcdc4;transition:.25s}
-.sdfoot-soc a:hover{color:#fff;border-color:#0a66ff;background:#0a66ff;transform:translateY(-2px)}
-.sdfoot-soc svg{width:15px;height:15px}
-.sdfoot-col h5{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#76746c;margin-bottom:16px;font-weight:600}
-.sdfoot-col a{display:block;font-size:14px;color:#b7b7b1;margin-bottom:11px;transition:color .2s}
-.sdfoot-col a:hover{color:#5b9bff}
-.sdfoot-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-top:24px;font-size:12.5px;color:#76746c}
-.sdfoot-status{display:flex;align-items:center;gap:8px}
-.sdfoot-status i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:sdpulse 2s infinite}
-@keyframes sdpulse{0%,100%{opacity:1}50%{opacity:.4}}
-@media(max-width:820px){.sdfoot-top{grid-template-columns:1fr 1fr;gap:28px}.sdfoot-brand{grid-column:1/-1}}
-</style><style id="ofix">html,body{overflow-x:clip;max-width:100%}img,svg,video,iframe{max-width:100%}</style>
-<style id="pagepremium">
-/* ============================================================
-   PAGE PREMIUM - lohnt-sich.html auf Homepage-Niveau
-   Main Colors: #0a66ff Primaerblau, #42b2ff Hellblau,
-   #7b5cff Violett-Akzent, #15171c Ink, #5f6470/#86868b Muted.
-   Vereinheitlicht alte Cyan-/Teal-Toene auf Blau.
-   ============================================================ */
-
-/* ---- HERO: subtiles Farb-Mesh statt flacher Flaeche ---- */
-body .subhero{
-  background:
-    radial-gradient(46% 52% at 6% -8%, rgba(10,102,255,.13), transparent 60%),
-    radial-gradient(44% 48% at 97% 4%, rgba(123,92,255,.10), transparent 62%),
-    radial-gradient(60% 55% at 60% 116%, rgba(10,102,255,.06), transparent 60%),
-    linear-gradient(180deg, #f4f8ff, #fff 72%) !important;
-}
-body .subhero::before{
-  background: radial-gradient(50% 50% at 50% 50%, rgba(10,102,255,.10), transparent 70%) !important;
-}
-
-/* ---- HERO EYEBROW: auf Primaerblau vereinheitlichen ---- */
-body .subhero__eye{ color:#0a66ff !important; }
-
-/* ---- HAUPT-HEADLINE: dezenter Verlauf dunkel -> blau ---- */
-body .subhero__title{
-  background: linear-gradient(126deg, #15171c 46%, #0a66ff) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-}
-body .subhero__title em{
-  background: linear-gradient(126deg, #0a66ff 0%, #42b2ff 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-}
-
-/* ---- HERO SUBTEXT: ruhiges Muted auf hellem Grund ---- */
-body .subhero__sub{ color:#5f6470 !important; }
-
-/* ============================================================
-   ROI-RECHNER PANEL - helle, hochwertige Karte
-   (Sektion sitzt jetzt auf hellem Mesh -> Panel wird hell)
-   ============================================================ */
-body .roi{
-  background:
-    radial-gradient(50% 60% at 50% -10%, rgba(10,102,255,.05), transparent 60%),
-    linear-gradient(180deg, #fff, #f6f9ff) !important;
-}
-body .roi__panel{
-  background:
-    radial-gradient(120% 80% at 50% 0%, rgba(10,102,255,.05), transparent 60%),
-    linear-gradient(180deg, #ffffff, #fbfdff) !important;
-  border: 1px solid rgba(0,0,0,.08) !important;
-  border-radius: 22px !important;
-  box-shadow: 0 18px 44px -28px rgba(16,40,90,.18) !important;
-}
-body .roi__panel::before{
-  background: linear-gradient(90deg, transparent, rgba(10,102,255,.28), transparent) !important;
-}
-
-/* ---- FELD-LABELS / WERTE ---- */
-body .roi__field-label{ color:#15171c !important; }
-body .roi__field-value{ color:#0a66ff !important; }
-body .roi__field-hint{ color:#86868b !important; }
-body .roi__scale{ color:#86868b !important; }
-body .roi__scale b{ color:#15171c !important; }
-body .roi__scale-bench b{ color:#0a66ff !important; }
-
-/* ---- SLIDER: Track + Fill auf Blau ---- */
-body .roi__slider{
-  background: linear-gradient(90deg,
-    #0a66ff 0%, #0a66ff var(--fill, 50%),
-    rgba(10,102,255,.12) var(--fill, 50%), rgba(10,102,255,.12) 100%) !important;
-}
-body .roi__slider::-webkit-slider-thumb{
-  background: linear-gradient(180deg, #ffffff, #e6f0ff) !important;
-  border: 1px solid rgba(10,102,255,.35) !important;
-  box-shadow: 0 4px 12px rgba(10,102,255,.4), 0 0 0 3px rgba(10,102,255,.18) !important;
-}
-body .roi__slider::-moz-range-thumb{
-  background: #fff !important;
-  border: 1px solid rgba(10,102,255,.35) !important;
-  box-shadow: 0 4px 12px rgba(10,102,255,.4), 0 0 0 3px rgba(10,102,255,.18) !important;
-}
-
-/* ============================================================
-   ERGEBNIS-KARTEN (metrics) - weiss, weicher Rand, Hover-Glow
-   ============================================================ */
-body .roi__metric{
-  background: linear-gradient(180deg, #ffffff, #f7faff) !important;
-  border: 1px solid rgba(0,0,0,.08) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 18px 44px -28px rgba(16,40,90,.18) !important;
-  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s cubic-bezier(.2,.7,.2,1) !important;
-}
-body .roi__metric:hover{
-  transform: translateY(-5px) !important;
-  box-shadow: 0 34px 70px -36px rgba(10,80,220,.3) !important;
-}
-body .roi__metric--big{
-  background:
-    radial-gradient(90% 120% at 0% 0%, rgba(10,102,255,.07), transparent 60%),
-    linear-gradient(180deg, #ffffff, #f4f8ff) !important;
-}
-body .roi__metric-label{ color:#86868b !important; }
-body .roi__metric-value{ color:#15171c !important; }
-body .roi__metric-hint{ color:#86868b !important; }
-
-/* Grosse Pipeline-Zahl: dezenter Verlauf dunkel -> blau */
-body .roi__metric--big .roi__metric-value{
-  background: linear-gradient(126deg, #15171c 30%, #0a66ff 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-}
-
-/* Fortschritts-Bar in Blau */
-body .roi__metric-bar{ background: rgba(10,102,255,.10) !important; }
-body .roi__metric-bar-fill{
-  background: linear-gradient(90deg, #0a66ff, #42b2ff) !important;
-}
-
-/* ============================================================
-   CTA-BAR - dunkle, hochwertige Akzent-Sektion (bleibt dunkel
-   -> Headline weiss, KEIN Verlauf-Clip darauf)
-   ============================================================ */
-body .roi__cta-bar{
-  background:
-    radial-gradient(120% 90% at 50% 0%, rgba(10,102,255,.18), transparent 60%),
-    linear-gradient(180deg, #15171c, #0e1016) !important;
-  border: 1px solid rgba(66,178,255,.22) !important;
-  border-radius: 22px !important;
-  box-shadow: 0 34px 70px -40px rgba(10,80,220,.45) !important;
-}
-body .roi__cta-bar-eye{ color:#42b2ff !important; }
-body .roi__cta-bar-title{ color:#fff !important; }
-body .roi__cta-bar-title em{
-  background: linear-gradient(126deg, #42b2ff 0%, #7b5cff 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-}
-body .roi__cta-bar-sub{ color:rgba(255,255,255,.72) !important; }
-</style>
-</head>
-<body>
-
-<nav class="sdnav"><div class="sdnav-in">
-<a href="/" class="sdnav-logo" aria-label="SalesDrive Startseite"><img src="/assets/brand/salesdrive-logo.png" alt="SalesDrive"></a>
-<div class="sdnav-links"><a href="/#cases">Cases</a><a href="/branchen">Branchen</a><a href="/wissen">Wissen</a><a href="/karriere">Karriere</a><a href="/ueber-uns">Über uns</a><a href="/zertifizierungen">Zertifizierungen</a></div>
-<div class="sdnav-r"><a href="https://hub.salesdrive.at" target="_blank" rel="noopener" class="sdnav-login">Login</a><a href="/formular" class="sdnav-cta">Analysegespräch <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
-</div></nav>
-<div class="nav-spacer"></div>
-
-<section class="subhero">
-  <div class="subhero__inner">
-    <div class="subhero__eye">Pipeline · Live berechnet</div>
-    <h1 class="subhero__title">Lohnt sich. <em>Schwarz auf weiß.</em></h1>
-    <p class="subhero__sub">Setz deine vier wichtigsten Sales-Zahlen rein und sieh sofort, wie viele Deals nächsten Monat in deinem Kalender landen. Transparent, live, ohne Rechenspiele.</p>
-  </div>
-</section>
-
-<section class="roi">
-  <div class="container container--wide">
-    <div class="roi__panel">
-      <div class="roi__inputs">
-        <div class="roi__field">
-          <div class="roi__field-head"><span class="roi__field-label">Calls pro Monat</span><span class="roi__field-value" id="roiCallsOut">3.000</span></div>
-          <input id="roiCalls" class="roi__slider" type="range" min="1000" max="5000" step="500" value="3000" />
-          <span class="roi__field-hint">Wie viele Erstgespräche brauchst du im Monat? Wir machen die Calls – du bekommst die Termine.</span>
-        </div>
-        <div class="roi__field">
-          <div class="roi__field-head"><span class="roi__field-label">Kampagnen-Performance</span><span class="roi__field-value"><span id="roiRateOut">2,0</span>&nbsp;% Termin-Quote</span></div>
-          <input id="roiRate" class="roi__slider" type="range" min="1" max="3" step="0.5" value="2" />
-          <div class="roi__scale"><span>Schlecht <b>1 %</b></span><span>Mittel <b>2 %</b></span><span>Top <b>3 %</b></span></div>
-          <span class="roi__field-hint">Je 100 Anrufe, wie viele landen als Gespräch in deinem Kalender. 1 % = schwach, 3 % = Top-Performance.</span>
-        </div>
-        <div class="roi__field">
-          <div class="roi__field-head"><span class="roi__field-label">Deine Closing-Rate</span><span class="roi__field-value"><span id="roiCloseOut">55</span>&nbsp;%</span></div>
-          <input id="roiClose" class="roi__slider" type="range" min="0" max="100" step="5" value="55" />
-          <div class="roi__scale"><span>0 %</span><span class="roi__scale-bench">Benchmark <b>55 %</b></span><span>100 %</span></div>
-          <span class="roi__field-hint">Von deinen 100 Erstgesprächen: wie viele werden echte Kunden? Der Benchmark zeigt 55 %, deine Zahl kann besser sein.</span>
-        </div>
-        <div class="roi__field">
-          <div class="roi__field-head"><span class="roi__field-label">Auftragswert</span><span class="roi__field-value">€&nbsp;<span id="roiAovOut">25.000</span></span></div>
-          <input id="roiAov" class="roi__slider" type="range" min="2500" max="150000" step="500" value="25000" />
-          <span class="roi__field-hint">Durchschnittlicher Auftragswert eines neuen Kunden bei dir.</span>
-        </div>
-      </div>
-
-      <div class="roi__results">
-        <div class="roi__metric roi__metric--big">
-          <div class="roi__metric-label">Pipeline · 90 Tage</div>
-          <div class="roi__metric-value" id="roiPipelineOut">€ 2.475.000</div>
-          <div class="roi__metric-hint">Bei aktuell eingestellten Hebeln, hochgerechnet auf ein Quartal.</div>
-          <div class="roi__metric-bar"><span class="roi__metric-bar-fill" id="roiPipelineBar"></span></div>
-        </div>
-        <div class="roi__metric"><div class="roi__metric-label">Erstgespräche / Monat</div><div class="roi__metric-value" id="roiApptsOut">60</div><div class="roi__metric-hint">vorqualifiziert, im Kalender</div></div>
-        <div class="roi__metric"><div class="roi__metric-label">Neukunden / Monat</div><div class="roi__metric-value" id="roiCustOut">33</div><div class="roi__metric-hint">aus den Terminen geclosed</div></div>
-        <div class="roi__metric"><div class="roi__metric-label">Auftragseingang / Monat</div><div class="roi__metric-value" id="roiRevOut">€ 825.000</div><div class="roi__metric-hint">durchschnittlich, bei den eingestellten Werten</div></div>
-        <div class="roi__metric"><div class="roi__metric-label">Pay-back</div><div class="roi__metric-value" id="roiPaybackOut">&lt; 1 Monat</div><div class="roi__metric-hint">bis sich das Programm refinanziert</div></div>
-      </div>
-    </div>
-
-    <div class="roi__cta-bar">
-      <div>
-        <div class="roi__cta-bar-eye">Dein nächster Schritt</div>
-        <div class="roi__cta-bar-title">Lass uns über <em>deine</em> Pipeline reden.</div>
-        <div class="roi__cta-bar-sub">30 Minuten mit Alexander Király: Er wird dir sagen, ob und wie viel Umsatz für dich drin ist. Keine Verkaufsshow.</div>
-      </div>
-      <div class="roi__cta-bar-actions">
-        <a href="/formular" class="btn btn--primary btn--lg">Kostenloses Analysegespräch sichern<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════ UNIFIED FOOTER ════════════ -->
-<!-- ════════════ UNIFIED FOOTER ════════════ -->
-<!-- ════════════ UNIFIED FOOTER (SalesEye-Style) ════════════ -->
-<footer class="sdfoot"><div class="sdfoot-in">
-<div class="sdfoot-top">
-<div class="sdfoot-brand"><img src="/assets/brand/salesdrive-logo.png" alt="SalesDrive"><p>Wir telefonieren. Du verkaufst. Direkter Draht zur Geschäftsführung. Aus Wien, für DACH.</p>
-<div class="sdfoot-soc"><a href="https://wa.me/436767951018" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg></a><a href="https://www.linkedin.com/company/lehner-consulting/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.instagram.com/salesdrive.at/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://www.youtube.com/@SalesDriveGmbH" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.11-2.12C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.39.58A3 3 0 0 0 .5 6.2 31.1 31.1 0 0 0 0 12a31.1 31.1 0 0 0 .5 5.8 3 3 0 0 0 2.11 2.12C4.5 20.5 12 20.5 12 20.5s7.5 0 9.39-.58A3 3 0 0 0 23.5 17.8 31.1 31.1 0 0 0 24 12a31.1 31.1 0 0 0-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a></div></div>
-<div class="sdfoot-col"><h5>Plattform</h5><a href="/#cases">Cases</a><a href="/branchen">Branchen</a><a href="/wissen">Wissen</a><a href="/referenzen">Referenzen</a></div>
-<div class="sdfoot-col"><h5>Unternehmen</h5><a href="/ueber-uns">Über uns</a><a href="/#team">Team</a><a href="/karriere">Karriere</a><a href="/zertifizierungen">Zertifizierungen</a></div>
-<div class="sdfoot-col"><h5>Kontakt</h5><a href="mailto:office@salesdrive.at">office@salesdrive.at</a><a href="tel:+436767951018">+43 676 795 10 18</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div>
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#000000"><link rel="icon" type="image/svg+xml" href="https://salesdrive.at/assets/brand/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="https://salesdrive.at/assets/brand/s2-favicon-48.png"><link rel="apple-touch-icon" href="https://salesdrive.at/assets/brand/s2-apple-touch-icon.png">
+<title>Kaltakquise-Rechner: Was bringt Telefonakquise? · SalesDrive</title>
+<meta name="description" content="Kaltakquise-Rechner: Stellen Sie Kundenwert und Abschlussrate ein und sehen Sie live Ihren möglichen Auftragseingang. Jede Annahme offengelegt. Jetzt rechnen.">
+<link rel="canonical" href="https://salesdrive.at/lohnt-sich">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<meta property="og:site_name" content="SalesDrive">
+<meta property="og:url" content="https://salesdrive.at/lohnt-sich">
+<meta property="og:title" content="Kaltakquise-Rechner: Was bringt Telefonakquise? · SalesDrive">
+<meta property="og:description" content="Kaltakquise-Rechner: Stellen Sie Kundenwert und Abschlussrate ein und sehen Sie live Ihren möglichen Auftragseingang. Jede Annahme offengelegt. Jetzt rechnen.">
+<meta property="og:image" content="https://salesdrive.at/assets/brand/og-default-2.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kaltakquise-Rechner: Was bringt Telefonakquise? · SalesDrive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kaltakquise-Rechner: Was bringt Telefonakquise? · SalesDrive">
+<meta name="twitter:description" content="Kaltakquise-Rechner: Stellen Sie Kundenwert und Abschlussrate ein und sehen Sie live Ihren möglichen Auftragseingang. Jede Annahme offengelegt. Jetzt rechnen.">
+<meta name="twitter:image" content="https://salesdrive.at/assets/brand/og-default-2.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","ProfessionalService"],"@id":"https://salesdrive.at/#organization","name":"SalesDrive GmbH","legalName":"SalesDrive GmbH","alternateName":"SalesDrive","url":"https://salesdrive.at/","logo":{"@type":"ImageObject","url":"https://salesdrive.at/assets/brand/salesdrive-logo.png"},"image":"https://salesdrive.at/assets/brand/og-default.jpg","description":"B2B-Telefonakquise (Outbound) aus Wien für den DACH-Raum. Deutschsprachige Sales-Profis legen Ihnen Abschlussgespräche mit Entscheidern in den Kalender. Jeder Call protokolliert und im Hub einsehbar.","slogan":"Wir telefonieren. Sie verkaufen.","telephone":"+43720257253","email":"office@salesdrive.at","foundingDate":"2023","foundingLocation":{"@type":"Place","name":"Wien"},"vatID":"ATU79430518","identifier":{"@type":"PropertyValue","propertyID":"Firmenbuchnummer","value":"FN 599821s"},"address":{"@type":"PostalAddress","streetAddress":"Obere Donaustraße 25","postalCode":"1020","addressLocality":"Wien","addressRegion":"Wien","addressCountry":"AT"},"location":{"@type":"Place","name":"Leopoldquartier","address":{"@type":"PostalAddress","streetAddress":"Obere Donaustraße 25","postalCode":"1020","addressLocality":"Wien","addressCountry":"AT"}},"geo":{"@type":"GeoCoordinates","latitude":48.2153,"longitude":16.3793},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}],"contactPoint":{"@type":"ContactPoint","telephone":"+43720257253","email":"office@salesdrive.at","contactType":"sales","areaServed":["AT","DE","CH"],"availableLanguage":["de"]},"areaServed":[{"@type":"Country","name":"Österreich"},{"@type":"Country","name":"Deutschland"},{"@type":"Country","name":"Schweiz"}],"knowsAbout":["B2B-Telefonakquise","Kaltakquise","Outbound-Vertrieb","Neukundengewinnung","Terminierung","B2B-Vertrieb"],"founder":[{"@type":"Person","@id":"https://salesdrive.at/ueber-uns#alexander-kiraly","name":"Alexander Kiraly","jobTitle":"Gründer und Geschäftsführer","url":"https://salesdrive.at/ueber-uns","sameAs":["https://www.linkedin.com/in/alexander-kiraly-2b32b71a9/"],"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Verkaufspsychologie-Experte mit TÜV Rheinland geprüfter Qualifikation","credentialCategory":"Personenzertifikat","recognizedBy":{"@type":"Organization","name":"TÜV Rheinland"},"url":"https://www.certipedia.com/quality_marks/0217466221?locale=de"}}],"sameAs":["https://www.linkedin.com/company/lehner-consulting/","https://www.instagram.com/salesdrive.at/","https://www.youtube.com/@SalesDriveGmbH","https://de.trustpilot.com/review/salesdrive.at"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://salesdrive.at/lohnt-sich#brotkrumen","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://salesdrive.at/"},{"@type":"ListItem","position":2,"name":"Kaltakquise-Rechner","item":"https://salesdrive.at/lohnt-sich"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://salesdrive.at/lohnt-sich#webpage","url":"https://salesdrive.at/lohnt-sich","name":"Kaltakquise-Rechner: Was bringt Telefonakquise? · SalesDrive","description":"Kaltakquise-Rechner: Stellen Sie Kundenwert und Abschlussrate ein und sehen Sie live Ihren möglichen Auftragseingang. Jede Annahme offengelegt. Jetzt rechnen.","inLanguage":"de-AT","isPartOf":{"@id":"https://salesdrive.at/#website"},"breadcrumb":{"@id":"https://salesdrive.at/lohnt-sich#brotkrumen"},"publisher":{"@id":"https://salesdrive.at/#organization"},"dateModified":"2026-12-09","about":{"@id":"https://salesdrive.at/lohnt-sich#rechner"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://salesdrive.at/assets/brand/og-default-2.jpg"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://salesdrive.at/lohnt-sich#rechner","name":"SalesDrive Kaltakquise-Rechner","url":"https://salesdrive.at/lohnt-sich","inLanguage":"de","applicationCategory":"BusinessApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Kaltakquise-Rechner für eine B2B-Telefonakquise-Kampagne von SalesDrive aus Wien: 4- oder 12-Monats-Kampagne, Ihr Kundenwert und Ihre Abschlussrate ergeben Ersttermine, neue Kunden und Auftragseingang. Hochrechnung zur Orientierung, keine Zusage.","publisher":{"@id":"https://salesdrive.at/#organization"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mit welchen Annahmen rechnet der Kaltakquise-Rechner?","acceptedAnswer":{"@type":"Answer","text":"Mit dem SalesDrive-Benchmark von rund 55 bis 60 Wählversuchen pro qualifiziertem Termin: 1,8 % der Wählversuche werden zum Ersttermin. Dazu kommen drei Rechenannahmen: 80 % erscheinen zum Erstgespräch, 30 % gehen weiter zum Abschlussgespräch und 90 % erscheinen dort. Mit Ihrer Abschlussrate werden daraus neue Kunden, mal Ihrem Kundenwert ergibt das den Auftragseingang."}},{"@type":"Question","name":"Wie viele Wählversuche umfasst eine Kampagne?","acceptedAnswer":{"@type":"Answer","text":"Die 3-Monats-Kampagne rechnet mit 3.000 Wählversuchen, die 6-Monats-Kampagne mit 6.000 und die 12-Monats-Kampagne mit 12.000 Wählversuchen. Telefoniert wird von deutschsprachigen Sales-Profis aus unserem Team in Wien."}},{"@type":"Question","name":"Welche Abschlussrate soll ich eintragen?","acceptedAnswer":{"@type":"Answer","text":"Die Abschlussrate im Abschlussgespräch: Wie viele Ihrer geführten Gespräche werden Kunde? Voreingestellt ist ein Beispielwert von 55 %. Kennen Sie Ihre eigene Quote, stellen Sie sie im Rechner zwischen 20 und 90 % ein."}},{"@type":"Question","name":"Wie schnell baut sich die Pipeline auf?","acceptedAnswer":{"@type":"Answer","text":"Die ersten Gespräche mit Interessenten führen wir meist schon in der ersten Woche nach Start der Telefonie, die ersten Abschlussgespräche folgen in der Regel drei bis vier Wochen nach dem Start der Kampagne. Danach baut sich Ihre Pipeline Woche für Woche konstant auf. Planen Sie die Kampagne deshalb langfristig."}},{"@type":"Question","name":"Ist das Ergebnis eine Zusage?","acceptedAnswer":{"@type":"Answer","text":"Nein. Alle Werte sind Hochrechnungen auf Basis der SalesDrive-Benchmarks und Ihrer Eingaben. Die Werte dienen zur Orientierung und sind keine Zusage. Was bei Ihnen konkret drin ist, klären wir im Analysegespräch."}},{"@type":"Question","name":"Welche Ergebnisse haben echte Kampagnen gebracht?","acceptedAnswer":{"@type":"Answer","text":"Das hängt von Angebot, Markt und Kundenwert ab. Unsere dokumentierten Fallstudien reichen von 67.000&nbsp;€ bis 342.000&nbsp;€ Auftragseingang. In Summe haben fünf dokumentierte Fallstudien aus 12.003 Erstansprachen 44 neue Kunden und 817.500&nbsp;€ Auftragseingang gebracht. Werte einzelner Kampagnen, keine Zusage."}},{"@type":"Question","name":"Warum ist das Analysegespräch kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Weil wir vor jeder Kampagne prüfen müssen, ob sie sich für Sie trägt. In 20 Minuten klären wir Zielgruppe, Kundenwert und Angebot, schätzen realistisch ein, was möglich ist, und nennen Ihnen die Preise. Natürlich hoffen wir, dass Sie danach Kunde werden. Aber nur, wenn es sich für Sie rechnet."}},{"@type":"Question","name":"Was kostet eine Kampagne?","acceptedAnswer":{"@type":"Answer","text":"Die Zusammenarbeit ist immer individuell. Einen Pauschalpreis gibt es nicht, weil Zielgruppe, Auftragswert und Kampagnenumfang den Aufwand bestimmen. Die Preise nennen wir Ihnen direkt im kostenlosen Analysegespräch. Mehr dazu: Was kostet Kaltakquise?"}}],"@id":"https://salesdrive.at/lohnt-sich#faq"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","@id":"https://salesdrive.at/z-management#video","name":"Video-Statement Christian Züger, Z Management AG","description":"Christian Züger, Geschäftsführer der Z Management AG, über die Zusammenarbeit mit SalesDrive: 77.000&nbsp;€ Auftragswert, 10 Ersttermine in Woche 1.","thumbnailUrl":["https://salesdrive.at/assets/video-thumbs/1205107122.jpg"],"uploadDate":"2026-06-27","duration":"PT2M36S","embedUrl":"https://player.vimeo.com/video/1205107122","inLanguage":"de","publisher":{"@id":"https://salesdrive.at/#organization"}}</script>
+<script id="fpre">/* Schriften früh laden (nicht über file://, dort scheitert CORS) */(function(d){if(location.protocol==='file:')return;['m1','m2'].forEach(function(n){var l=d.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='img/'+n+'.woff2';d.head.appendChild(l)})})(document)</script>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/sub.css"><link rel="stylesheet" href="/sub_leistung.css"><link rel="stylesheet" href="/frames.css"><link rel="stylesheet" href="/apple.css"><link rel="stylesheet" href="/unify.css"><script>/* Meta Pixel: Skript lädt sd-track.js erst nach Einwilligung */
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];f.__sdPixelSrc=v}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1328450886138191');fbq('track','PageView');</script><script src="/sd-track.js" defer></script></head><body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fdcf5"/><stop offset=".5" stop-color="#3ea8d0"/><stop offset="1" stop-color="#1d6ea6"/></linearGradient>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9f0ff"/><stop offset=".5" stop-color="#6fcdf0"/><stop offset="1" stop-color="#3ea8d0"/></linearGradient>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fcdf0"/><stop offset="1" stop-color="#1d6ea6"/></linearGradient>
+</defs></svg>
+<header class="gn" id="gn"><div class="gn-in">
+<a class="gn-logo" href="/" aria-label="SalesDrive Startseite"><img class="gn-lw" src="/img/logo_w.webp" alt="" width="300" height="61"><img class="gn-ld" src="/img/logo.webp" alt="" width="300" height="61"></a>
+<nav class="gn-l" aria-label="Hauptnavigation"><span class="gn-ind" aria-hidden="true"></span><a href="/#hub">Hub</a><a href="/#ergebnisse">Referenzen</a>
+<div class="gn-dd"><button type="button" aria-expanded="false" aria-controls="gn-fly">Branchen<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
+<div class="gn-fly" id="gn-fly"><div class="gn-fly-in"><div><h3>Für wen wir telefonieren.</h3><ul><li><a href="/branchen/markenagenturen">Markenagenturen</a></li><li><a href="/branchen/pr-kommunikation">PR &amp; Kommunikation</a></li><li><a href="/branchen/filmproduktion">Filmproduktion</a></li><li><a href="/branchen/eventagenturen">Eventagenturen</a></li><li><a href="/branchen/software-saas">Software &amp; SaaS</a></li><li><a href="/branchen/industrielle-kommunikation">Industrielle Kommunikation</a></li><li><a href="/branchen/personalberatung">Personalberatung</a></li><li><a href="/branchen/werbetechnik-print">Werbetechnik &amp; Print</a></li><li><a href="/branchen/maschinen-anlagenbau">Maschinen- &amp; Anlagenbau</a></li><li><a href="/branchen/it-systemhaeuser-msp">IT-Systemhäuser &amp; MSP</a></li><li><a href="/branchen/immobilienwirtschaft">Immobilienwirtschaft</a></li><li><a href="/branchen/unternehmensberatung">Unternehmensberatung</a></li></ul></div>
+<a class="gn-fly-card" href="/branchen"><b>Alle Branchen im Überblick</b><span>Wie wir in Ihrer Branche Entscheider erreichen.</span><i>Branchen ansehen ›</i></a></div></div></div>
+<a href="/wissen">Wissen</a><a href="/#team">Über uns</a><a href="/karriere">Karriere</a></nav>
+<a class="gn-c" href="/formular">Analysegespräch sichern</a>
+<button class="gn-burger" type="button" aria-label="Menü öffnen" aria-controls="gn-m" aria-expanded="false"><i></i><i></i></button></div></header>
+<div class="gn-m" id="gn-m" aria-label="Menü">
+<nav class="gn-m-big" aria-label="Hauptnavigation mobil"><a class="gn-st" href="/">Start<span class="sr">seite</span></a><a class="gn-st" href="/#hub">Der Hub</a><a class="gn-st" href="/#ergebnisse">Referenzen</a><a class="gn-st" href="/branchen">Branchen</a><a class="gn-st" href="/wissen">Wissen</a><a class="gn-st" href="/#team">Über uns</a><a class="gn-st" href="/karriere">Karriere</a></nav>
+<div class="gn-m-sub gn-st"><h3>Mehr</h3><a href="/lohnt-sich">Lohnt sich das? Der Rechner</a><a href="/#tuev">Gründer-Qualifikation (TÜV)</a><a href="/#dach">Büro Wien</a></div>
+<div class="gn-m-cta gn-st"><a class="pill" href="/formular">Kostenloses Analysegespräch</a><a class="lnk" href="tel:+43720257253">+43 720 257 253</a></div>
 </div>
-<div class="sdfoot-bot"><span>© 2026 SalesDrive GmbH · FN 599821s · HG Wien · UID ATU79430518</span><span class="sdfoot-status"><i></i>Alle Systeme operativ</span></div>
+<main id="inhalt" class="sb">
+<section class="sb-hero sb-hero-sp"><div class="wrap"><div class="sb-hero-g"><div class="sb-hero-t"><span class="chip">Rechner · Lohnt sich das?</span><h1 class="sb-h1">Kaltakquise-Rechner: Was bringt Ihnen eine <span class="gr2">Kampagne?</span></h1><p class="lede sb-lede">Der Kaltakquise-Rechner zeigt live, was eine Telefonakquise-Kampagne bei Ihrem Kundenwert bringen kann. Stellen Sie zwei Zahlen ein. Transparent gerechnet, Stufe für Stufe.</p><div class="acts l"><a class="pill lg" href="#rechner">Zum Rechner</a><a class="go" href="/formular">Direkt zum Analysegespräch</a></div><ul class="sb-beleg"><li><b>2</b> Zahlen einstellen</li><li><b>3, 6 oder 12</b> Monate Laufzeit</li><li><b>0&nbsp;€</b> kostenlos, ohne Anmeldung</li></ul><div class="sb-trust"><a href="/tuev"><img src="/img/tuv.webp" alt="TÜV Rheinland Prüfzeichen" width="500" height="184" loading="lazy" decoding="async" srcset="/img/tuv-w320.webp 320w, /img/tuv.webp 500w" sizes="(max-width:479px) 40vw, (max-width:799px) 40vw, (max-width:1199px) 24vw, 236px"><span>Gründer mit TÜV-geprüfter Qualifikation</span></a><a href="https://de.trustpilot.com/review/salesdrive.at" target="_blank" rel="noopener"><span class="stars"><i></i><i></i><i></i><i></i><i></i></span><span><b>Hervorragend</b> auf Trustpilot</span></a></div></div><div class="sb-hero-m"><figure class="sb-hero-b sb-hero-q"><img src="/img/whiteboard.webp" alt="Strategie-Session am Whiteboard im SalesDrive-Büro in Wien" width="1400" height="788" fetchpriority="high" style="object-position:50% 45%" srcset="/img/whiteboard-w640.webp 640w, /img/whiteboard.webp 2000w" sizes="(max-width:479px) 100vw, (max-width:799px) 100vw, (max-width:1199px) 100vw, 1293px"></figure><div class="sb-sw sb-sw-ol sb-sw-hell" aria-hidden="true"><span class="sb-sw-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M8 6.5h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span><span class="sb-sw-x"><b class="sb-sw-w">1,8 %</b><b>der Wählversuche werden zum Ersttermin</b><small>SalesDrive-Benchmark, rund 55 bis 60 Wählversuche pro Termin</small></span></div><div class="sb-sw sb-sw-ur sb-sw-hell" aria-hidden="true"><span class="sb-sw-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg></span><span class="sb-sw-x"><b>Jede Annahme offengelegt</b><small>Stufe für Stufe, mit Herkunft</small></span></div></div></div><aside class="sb-kurz" aria-label="Kurz gesagt"><div class="sb-kurz-i"><div class="sb-kurz-k"><span class="sb-kurz-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></span><p class="sb-kurz-t">Kurz gesagt</p><p class=sb-kurz-s>Stand: Dezember 2026</p></div><div class="sb-kurz-b"><p class="sb-kurz-x">Der Kaltakquise-Rechner der SalesDrive GmbH, B2B-Telefonakquise aus Wien für den DACH-Raum, zeigt live, was eine Kampagne bei Ihrem Kundenwert bringen kann. Gerechnet wird mit 3.000 Wählversuchen in 3 Monaten, 6.000 in 6 Monaten oder 12.000 in 12 Monaten, rund 55 bis 60 Wählversuchen pro qualifiziertem Termin und Ihrer Abschlussrate. Das Ergebnis ist eine Hochrechnung zur Orientierung, keine Zusage.</p><ul class=sb-kurz-p><li>Kundenwert von 2.500&nbsp;€ bis 150.000&nbsp;€</li><li>Abschlussrate von 20 bis 90 %</li><li>Forecast Monat für Monat</li></ul></div></div></aside><div class="sb-by sb-by-o"><p><span>Aktualisiert am <time datetime="2026-12-09">9. Dezember 2026</time></span></p></div></div></section>
+<section class="sec sb-sec gray" aria-labelledby="rechner"><div class="wrap"><div class="hd sb-hd"><span class=chip>Live · jede Annahme offengelegt</span><h2 class="t1" id="rechner">Was bringt eine Kampagne bei Ihrem Kundenwert?</h2><p class=lede>Laufzeit wählen, Kundenwert und Abschlussrate einstellen. Das Ergebnis rechnet sofort mit.</p></div><div class="sbleistung-calc" id="lsr"><div class="sbleistung-ctl"><p class="sbleistung-k">Ihre Zahlen</p><div class="sbleistung-seg" role="group" aria-label="Laufzeit der Kampagne"><button type="button" data-camp="3" aria-pressed="false">3 Monate</button><button type="button" data-camp="6" aria-pressed="false">6 Monate</button><button type="button" data-camp="12" aria-pressed="true">12 Monate</button></div><p class="sbleistung-note"><span data-k="wv">12.000</span> Wählversuche über <span data-k="m">12</span> Monate, von deutschsprachigen Sales-Profis</p><div class="sbleistung-f"><label for="lsr-aov">Kundenwert</label><output for="lsr-aov" data-k="aov">22.000&nbsp;€</output></div><input class="sbleistung-in" id="lsr-aov" type="range" min="2500" max="150000" step="500" value="22000" aria-describedby="lsr-aov-h"><p class="sbleistung-h" id="lsr-aov-h">Durchschnittlicher Auftragswert eines neuen Kunden bei Ihnen, von 2.500&nbsp;€ bis 150.000&nbsp;€.</p><div class="sbleistung-f"><label for="lsr-rate">Abschlussrate</label><output for="lsr-rate" data-k="rate">55 %</output></div><input class="sbleistung-in" id="lsr-rate" type="range" min="20" max="90" step="5" value="55" aria-describedby="lsr-rate-h"><p class="sbleistung-h" id="lsr-rate-h">Wie viele Ihrer geführten Abschlussgespräche werden Kunde? Voreingestellt ist ein Beispielwert von 55 %, möglich sind 20 bis 90 %.</p><p class="sbleistung-nojs">Ohne JavaScript sehen Sie hier die Beispielrechnung mit 22.000&nbsp;€ Kundenwert, 55 % Abschlussrate und 12 Monaten.</p></div><div class="sbleistung-res" data-theme="dark"><p class="sbleistung-k">Auftragseingang über die Kampagne</p><p class="sbleistung-big" aria-live="polite"><span data-k="rev">564.538&nbsp;€</span></p><p class="sbleistung-sub">geschätzt, bei Ihren Zahlen und dem SalesDrive-Benchmark</p><dl class="sbleistung-dl"><div><dt>Wählversuche</dt><dd><span data-k="wv">12.000</span></dd><dd>über die Kampagne</dd></div><div><dt>Ersttermine</dt><dd><span data-k="t">216</span></dd><dd>vereinbart, im Kalender</dd></div><div><dt>Neue Kunden</dt><dd><span data-k="k">25,7</span></dd><dd>aus den Terminen geschlossen</dd></div><div><dt>Ihr Aufwand</dt><dd>≈ 2 Stunden</dd><dd>für Setup und Freigaben</dd></div></dl><p class="sbleistung-miss">Rechnerisch heißt das: Jeder Monat ohne Kampagne ist im Schnitt <span data-k="revM">47.045&nbsp;€</span> Auftragseingang, der nicht entsteht.</p></div></div><p class="sb-src sbleistung-src">Alle Werte sind Hochrechnungen auf Basis der SalesDrive-Benchmarks und Ihrer Eingaben. Die Werte dienen zur Orientierung und sind keine Zusage. Was bei Ihnen konkret drin ist, klären wir im <a href="/formular">Analysegespräch</a>.</p><ul class="sb-il c3"><li><span class="sb-il-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></span><div><h3>Kein Wort ohne Ihre Freigabe</h3><p>Zielliste, Skript und Tonalität geben Sie vorher frei.</p></div></li><li><span class="sb-il-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><h3>Termine direkt in Ihrem Kalender</h3><p>mit Gesprächsnotiz vor jedem Termin.</p></div></li><li><span class="sb-il-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3>Jeder Call im Hub einsehbar</h3><p>protokolliert und nach 12 Qualitätskriterien bewertet.</p></div></li></ul></div></section>
+<section class="sec sb-sec" aria-labelledby="so-rechnen-wir"><div class="wrap"><div class="hd sb-hd"><span class=chip>So rechnen wir</span><h2 class="t1" id="so-rechnen-wir">Wie rechnet der Kaltakquise-Rechner?</h2><p class=lede>Vom ersten Wählversuch bis zum Auftragseingang. Jede Stufe mit Ihren Zahlen, jede Quote mit ihrer Herkunft.</p></div><figure class="sb-tab"><figcaption>Vom ersten Wählversuch bis zum Auftragseingang</figcaption><table><thead><tr><th scope="col">Stufe</th><th scope="col">Quote</th><th scope="col">Herkunft</th><th scope="col">Ergebnis</th></tr></thead><tbody><tr><th scope="row">Wählversuche</th><td data-l="Quote"></td><td data-l="Herkunft">Kampagnenumfang</td><td data-l="Ergebnis"><span data-k="wv">12.000</span></td></tr><tr><th scope="row">Ersttermine vereinbart</th><td data-l="Quote">1,8 %</td><td data-l="Herkunft">SalesDrive-Benchmark</td><td data-l="Ergebnis"><span data-k="t">216</span></td></tr><tr><th scope="row">Erstgespräche geführt</th><td data-l="Quote">80 % Show-up</td><td data-l="Herkunft">Rechenannahme</td><td data-l="Ergebnis"><span data-k="eg">173</span></td></tr><tr><th scope="row">Abschlussgespräche vereinbart</th><td data-l="Quote">30 % weiter</td><td data-l="Herkunft">Rechenannahme</td><td data-l="Ergebnis"><span data-k="av">52</span></td></tr><tr><th scope="row">Abschlussgespräche geführt</th><td data-l="Quote">90 % Show-up</td><td data-l="Herkunft">Rechenannahme</td><td data-l="Ergebnis"><span data-k="ah">47</span></td></tr><tr><th scope="row">Neue Kunden</th><td data-l="Quote"><span data-k="rate">55 %</span> Abschlussrate</td><td data-l="Herkunft">Ihre Eingabe</td><td data-l="Ergebnis"><span data-k="k">25,7</span></td></tr><tr><th scope="row">Auftragseingang</th><td data-l="Quote"><span data-k="aov">22.000&nbsp;€</span> Kundenwert</td><td data-l="Herkunft">Ihre Eingabe</td><td data-l="Ergebnis"><b><span data-k="rev">564.538&nbsp;€</span></b></td></tr></tbody></table><p class=sb-src>Stufen gerundet angezeigt, gerechnet wird mit exakten Werten. 1,8 % entsprechen rund 55 bis 60 Wählversuchen pro qualifiziertem Termin.</p></figure><p class="sbl-nach">Woher der Benchmark kommt und wie viele Anrufe ein B2B-Termin braucht, steht in den Artikeln <a href="/wissen/kaltakquise-benchmarks">Kaltakquise in Zahlen: Benchmarks aus 1,8 Millionen Wählversuchen</a> und <a href="/wissen/wie-viele-anrufe-pro-termin">Wie viele Anrufe braucht ein B2B-Termin?</a></p></div></section>
+<section class="sec sb-sec gray" aria-labelledby="forecast"><div class="wrap"><div class="hd sb-hd"><span class=chip>Forecast</span><h2 class="t1" id="forecast">Wie entwickelt sich Ihr Auftragseingang über die Zeit?</h2><p class=lede>Die ersten zwei Wochen richten wir Liste, Gesprächsleitfaden und Tracking ein. Ab Woche 3 läuft die Akquise auf Tempo, nach 6 bis 8 Wochen ist die volle Schlagzahl erreicht und Ihre Pipeline füllt sich planbar.</p></div><figure class="sbleistung-fc"><p class="sbleistung-fc-t"><span data-k="fc">Bis Monat 12: 564.538&nbsp;€ Auftragseingang kumuliert</span></p><ol class="sbleistung-fc-b" aria-hidden="true"><li><i style="transform:scaleY(0.0198)"></i><span>1</span></li><li><i style="transform:scaleY(0.1123)"></i><span>2</span></li><li><i style="transform:scaleY(0.1949)"></i><span>3</span></li><li><i style="transform:scaleY(0.2775)"></i><span>4</span></li><li><i style="transform:scaleY(0.3807)"></i><span>5</span></li><li><i style="transform:scaleY(0.4633)"></i><span>6</span></li><li><i style="transform:scaleY(0.5458)"></i><span>7</span></li><li><i style="transform:scaleY(0.6491)"></i><span>8</span></li><li><i style="transform:scaleY(0.7316)"></i><span>9</span></li><li><i style="transform:scaleY(0.8142)"></i><span>10</span></li><li><i style="transform:scaleY(0.9174)"></i><span>11</span></li><li><i style="transform:scaleY(1.0000)"></i><span>12</span></li></ol><figcaption>Auftragseingang kumuliert, Monat für Monat. Hochrechnung zur Orientierung.</figcaption></figure><div class="sbl-mt"><ol class="sb-zl n3"><li><span class="sb-zl-n" aria-hidden="true">01</span><div class="sb-zl-c"><small>Woche 1 und 2</small><h3>Einrichten</h3><p>Wir richten Liste, Gesprächsleitfaden und Tracking ein.</p></div></li><li><span class="sb-zl-n" aria-hidden="true">02</span><div class="sb-zl-c"><small>ab Woche 3</small><h3>Akquise auf Tempo</h3><p>Unsere Sales-Profis telefonieren Ihre freigegebene Zielliste ab.</p></div></li><li><span class="sb-zl-n" aria-hidden="true">03</span><div class="sb-zl-c"><small>nach 6 bis 8 Wochen</small><h3>Volle Schlagzahl</h3><p>Ihre Pipeline füllt sich planbar.</p></div></li></ol></div></div></section>
+<section class="sec sb-sec" aria-labelledby="vergleich"><div class="wrap"><div class="hd sb-hd"><span class=chip>Kampagnenvarianten</span><h2 class="t1" id="vergleich">3, 6 oder 12 Monate: Welche Kampagne bringt mehr?</h2><p class=lede>Gleicher Kundenwert, gleiche Abschlussrate. Nur die Laufzeit und die Zahl der Wählversuche ändern sich.</p></div><ul class="sb-bn c3"><li class="sb-bn-k sb-bn-weiss"><div><span class="sb-bn-x"><small>3 Monate · 3.000 Wählversuche</small><b class="sb-bn-w"><span data-k="r3">141.134&nbsp;€</span></b><h3>Auftragseingang</h3><p><span data-k="t3">54</span> Ersttermine · <span data-k="k3">6,4</span> neue Kunden · im Schnitt <span data-k="m3">47.045&nbsp;€</span> pro Monat</p></span></div></li><li class="sb-bn-k sb-bn-weiss"><div><span class="sb-bn-x"><small>6 Monate · 6.000 Wählversuche</small><b class="sb-bn-w"><span data-k="r6">282.269&nbsp;€</span></b><h3>Auftragseingang</h3><p><span data-k="t6">108</span> Ersttermine · <span data-k="k6">12,8</span> neue Kunden · im Schnitt <span data-k="m6">47.045&nbsp;€</span> pro Monat</p></span></div></li><li class="sb-bn-k sb-bn-dunkel"><div><span class="sb-bn-x"><small>12 Monate · 12.000 Wählversuche</small><b class="sb-bn-w"><span data-k="r12">564.538&nbsp;€</span></b><h3>Auftragseingang</h3><p><span data-k="t12">216</span> Ersttermine · <span data-k="k12">25,7</span> neue Kunden · im Schnitt <span data-k="m12">47.045&nbsp;€</span> pro Monat</p></span></div></li></ul><div class="sbl-mt sbl-nurdesk"><figure class="sb-tab"><figcaption>Gleicher Kundenwert (<span data-k="aov">22.000&nbsp;€</span>), gleiche Abschlussrate (<span data-k="rate">55 %</span>)</figcaption><table><thead><tr><th scope="col">Kennzahl</th><th scope="col">3 Monate (3.000 Wählversuche)</th><th scope="col">6 Monate (6.000 Wählversuche)</th><th scope="col">12 Monate (12.000 Wählversuche)</th></tr></thead><tbody><tr><th scope="row">Ersttermine</th><td data-l="3 Monate (3.000 Wählversuche)"><span data-k="t3">54</span></td><td data-l="6 Monate (6.000 Wählversuche)"><span data-k="t6">108</span></td><td data-l="12 Monate (12.000 Wählversuche)"><span data-k="t12">216</span></td></tr><tr><th scope="row">Neue Kunden</th><td data-l="3 Monate (3.000 Wählversuche)"><span data-k="k3">6,4</span></td><td data-l="6 Monate (6.000 Wählversuche)"><span data-k="k6">12,8</span></td><td data-l="12 Monate (12.000 Wählversuche)"><span data-k="k12">25,7</span></td></tr><tr><th scope="row">Auftragseingang</th><td data-l="3 Monate (3.000 Wählversuche)"><span data-k="r3">141.134&nbsp;€</span></td><td data-l="6 Monate (6.000 Wählversuche)"><span data-k="r6">282.269&nbsp;€</span></td><td data-l="12 Monate (12.000 Wählversuche)"><span data-k="r12">564.538&nbsp;€</span></td></tr><tr><th scope="row">Auftragseingang pro Monat (Schnitt)</th><td data-l="3 Monate (3.000 Wählversuche)"><span data-k="m3">47.045&nbsp;€</span></td><td data-l="6 Monate (6.000 Wählversuche)"><span data-k="m6">47.045&nbsp;€</span></td><td data-l="12 Monate (12.000 Wählversuche)"><span data-k="m12">47.045&nbsp;€</span></td></tr></tbody></table><p class=sb-src>Alle drei Varianten mit demselben SalesDrive-Benchmark und denselben Quoten wie oben. Hochrechnung zur Orientierung, keine Zusage.</p></figure></div></div></section>
+<section class="sec sb-sec dark" data-theme="dark" aria-labelledby="belege"><div class="wrap"><div class="hd sb-hd"><span class=chip>Aus 5 dokumentierten Kampagnen</span><h2 class="t1" id="belege">So wird aus Anrufen <span class="grad">Umsatz.</span></h2><p class=lede>Der Rechner ist eine Hochrechnung. Diese Zahlen sind echt: Linkbroker.io, Putz &amp; Stingl Events, Z Management AG, Menschen im Vertrieb und RINK GmbH, alle mit Klarnamen und Kundenfreigabe.</p></div><div class="sb-2c" style="--a:1fr;--b:1fr"><div><figure class="sb-tr"><figcaption>Aggregat der fünf veröffentlichten Kundenkampagnen</figcaption><ol><li style="--w:100%"><i aria-hidden="true"></i><b>12.003</b><span>Erstansprachen per Telefon</span></li><li style="--w:86%"><i aria-hidden="true"></i><b>235</b><span>Ersttermine</span></li><li style="--w:71%"><i aria-hidden="true"></i><b>66</b><span>Abschlussgespräche mit Entscheidern</span></li><li style="--w:56%"><i aria-hidden="true"></i><b>44</b><span>neue Kunden</span></li><li style="--w:42%"><i aria-hidden="true"></i><b>817.500&nbsp;€</b><span>Auftragseingang</span></li></ol><p class=sb-src>Summe aus fünf dokumentierten Fallstudien mit Namen und Kundenfreigabe. Werte einzelner Kampagnen, keine Zusage.</p></figure></div><div><div class="sb-prose"><p>Der Rechner arbeitet mit dem Benchmark von rund 55 bis 60 Wählversuchen pro qualifiziertem Termin. Die fünf veröffentlichten Kampagnen zeigen, was in echten Märkten daraus wurde: im Schnitt rund 51 Wählversuche pro Erstgespräch und rund 18.600&nbsp;€ Auftragseingang je neuem Kunden.</p><p>Die Spanne ist groß. Je nach Kampagne brauchte es zwischen rund 28 und rund 72 Wählversuchen für ein Erstgespräch. Entscheidend sind Zielgruppe, Liste und Angebot.</p></div></div></div><div class="sbl-mt"><figure class="sb-tab"><figcaption>Die fünf Kampagnen einzeln</figcaption><table><thead><tr><th scope="col">Fallstudie</th><th scope="col">Ansprachen</th><th scope="col">Erstgespräche</th><th scope="col">Abschluss&shy;gespräche</th><th scope="col">Neukunden</th><th scope="col">Ergebnis</th></tr></thead><tbody><tr><th scope="row"><a href="/linkbroker">Linkbroker.io</a></th><td data-l="Ansprachen">2.850</td><td data-l="Erstgespräche">101</td><td data-l="Abschluss­gespräche">27</td><td data-l="Neukunden">20</td><td data-l="Ergebnis">342.000&nbsp;€</td></tr><tr><th scope="row"><a href="/putzandstingl">Putz &amp; Stingl Events</a></th><td data-l="Ansprachen">3.200</td><td data-l="Erstgespräche">45</td><td data-l="Abschluss­gespräche">16</td><td data-l="Neukunden">9</td><td data-l="Ergebnis">259.000&nbsp;€</td></tr><tr><th scope="row"><a href="/z-management">Z Management AG</a></th><td data-l="Ansprachen">3.650</td><td data-l="Erstgespräche">56</td><td data-l="Abschluss­gespräche">14</td><td data-l="Neukunden">9</td><td data-l="Ergebnis">77.000&nbsp;€</td></tr><tr><th scope="row"><a href="/menschen-im-vertrieb">Menschen im Vertrieb</a></th><td data-l="Ansprachen">1.437</td><td data-l="Erstgespräche">21</td><td data-l="Abschluss­gespräche">5</td><td data-l="Neukunden">3</td><td data-l="Ergebnis">72.500&nbsp;€</td></tr><tr><th scope="row"><a href="/rink-media">RINK GmbH</a></th><td data-l="Ansprachen">866</td><td data-l="Erstgespräche">12</td><td data-l="Abschluss­gespräche">4</td><td data-l="Neukunden">3</td><td data-l="Ergebnis">67.000&nbsp;€</td></tr></tbody></table><p class=sb-src>Ergebnis: Auftragseingang, bei Z Management AG Auftragswert, bei Menschen im Vertrieb Umsatz. Ansprachen: Erstansprachen oder Wählversuche per Telefon. Erstgespräche: bei Linkbroker.io, Putz &amp; Stingl Events und RINK GmbH als Ersttermine ausgewiesen. Werte einzelner Kampagnen, keine Zusage.</p></figure></div><h3 class="sbl-h3 sbl-mt">Eine der fünf Kampagnen im Detail</h3><article class="sb-fs"><div class="sb-fs-g"><div class="sb-fs-v"><img src="/img/v4.webp" alt="Video-Statement Christian Züger, Z Management AG" width="960" height="540" loading="lazy" decoding="async" srcset="/img/v4-w640.webp 640w, /img/v4.webp 1280w" sizes="(max-width:479px) 90vw, (max-width:799px) 94vw, (max-width:1199px) 94vw, 600px"><button type="button" class="sb-vid" data-v="1205107122" data-h="" aria-label="Video-Statement von Christian Züger abspielen"><i aria-hidden="true"></i></button><p class="sb-fs-vn">Das Video kommt von Vimeo und wird erst geladen, wenn Sie auf Abspielen klicken.</p></div><div class="sb-fs-t"><p class="sb-fs-k">Fallstudie · Industrielle Kommunikation, Schweiz</p><h4 class="sb-fs-h">Z Management AG: 77.000&nbsp;€ Auftragswert seit Kampagnenstart.</h4><ol class="sb-fs-z"><li><b>3.650</b><span>Wählversuche</span></li><li><b>56</b><span>Erstgespräche</span></li><li><b>14</b><span>Abschlussgespräche</span></li><li><b>9</b><span>Neukunden</span></li><li><b>77.000&nbsp;€</b><span>Auftragswert</span></li></ol><blockquote class="sb-fs-q"><p>„Relativ schnell nach dem Kampagnenstart war mein Kalender mit sehr vielen Terminen fast geflutet. Diese Woche waren es rund 10 Ersttermine, das ist sehr viel.“</p><footer><img src="/img/f_zm.webp" alt="Christian Züger" width="200" height="250" loading="lazy" decoding="async"><span><b>Christian Züger</b>Geschäftsführer der Z Management AG</span></footer></blockquote></div></div><dl class="sb-fs-d"><div><dt>Ausgangslage</dt><dd>Kein planbarer Weg zu Neukunden, ein erklärungsbedürftiges Angebot und eine skeptische Branche. Die eigentliche Hürde: an die Entscheider herankommen.</dd></div><div><dt>Lösung</dt><dd>Aus einem komplizierten Angebot wurde gemeinsam ein klares No-Brainer-Angebot. SalesDrive übernahm die Erstansprache bis zum Termin mit dem Entscheider.</dd></div><div><dt>Ergebnis</dt><dd>In der ersten Woche nach Kampagnenstart standen rund 10 Ersttermine im Kalender. Seit Kampagnenstart kamen 9 neue Kunden und 77.000&nbsp;€ Auftragswert dazu, aus einem Prozess, der sich wiederholen lässt.</dd></div></dl><p class="sb-fs-n">Werte einer einzelnen, mit Kundenfreigabe dokumentierten Kampagne. Keine Zusage für künftige Ergebnisse. <a class="go" href="/z-management">Zur Fallstudie Z Management AG</a></p></article><h3 class="sbl-h3 sbl-mt">Was Kunden über die Zusammenarbeit sagen</h3><p class="sb-st2-tp"><a href="https://de.trustpilot.com/review/salesdrive.at" target="_blank" rel="noopener"><span class="stars"><i></i><i></i><i></i><i></i><i></i></span><span><b>Hervorragend</b> auf Trustpilot</span></a></p><div class="sb-st2s n3"><figure class="sb-st2"><span class="sb-qm" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M0 24V14.4C0 6.1 4.3 1.3 12.2 0l1.3 3.6C9 5 6.8 7.6 6.6 11.2H13V24zm18 0V14.4C18 6.1 22.3 1.3 30.2 0l1.3 3.6C27 5 24.8 7.6 24.6 11.2H31V24z"/></svg></span><blockquote><p>„SalesDrive hat bei uns eine echte Lücke geschlossen. Mein größter Gewinn: Ich schlafe besser, weil ich weiß, dass unsere Akquise in den besten Händen ist.“</p></blockquote><figcaption><img src="/img/f_ps.webp" alt="Gert Zaunbauer" width="200" height="200" loading="lazy" decoding="async"><span><b>Gert Zaunbauer</b>Geschäftsführer der Putz &amp; Stingl Events und Public Relation GmbH</span></figcaption></figure><figure class="sb-st2"><span class="sb-qm" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M0 24V14.4C0 6.1 4.3 1.3 12.2 0l1.3 3.6C9 5 6.8 7.6 6.6 11.2H13V24zm18 0V14.4C18 6.1 22.3 1.3 30.2 0l1.3 3.6C27 5 24.8 7.6 24.6 11.2H31V24z"/></svg></span><blockquote><p>„Schon in der zweiten Woche hatten wir das erste Abschlussgespräch und in der dritten Woche ein bestätigtes Angebot, schneller, als wir es erwartet hätten.“</p></blockquote><figcaption><img src="/img/t_julian.webp" alt="Julian Kirfel" width="200" height="200" loading="lazy" decoding="async"><span><b>Julian Kirfel</b>CMO und Co-Founder, Linkbroker.io (JustScale GmbH)</span></figcaption></figure><figure class="sb-st2"><span class="sb-qm" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M0 24V14.4C0 6.1 4.3 1.3 12.2 0l1.3 3.6C9 5 6.8 7.6 6.6 11.2H13V24zm18 0V14.4C18 6.1 22.3 1.3 30.2 0l1.3 3.6C27 5 24.8 7.6 24.6 11.2H31V24z"/></svg></span><blockquote><p>„SalesDrive arbeitet extrem strukturiert und professionell. So stellt man sich verlässliche Vertriebsunterstützung vor.“</p></blockquote><figcaption><img src="/img/t_philipp.webp" alt="Philipp Nitschmann, MAS" width="200" height="200" loading="lazy" decoding="async"><span><b>Philipp Nitschmann, MAS</b>Geschäftsführer der R. N. Personalagentur GmbH</span></figcaption></figure></div><ul class="sbl-lk"><li><a href="/wissen/kaltakquise-benchmarks">Alle Benchmarks aus 1,8 Millionen Wählversuchen ansehen<i aria-hidden="true"></i></a></li><li><a href="/referenzen">Alle Fallstudien<i aria-hidden="true"></i></a></li></ul></div></section>
+<section class="sec sb-sec" aria-labelledby="naechster-schritt"><div class="wrap"><div class="hd sb-hd"><span class=chip>Nächster Schritt</span><h2 class="t1" id="naechster-schritt">Die Rechnung geht auf? So geht es weiter.</h2><p class=lede>Im Analysegespräch prüfen wir Ihre Zahlen mit Ihnen. Kostenlos, 20 Minuten, unverbindlich. Ehrliche Absage, wenn es nicht passt.</p></div><ol class="sb-zl n3"><li><span class="sb-zl-n" aria-hidden="true">01</span><div class="sb-zl-c"><small>60 Sekunden</small><h3>Formular ausfüllen und Termin wählen</h3><p>Ein paar kurze Fragen zu Ihrem Unternehmen und Ihrer Zielgruppe. Danach wählen Sie direkt Ihren Termin mit Alexander Kiraly.</p></div></li><li><span class="sb-zl-n" aria-hidden="true">02</span><div class="sb-zl-c"><small>20 Minuten</small><h3>Analysegespräch mit Alexander Kiraly</h3><p>Wir prüfen ehrlich, ob die Voraussetzungen passen, und nennen Ihnen die Preise. Kostenlos und unverbindlich. Passt es nicht, sagen wir es Ihnen offen.</p></div></li><li><span class="sb-zl-n" aria-hidden="true">03</span><div class="sb-zl-c"><small>Kampagnenstart</small><h3>Strategiegespräch, Freigabe, Kampagnenstart</h3><p>Zielgruppe, Aufhänger und Leitfaden legen wir gemeinsam fest. Zielliste, Skript und Tonalität geben Sie schriftlich frei. Danach startet die Kampagne.</p></div></li></ol></div></section>
+<section class="sec sb-sec gray sb-faqs" aria-labelledby="faq"><div class="wrap"><div class="hd sb-hd"><h2 class="t1" id="faq">Fragen zum Kaltakquise-Rechner.</h2><p class=lede>Annahmen, Laufzeit, Abschlussrate und was danach kommt.</p></div><div class="sb-faq"><div class="faq"><details open><summary>Mit welchen Annahmen rechnet der Kaltakquise-Rechner?</summary><p>Mit dem SalesDrive-Benchmark von rund 55 bis 60 Wählversuchen pro qualifiziertem Termin: 1,8 % der Wählversuche werden zum Ersttermin. Dazu kommen drei Rechenannahmen: 80 % erscheinen zum Erstgespräch, 30 % gehen weiter zum Abschlussgespräch und 90 % erscheinen dort. Mit Ihrer Abschlussrate werden daraus neue Kunden, mal Ihrem Kundenwert ergibt das den Auftragseingang.</p></details><details><summary>Wie viele Wählversuche umfasst eine Kampagne?</summary><p>Die 3-Monats-Kampagne rechnet mit 3.000 Wählversuchen, die 6-Monats-Kampagne mit 6.000 und die 12-Monats-Kampagne mit 12.000 Wählversuchen. Telefoniert wird von deutschsprachigen Sales-Profis aus unserem Team in Wien.</p></details><details><summary>Welche Abschlussrate soll ich eintragen?</summary><p>Die Abschlussrate im Abschlussgespräch: Wie viele Ihrer geführten Gespräche werden Kunde? Voreingestellt ist ein Beispielwert von 55 %. Kennen Sie Ihre eigene Quote, stellen Sie sie im Rechner zwischen 20 und 90 % ein.</p></details><details><summary>Wie schnell baut sich die Pipeline auf?</summary><p>Die ersten Gespräche mit Interessenten führen wir meist schon in der ersten Woche nach Start der Telefonie, die ersten Abschlussgespräche folgen in der Regel drei bis vier Wochen nach dem Start der Kampagne. Danach baut sich Ihre Pipeline Woche für Woche konstant auf. Planen Sie die Kampagne deshalb langfristig.</p></details><details><summary>Ist das Ergebnis eine Zusage?</summary><p>Nein. Alle Werte sind Hochrechnungen auf Basis der SalesDrive-Benchmarks und Ihrer Eingaben. Die Werte dienen zur Orientierung und sind keine Zusage. Was bei Ihnen konkret drin ist, klären wir im Analysegespräch.</p></details><details><summary>Welche Ergebnisse haben echte Kampagnen gebracht?</summary><p>Das hängt von Angebot, Markt und Kundenwert ab. Unsere dokumentierten Fallstudien reichen von 67.000&nbsp;€ bis 342.000&nbsp;€ Auftragseingang. In Summe haben fünf dokumentierte Fallstudien aus 12.003 Erstansprachen 44 neue Kunden und 817.500&nbsp;€ Auftragseingang gebracht. Werte einzelner Kampagnen, keine Zusage.</p></details><details><summary>Warum ist das Analysegespräch kostenlos?</summary><p>Weil wir vor jeder Kampagne prüfen müssen, ob sie sich für Sie trägt. In 20 Minuten klären wir Zielgruppe, Kundenwert und Angebot, schätzen realistisch ein, was möglich ist, und nennen Ihnen die Preise. Natürlich hoffen wir, dass Sie danach Kunde werden. Aber nur, wenn es sich für Sie rechnet.</p></details><details><summary>Was kostet eine Kampagne?</summary><p>Die Zusammenarbeit ist immer individuell. Einen Pauschalpreis gibt es nicht, weil Zielgruppe, Auftragswert und Kampagnenumfang den Aufwand bestimmen. Die Preise nennen wir Ihnen direkt im kostenlosen Analysegespräch. Mehr dazu: <a href="/wissen/kaltakquise-kosten">Was kostet Kaltakquise?</a></p></details></div></div><p class="fq-more">Ihre Frage ist nicht dabei? Stellen Sie sie Alexander Kiraly im <a href="/formular">kostenlosen Analysegespräch</a>. Oder rufen Sie an: <a href="tel:+43720257253">+43 720 257 253</a></p></div></section>
+<section class="sec sb-sec sbl-wl" aria-labelledby="weiterlesen"><div class="wrap"><div class="hd sb-hd"><span class=chip>Weiterlesen</span><h2 class="t1" id="weiterlesen">Welche Seite beantwortet Ihre Frage?</h2><p class=lede>Artikel und Fallstudien zum Thema dieser Seite. Darunter dieselbe Leistung aus sechs Blickwinkeln, jede Seite beantwortet eine andere Frage.</p></div><ul class="sb-vw"><li><a href="/wissen/wie-viele-anrufe-pro-termin" class=sb-vw-i><span class="sb-vw-b"><img src="/img/wissena_kv_anrufe.webp" alt="Schlüsselgrafik Anrufe pro Termin: Punkteraster bis zum Termin" width="800" height="500" loading="lazy" decoding="async"></span><span class="sb-vw-x"><small>Wissen</small><b>Wie viele Anrufe braucht ein B2B-Termin?</b></span><i aria-hidden="true"></i></a></li><li><a href="/wissen/kaltakquise-benchmarks" class=sb-vw-i><span class="sb-vw-b"><img src="/img/wissena_kv_benchmarks.webp" alt="Schlüsselgrafik Benchmarks: Trichter aus farbigen Balken" width="800" height="500" loading="lazy" decoding="async"></span><span class="sb-vw-x"><small>Wissen</small><b>Kaltakquise in Zahlen: Benchmarks aus 1,8 Millionen Wählversuchen</b></span><i aria-hidden="true"></i></a></li><li><a href="/wissen/kaltakquise-kosten" class=sb-vw-i><span class="sb-vw-b"><img src="/img/wissena_kv_kosten.webp" alt="Schlüsselgrafik Kosten: Balken mit Kostenblöcken" width="800" height="500" loading="lazy" decoding="async"></span><span class="sb-vw-x"><small>Wissen</small><b>Was kostet Kaltakquise?</b></span><i aria-hidden="true"></i></a></li><li><a href="/wissen/ist-kaltakquise-erlaubt"><span class="sb-vw-x"><small>Wissen</small><b>Ist Kaltakquise erlaubt?</b></span><i aria-hidden="true"></i></a></li><li><a href="/z-management"><span class="sb-vw-x"><small>Fallstudie</small><b>Z Management AG: 77.000&nbsp;€ Auftragswert</b></span><i aria-hidden="true"></i></a></li><li><a href="/referenzen"><span class="sb-vw-x"><small>Referenzen</small><b>Echte Kunden, echte Zahlen: alle Fallstudien</b></span><i aria-hidden="true"></i></a></li></ul><h3 class="sbl-h3">Dieselbe Leistung, aus sechs Blickwinkeln</h3><ul class="sbl-lw"><li><a href="/kaltakquise"><span class="sbl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6.5a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V7.5z"/><path d="M14 3v4.5h4.5M9 12.5h6M9 16.5h6"/></svg></span><span><small>Ratgeber</small><b>Kaltakquise im B2B</b><em>Was Kaltakquise ist, wie ein Anruf abläuft und welche Quoten realistisch sind.</em></span></a></li><li><a href="/kaltakquise-outsourcen"><span class="sbl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></span><span><small>Leistung</small><b>Kaltakquise outsourcen</b><em>Callcenter, Freelancer, eigenes Team oder Agentur: Welches Modell passt, und worauf achten Sie?</em></span></a></li><li><a href="/telefonakquise-agentur"><span class="sbl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h3.2l1.8 4.6-2.3 1.5a11.5 11.5 0 0 0 6.2 6.2l1.5-2.3 4.6 1.8v3.2a2 2 0 0 1-2.2 2A17 17 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2z"/></svg></span><span><small>Leistung</small><b>Telefonakquise-Agentur</b><em>Wer bei uns telefoniert, wie wir einschulen und wie wir die Qualität jedes Gesprächs messen.</em></span></a></li><li><a href="/b2b-terminierung"><span class="sbl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span><small>Leistung</small><b>B2B-Terminierung</b><em>Wie Termine mit Entscheidern entstehen, wie wir vorqualifizieren und wie schnell es geht.</em></span></a></li><li><a href="/outbound-agentur"><span class="sbl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span><small>Leistung</small><b>Outbound-Agentur</b><em>Aktiv auf Wunschkunden zugehen statt auf Anfragen warten: für Software, SaaS und B2B-Dienstleister.</em></span></a></li><li><a href="/vertrieb-outsourcen"><span class="sbl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></span><span><small>Leistung</small><b>Vertrieb outsourcen</b><em>Vertriebler einstellen oder Akquise abgeben: der Vergleich und was bei Ihnen bleibt.</em></span></a></li></ul><h3 class="sbl-h3">Rechnet es sich in Ihrer Branche?</h3><ul class="sb-br"><li><a href="/branchen/markenagenturen">Markenagenturen</a></li><li><a href="/branchen/pr-kommunikation">PR &amp; Kommunikation</a></li><li><a href="/branchen/filmproduktion">Filmproduktion</a></li><li><a href="/branchen/eventagenturen">Eventagenturen</a></li><li><a href="/branchen/software-saas">Software &amp; SaaS</a></li><li><a href="/branchen/industrielle-kommunikation">Industrielle Kommunikation</a></li><li><a href="/branchen/personalberatung">Personalberatung</a></li><li><a href="/branchen/werbetechnik-print">Werbetechnik &amp; Print</a></li><li><a href="/branchen/maschinen-anlagenbau">Maschinen- &amp; Anlagenbau</a></li><li><a href="/branchen/it-systemhaeuser-msp">IT-Systemhäuser &amp; MSP</a></li><li><a href="/branchen/immobilienwirtschaft">Immobilienwirtschaft</a></li><li><a href="/branchen/unternehmensberatung">Unternehmensberatung</a></li><li><a class="sb-br-all" href="/branchen">Alle Branchen</a></li></ul><p class="sbl-nach">Lieber gleich mit uns sprechen? Wie wir als <a href="/">Kaltakquise-Agentur</a> arbeiten, zeigt die Startseite. Oder Sie klären es direkt im <a href="/formular">kostenlosen Analysegespräch</a>.</p></div></section>
+<div class="wrap"><p class="sb-rh">Hinweis: Die Werte des Rechners sind Hochrechnungen auf Basis der SalesDrive-Benchmarks und Ihrer Eingaben und keine Zusage. Die Ergebnisse aus Fallstudien beziehen sich auf die jeweils dokumentierten Kampagnen einzelner Kunden und sind keine Zusage für künftige Ergebnisse. Mehr im <a href="/impressum#haftungsausschluss">Haftungsausschluss</a>.</p></div>
+<section class="sec fin2 sb-cta cta-u" id="analyse" aria-labelledby="analyse-t"><div class="wrap"><div class="fbox" data-theme="dark"><div class="ftx"><p class="eb" style="color:var(--cy3)">Kostenloses Analysegespräch</p><h2 class="t1" id="analyse-t" style="margin-top:10px">Wir telefonieren. Sie verkaufen.</h2><p class="lede">20 Minuten mit Alexander Kiraly. Danach wissen Sie, ob sich Kaltakquise für Sie rechnet.</p><p class="sm">Alexander führt das Analysegespräch bis heute selbst. Sie klären Zielgruppe, Kundenwert und Angebot, er sagt Ihnen, was realistisch ist und was es kostet.</p><ol class="f3"><li><b>Formular</b>60 Sekunden</li><li><b>Termin wählen</b>direkt im Anschluss</li><li><b>Gespräch</b>20 Minuten mit Alexander</li></ol><div class="acts l"><a class="pill lg" href="/formular">Kostenloses Analysegespräch sichern</a></div><p class="cta-note">Kostenlos · Unverbindlich · Ehrliche Absage, wenn es nicht passt</p></div><figure class="fph"><img src="/img/alexfin3.webp" width="920" height="1400" alt="Alexander Kiraly mit Headset im Büro der SalesDrive GmbH in Wien" loading="lazy" decoding="async" srcset="/img/alexfin3-w640.webp 640w, /img/alexfin3.webp 920w" sizes="(max-width:479px) 100vw, (max-width:799px) 100vw, (max-width:1199px) 100vw, 1277px"><figcaption><b>Alexander Kiraly</b>Gründer und Geschäftsführer, führt das Gespräch</figcaption></figure></div><div class="trow"><span><span class="stars"><i></i><i></i><i></i><i></i><i></i></span>Hervorragend auf Trustpilot</span><span><img src="/img/tuv.webp" alt="" width="500" height="184" loading="lazy" decoding="async" srcset="/img/tuv-w320.webp 320w, /img/tuv.webp 500w" sizes="(max-width:479px) 40vw, (max-width:799px) 40vw, (max-width:1199px) 24vw, 236px">Gründer TÜV-zertifiziert</span><span>Eigenes Team in Wien</span></div></div></section>
+
+</main>
+<footer class="gf" data-theme="dark"><div class="gf-in">
+<div class="gf-top">
+<div class="gf-brand"><img src="/img/logo_w.webp" alt="SalesDrive" width="300" height="61" loading="lazy" decoding="async">
+<p>B2B-Telefonakquise aus Wien für den DACH-Raum. Deutschsprachige Sales-Profis, jeder Call protokolliert und im Hub einsehbar.</p>
+<p class="gf-claim">Wir telefonieren. Sie verkaufen.</p>
+<div class="gf-trust"><a href="https://www.certipedia.com/quality_marks/0217466221?locale=de" target="_blank" rel="noopener" aria-label="Prüfzeichen auf Certipedia öffnen: Alexander Kiraly, Verkaufspsychologie-Experte mit TÜV Rheinland geprüfter Qualifikation"><img src="/img/tuv.webp" alt="TÜV Rheinland Prüfzeichen ID 0217466221: geprüfte Qualifikation von Alexander Kiraly in Verkaufspsychologie" width="500" height="184" loading="lazy" decoding="async" srcset="/img/tuv-w320.webp 320w, /img/tuv.webp 500w" sizes="(max-width:479px) 40vw, (max-width:799px) 40vw, (max-width:1199px) 24vw, 236px"></a>
+<span class="gf-tuv-cap">Alexander Kiraly, Gründer:<br>Verkaufspsychologie-Experte mit<br>TÜV Rheinland geprüfter Qualifikation</span>
+<div class="gf-tp"><a href="https://de.trustpilot.com/review/salesdrive.at" target="_blank" rel="noopener"><span class="stars"><i></i><i></i><i></i><i></i><i></i></span><b>Hervorragend</b> auf Trustpilot</a></div></div>
+</div>
+<div class="gf-col"><h3><button type="button" class="gf-t" aria-expanded="false">Leistung<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button></h3><ul><li><a href="/#hub">Der Hub</a></li><li><a href="/referenzen">Referenzen &amp; Cases</a></li><li><a href="/lohnt-sich">Lohnt sich das?</a></li><li><a href="/tuev">Gründer-Qualifikation (TÜV)</a></li><li><a href="/formular">Analysegespräch</a></li></ul></div><div class="gf-col"><h3><button type="button" class="gf-t" aria-expanded="false">Branchen<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button></h3><ul><li><a href="/branchen/markenagenturen">Markenagenturen</a></li><li><a href="/branchen/pr-kommunikation">PR &amp; Kommunikation</a></li><li><a href="/branchen/filmproduktion">Filmproduktion</a></li><li><a href="/branchen/eventagenturen">Eventagenturen</a></li><li><a href="/branchen/software-saas">Software &amp; SaaS</a></li><li><a href="/branchen/industrielle-kommunikation">Industrielle Kommunikation</a></li><li><a href="/branchen/personalberatung">Personalberatung</a></li><li><a href="/branchen/werbetechnik-print">Werbetechnik &amp; Print</a></li><li><a href="/branchen/maschinen-anlagenbau">Maschinen- &amp; Anlagenbau</a></li><li><a href="/branchen/it-systemhaeuser-msp">IT-Systemhäuser &amp; MSP</a></li><li><a href="/branchen/immobilienwirtschaft">Immobilienwirtschaft</a></li><li><a href="/branchen/unternehmensberatung">Unternehmensberatung</a></li></ul></div><div class="gf-col"><h3><button type="button" class="gf-t" aria-expanded="false">Wissen<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button></h3><ul><li><a href="/wissen/kaltakquise-kosten">Was kostet Kaltakquise?</a></li><li><a href="/wissen/kaltakquise-benchmarks">Kaltakquise in Zahlen</a></li><li><a href="/wissen/ist-kaltakquise-erlaubt">Ist Kaltakquise erlaubt?</a></li><li><a href="/wissen/wie-viele-anrufe-pro-termin">Anrufe pro Termin</a></li><li><a href="/wissen/outbound-vs-inbound-b2b">Outbound vs. Inbound</a></li><li><a href="/wissen/kaltakquise-wien">Kaltakquise in Wien</a></li><li><a href="/wissen">Alle Artikel</a></li></ul></div><div class="gf-col"><h3><button type="button" class="gf-t" aria-expanded="false">Unternehmen<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button></h3><ul><li><a href="/ueber-uns">Über uns</a></li><li><a href="/#buero">Büro Wien</a></li><li><a href="/karriere">Karriere</a></li><li><a href="/ki-transparenz">KI-Transparenz</a></li></ul></div>
+</div>
+<div class="gf-contact"><span>Obere Donaustraße 25, 1020 Wien</span><a href="tel:+43720257253">+43 720 257 253</a><a href="mailto:office@salesdrive.at">office@salesdrive.at</a><div class="gf-soc"><a href="https://www.linkedin.com/company/lehner-consulting/" target="_blank" rel="noopener" aria-label="SalesDrive auf LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.06 3.78-2.06 4.05 0 4.8 2.66 4.8 6.13v6.33h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.16 1.46-2.16 2.96v5.7h-4z"/></svg></a><a href="https://www.instagram.com/salesdrive.at/" target="_blank" rel="noopener" aria-label="SalesDrive auf Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.youtube.com/@SalesDriveGmbH" target="_blank" rel="noopener" aria-label="SalesDrive auf YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a></div></div>
+<p class="gf-disc">Alle Inhalte dieser Website dienen ausschließlich der allgemeinen Information und stellen keine Rechts-, Steuer- oder sonstige Beratung dar. Ergebnisse aus Fallstudien beziehen sich auf die jeweils dokumentierte Kampagne und sind keine Zusage für künftige Ergebnisse. Mehr im <a href="/impressum#haftungsausschluss">Haftungsausschluss</a>.</p>
+<div class="gf-bot"><span>© 2026 SalesDrive GmbH · FN 599821s · UID ATU79430518</span><nav aria-label="Rechtliches"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/agb">AGB</a><a href="/ki-transparenz">KI-Transparenz</a><a href="/impressum#haftungsausschluss">Haftungsausschluss</a><a href="/datenschutz#cookies" data-sd-consent>Cookie-Einstellungen</a></nav></div>
 </div></footer>
 
-<script src="/assets/js/site.js?v=20260522cc"></script>
-<script>
-(function() {
-  const $ = (id) => document.getElementById(id);
-  const calls = $('roiCalls'), rate = $('roiRate'), aov = $('roiAov'), close = $('roiClose');
-  if (!calls || !rate || !aov || !close) return;
-  const fmtInt = new Intl.NumberFormat('de-AT', { maximumFractionDigits: 0 });
-  const fmtMoney = (n) => '€ ' + fmtInt.format(Math.round(n));
-  function paintFill(input) { const min = +input.min, max = +input.max, val = +input.value; input.style.setProperty('--fill', ((val-min)/(max-min))*100 + '%'); }
-  function calc() {
-    const c = +calls.value, r = +rate.value/100, a = +aov.value, cl = +close.value/100;
-    const apptsMonth = c * r, custMonth = apptsMonth * cl, revMonth = custMonth * a, pipeline90 = revMonth * 3;
-    const programCost = 6500;
-    let payback;
-    if (revMonth >= programCost * 6) payback = '< 1 Woche';
-    else if (revMonth >= programCost) payback = '< 1 Monat';
-    else if (revMonth >= programCost * 0.5) payback = '≈ 2 Monate';
-    else payback = '> 3 Monate';
-    $('roiCallsOut').textContent = fmtInt.format(c);
-    $('roiRateOut').textContent = (r*100).toFixed(1).replace('.', ',');
-    $('roiAovOut').textContent = fmtInt.format(a);
-    $('roiCloseOut').textContent = Math.round(cl*100);
-    $('roiApptsOut').textContent = fmtInt.format(Math.round(apptsMonth));
-    $('roiCustOut').textContent = fmtInt.format(Math.round(custMonth));
-    $('roiRevOut').textContent = fmtMoney(revMonth);
-    $('roiPipelineOut').textContent = fmtMoney(pipeline90);
-    $('roiPaybackOut').textContent = payback;
-    $('roiPipelineBar').style.setProperty('--w', Math.min(100, (pipeline90/5_000_000)*100) + '%');
-    paintFill(calls); paintFill(rate); paintFill(aov); paintFill(close);
-  }
-  [calls, rate, aov, close].forEach(el => el.addEventListener('input', calc));
-  calc();
-})();
-</script>
-<script id="navScrollFx">(function(){var n=document.querySelector(".sdnav")||document.querySelector("nav");if(!n)return;var f=function(){n.classList.toggle("scrolled",(window.scrollY||0)>8)};f();addEventListener("scroll",f,{passive:true})})();</script></body>
-</html>
+<script src="/app.js"></script><script src="/sub.js"></script><script src="/sub_leistung.js"></script>
+</body></html>

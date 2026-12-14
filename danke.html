@@ -1,105 +1,80 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex,follow">
-<title>Danke · SalesDrive</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#07080c;--panel:#0e1016;--panel2:#0a0b10;--rule:rgba(255,255,255,.08);--rule2:rgba(255,255,255,.15);
-  --ink:#f3f6fc;--ink2:#9aa4b4;--ink3:#5d6678;--accent:#2680ff;--accent2:#5b9bff;--ok:#34d399}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter Tight',-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 50% at 50% -5%,rgba(52,211,153,.14),transparent 60%),radial-gradient(60% 55% at 50% 105%,rgba(38,128,255,.14),transparent 60%)}
-.top{position:relative;z-index:5;display:flex;justify-content:center;padding:26px}
-.brand img{height:28px}
-.wrap{position:relative;z-index:3;flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(18px,4vw,40px)}
-.card{width:100%;max-width:620px;text-align:center;animation:rise .8s cubic-bezier(.16,1,.3,1)}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-
-.check{width:96px;height:96px;margin:0 auto 30px;border-radius:50%;display:grid;place-items:center;position:relative;
-  background:radial-gradient(circle at 50% 35%,rgba(52,211,153,.25),rgba(52,211,153,.05));border:1.5px solid rgba(52,211,153,.5);box-shadow:0 0 60px -10px rgba(52,211,153,.6)}
-.check::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(52,211,153,.3);animation:ring 2.4s ease-out infinite}
-@keyframes ring{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.5);opacity:0}}
-.check svg{width:46px;height:46px;color:var(--ok)}
-.check svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s cubic-bezier(.6,0,.3,1) .35s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ok);margin-bottom:16px}
-h1{font-size:clamp(30px,5vw,50px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
-h1 .hl{background:linear-gradient(120deg,#fff,#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--ink2);font-size:17px;margin-top:16px;line-height:1.55}
-.sub b{color:var(--ink)}
-
-.termbox{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:16px 24px;border:1px solid rgba(38,128,255,.3);border-radius:16px;background:rgba(38,128,255,.06)}
-.termbox svg{width:24px;height:24px;color:var(--accent2)}
-.termbox .d{text-align:left}.termbox .d b{display:block;font-size:16px}.termbox .d span{font-size:13px;color:var(--ink3)}
-
-.next{margin-top:38px;display:grid;gap:12px;text-align:left}
-.next h3{text-align:center;font-size:14px;color:var(--ink3);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
-.nrow{display:flex;align-items:flex-start;gap:15px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--rule);border-radius:15px;padding:16px 18px}
-.nnum{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,#2680ff,#0b3bd6)}
-.nrow h4{font-size:15.5px;font-weight:600;margin-bottom:3px}
-.nrow p{font-size:13.5px;color:var(--ink2);line-height:1.45}
-.btn{display:inline-flex;align-items:center;gap:10px;margin-top:34px;cursor:pointer;text-decoration:none;font-weight:600;font-size:15.5px;padding:14px 26px;border-radius:13px;color:var(--ink2);border:1px solid var(--rule2);background:rgba(255,255,255,.02);transition:.2s}
-.btn:hover{color:#fff;border-color:var(--accent)}
-
-/* confetti */
-.confetti{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.confetti i{position:absolute;top:-12px;width:9px;height:14px;opacity:.9;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(640deg);opacity:0}}
-</style>
-<style id="ofix">html,body{overflow-x:clip;max-width:100%}img,svg,video,iframe{max-width:100%}</style></head>
-<body>
-<div class="top"><a class="brand" href="/"><img src="/assets/brand/salesdrive-logo.png" alt="SalesDrive"></a></div>
-<div class="confetti" id="confetti"></div>
-<div class="wrap">
-  <div class="card">
-    <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-    <span class="eyebrow">Termin bestätigt</span>
-    <h1 id="headline">Danke – <span class="hl">wir freuen uns auf dich!</span></h1>
-    <p class="sub" id="sub">Deine Anfrage ist bei uns eingegangen. Du bekommst gleich eine Bestätigung per E-Mail.</p>
-
-    <div class="termbox" id="termbox" style="display:none">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-      <div class="d"><b id="tDate">–</b><span id="tTime">Analysegespräch mit Alexander Király</span></div>
-    </div>
-
-    <div class="next">
-      <h3>Das kommt als Nächstes für dich</h3>
-      <div class="nrow"><span class="nnum">1</span><div><h4>Bestätigung per E-Mail</h4><p>Du erhältst sofort eine Termin­bestätigung mit allen Infos und dem Link für das Gespräch.</p></div></div>
-      <div class="nrow"><span class="nnum">2</span><div><h4>Du bekommst deine maßgeschneiderte Strategie</h4><p>Wir durchleuchten deine Situation, damit du im Gespräch sofort konkrete, umsetzbare Lösungen hörst.</p></div></div>
-      <div class="nrow"><span class="nnum">3</span><div><h4>Dein Analysegespräch</h4><p>20 Minuten, in denen du erfährst, wie du konkret mehr Abschlussgespräche packst – ein echtes Ergebnis für dein Geschäft.</p></div></div>
-    </div>
-    <a class="btn" href="/">‹ Zurück zur Startseite</a>
-  </div>
+<meta name="theme-color" content="#000000"><link rel="icon" type="image/svg+xml" href="https://salesdrive.at/assets/brand/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="https://salesdrive.at/assets/brand/s2-favicon-48.png"><link rel="apple-touch-icon" href="https://salesdrive.at/assets/brand/s2-apple-touch-icon.png">
+<title>Danke, Ihr Termin steht · SalesDrive</title>
+<script id="fpre">/* Schriften früh laden (nicht über file://, dort scheitert CORS) */(function(d){if(location.protocol==='file:')return;['m1','m2'].forEach(function(n){var l=d.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='img/'+n+'.woff2';d.head.appendChild(l)})})(document)</script>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/tf.css"><link rel="stylesheet" href="/frames.css"><link rel="stylesheet" href="/apple.css"><link rel="stylesheet" href="/unify.css"><script>/* Meta Pixel: Skript lädt sd-track.js erst nach Einwilligung */
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];f.__sdPixelSrc=v}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1328450886138191');fbq('track','PageView');</script><script src="/sd-track.js" defer></script></head><body id="top" class="tf-body dk-body">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fdcf5"/><stop offset=".5" stop-color="#3ea8d0"/><stop offset="1" stop-color="#1d6ea6"/></linearGradient>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9f0ff"/><stop offset=".5" stop-color="#6fcdf0"/><stop offset="1" stop-color="#3ea8d0"/></linearGradient>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fcdf0"/><stop offset="1" stop-color="#1d6ea6"/></linearGradient>
+</defs></svg>
+<header class="tf-top"><a class="tf-logo" href="/" aria-label="SalesDrive Startseite"><img src="/img/logo.webp" alt="" width="300" height="61"></a></header>
+<main id="inhalt" class="tf-main-w dk-main">
+<section class="dk-sec"><div class="wrap dk-g">
+<div class="dk-card">
+<div class="tf-ok-ic dk-ok" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5"/></svg></div>
+<p class="dk-eb">Termin bestätigt</p>
+<h1 class="dk-h" id="dk-h">Danke. Ihr Termin steht.</h1>
+<p class="dk-sub" id="dk-sub">Alexander Kiraly freut sich auf das Gespräch mit Ihnen. Die Kalendereinladung ist unterwegs.</p>
+<div class="tf-conf dk-conf" id="dk-conf" hidden>
+<div class="tf-conf-top"><span class="tf-conf-day" id="dk-day"></span><span class="tf-conf-time" id="dk-time"></span></div>
+<dl class="tf-conf-dl">
+<div><dt>Dauer</dt><dd><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>20 Minuten</dd></div>
+<div><dt>Format</dt><dd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h3.2l1.8 4.6-2.3 1.5a11.5 11.5 0 0 0 6.2 6.2l1.5-2.3 4.6 1.8v3.2a2 2 0 0 1-2.2 2A17 17 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2z"/></svg>Telefon</dd></div>
+<div><dt>Mit</dt><dd><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>Alexander Kiraly</dd></div>
+<div><dt>Kosten</dt><dd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5"/></svg>Kostenlos</dd></div>
+</dl>
+<p class="tf-conf-p" id="dk-tel-p" hidden>Alexander ruft Sie unter <b id="dk-tel"></b> an.</p>
+<p class="tf-conf-p" id="dk-mail-p" hidden>Die Einladung geht an <b id="dk-mail"></b>.</p>
 </div>
+<div class="dk-act"><button type="button" class="tf-btn" id="dk-ics" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>In Kalender speichern</span></button><a class="tf-back" href="/">Zur Startseite</a></div>
+</div>
+<aside class="dk-side">
+<figure class="dk-alex"><img src="/img/alexq.webp" alt="Alexander Kiraly, Gründer und Geschäftsführer der SalesDrive GmbH" width="900" height="1035" srcset="/img/alexq-w640.webp 640w, /img/alexq.webp 900w" sizes="(max-width:479px) 90vw, (max-width:799px) 96vw, (max-width:1199px) 96vw, 619px"><figcaption><b>Alexander Kiraly</b><span>Gründer und Geschäftsführer</span></figcaption></figure>
+<h2 class="dk-h2">So geht es weiter</h2>
+<ol class="dk-steps">
+<li><b>Einladung annehmen</b><span>Die Kalendereinladung von Alexander Kiraly kommt per E-Mail. Ein Klick auf „Ja“, und der Termin steht in Ihrem Kalender. Bitte schauen Sie auch im Spam-Ordner nach.</span></li>
+<li><b>Alexander bereitet sich vor</b><span>Er sieht sich Ihre Website und Ihr Angebot vorab an, damit das Gespräch gleich in die Tiefe geht.</span></li>
+<li><b>Der Anruf</b><span>Zum Termin ruft Alexander Sie an. 20 Minuten, ehrlich und ohne Verkaufsdruck. Auch ein Nein ist ein gutes Ergebnis.</span></li>
+</ol>
+<ul class="dk-seal"><li><span class="tf-tuv"><img src="/img/tuv.webp" alt="TÜV Rheinland Prüfzeichen" width="500" height="184" loading="lazy" decoding="async" srcset="/img/tuv-w320.webp 320w, /img/tuv.webp 500w" sizes="(max-width:479px) 40vw, (max-width:799px) 40vw, (max-width:1199px) 24vw, 236px"><span>Gründer mit TÜV-geprüfter Qualifikation</span></span></li><li><span class="tf-tp"><span class="stars"><i></i><i></i><i></i><i></i><i></i></span><span><b>Hervorragend</b> auf Trustpilot</span></span></li></ul>
+<p class="dk-help">Etwas dazwischengekommen? Rufen Sie uns an: <a href="tel:+43720257253">+43 720 257 253</a></p>
+</aside>
+</div></section>
+</main>
+<footer class="tf-legal-f"><span>© 2026 SalesDrive GmbH</span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/datenschutz#cookies" data-sd-consent>Cookie-Einstellungen</a></footer>
 
-<script>
-const t=JSON.parse(sessionStorage.getItem('sd_termin')||'null');
-const f=JSON.parse(sessionStorage.getItem('sd_form')||'{}');
-const booked=sessionStorage.getItem('sd_booked')==='1';
-if(f.name){const fn=(''+f.name).split(' ')[0];document.getElementById('headline').innerHTML='Danke, <span class="hl">'+fn.replace(/[<>&]/g,'')+'</span>!';}
-const mailHtml=f.email?' an <b>'+(''+f.email).replace(/[<>&]/g,'')+'</b>':'';
-if(t&&t.date){
-  document.getElementById('termbox').style.display='inline-flex';
-  document.getElementById('tDate').textContent=t.date;
-  document.getElementById('tTime').textContent=t.time+' Uhr · mit Alexander Király';
-  document.getElementById('sub').innerHTML='Dein Termin ist reserviert. Du bekommst gleich eine <b>Bestätigung per E-Mail</b>'+mailHtml+'.';
-}else if(booked){
-  document.getElementById('sub').innerHTML='Dein Termin ist gebucht! Du bekommst gleich eine <b>Bestätigung per E-Mail</b>'+mailHtml+' – inklusive Kalendereintrag und Gesprächs-Link.';
+<script src="/app.js"></script>
+</body></html><script>(function(){'use strict';
+var t=null,f={},counted=false;
+try{t=JSON.parse(sessionStorage.getItem('sd_termin')||'null')}catch(e){}
+try{f=JSON.parse(sessionStorage.getItem('sd_form')||'{}')||{}}catch(e){f={}}
+try{counted=sessionStorage.getItem('sd_sched_done')==='1'}catch(e){}
+var q=(f.quality==='low'||f.quality==='high')?f.quality:'unbekannt';
+var H=location.hostname, LIVE=H==='salesdrive.at'||/\.salesdrive\.at$/.test(H);
+/* Tracking wie auf salesdrive.at/danke: pro Buchung nur einmal */
+if(t&&t.start&&!counted&&LIVE){
+  try{if(window.fbq){fbq('track','Schedule',{lead_quality:q,content_name:'Termin gebucht'});if(q==='high')fbq('trackCustom','Termin_HighQ',{lead_quality:'high',content_name:'Termin gebucht'});}}catch(e){}
+  try{(window.__sdOaiqTrack||function(){(window.__sdOaiqQ=window.__sdOaiqQ||[]).push([].slice.call(arguments))})('measure',q==='low'?'order_created':'lead_created',{type:q==='low'?'contents':'customer_action'});}catch(e){}
+  try{sessionStorage.setItem('sd_sched_done','1')}catch(e){}
 }
-// confetti
-(function(){const c=document.getElementById('confetti');const cols=['#2680ff','#5b9bff','#34d399','#ffffff','#7db8ff'];
-  for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';
-    e.style.background=cols[i%cols.length];e.style.animationDuration=(2.4+Math.random()*2.4)+'s';
-    e.style.animationDelay=(Math.random()*1.2)+'s';e.style.transform='rotate('+(Math.random()*360)+'deg)';
-    e.style.borderRadius=Math.random()>.5?'2px':'50%';c.appendChild(e);}
-  setTimeout(()=>c.remove(),7000);
-})();
-</script>
-</body>
-</html>
+function $(i){return document.getElementById(i)}
+if(f.name){var fn=String(f.name).trim().split(/\s+/)[0];if(fn){$('dk-h').innerHTML='';$('dk-h').textContent='Danke, '+fn+'. Ihr Termin steht.';}}
+if(t&&t.start){
+  var WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  var k=t.start.slice(0,10),tm=t.start.slice(11,16),y=+k.slice(0,4),m=+k.slice(5,7)-1,d=+k.slice(8,10),wd=new Date(Date.UTC(y,m,d)).getUTCDay();
+  var hh=+tm.slice(0,2),mm=+tm.slice(3,5)+20;hh+=Math.floor(mm/60);mm%=60;var end=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+  $('dk-day').textContent=WD[wd]+', '+d+'. '+MON[m]+' '+y;$('dk-time').textContent=tm+' bis '+end+' Uhr';$('dk-conf').hidden=false;
+  if(f.phone){$('dk-tel').textContent=f.phone;$('dk-tel-p').hidden=false}
+  if(f.email){$('dk-mail').textContent=f.email;$('dk-mail-p').hidden=false}
+  var b=$('dk-ics');b.hidden=false;b.addEventListener('click',function(){
+    var p=function(n){return (n<10?'0':'')+n},s=k.replace(/-/g,'')+'T'+tm.replace(':','')+'00',e=k.replace(/-/g,'')+'T'+p(hh)+p(mm)+'00';
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SalesDrive//Analysegespraech//DE','BEGIN:VEVENT','UID:'+(t.uid||('sd-'+s))+'@salesdrive.at','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=Europe/Vienna:'+s,'DTEND;TZID=Europe/Vienna:'+e,'SUMMARY:Analysegespräch mit Alexander Kiraly (SalesDrive)','DESCRIPTION:Alexander ruft Sie an'+(f.phone?(' unter '+f.phone):'')+'.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='Analysegespraech-SalesDrive.ics';document.body.appendChild(a);a.click();a.remove();
+  });
+}
+})();</script>

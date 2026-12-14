@@ -1,0 +1,135 @@
+/* brx.css · Branchenseiten (branchen.html und branchen--*.html), Welle 4, Dezember 2026.
+   Ruhiger Apple-Look wie die neue Startseite: ausgewogene Überschriften, viel Weißraum, ruhige Karten im Rahmenstil,
+   Branchen-Motive, wenige Eingangsanimationen. Verlinkt nur über pages/_branche.py (_brx_fertig), Präfix brx-.
+   Lädt vor frames.css und apple.css, darum alles unter .brx (höhere Spezifität). */
+
+/* ---------- Hero: Hauptzeile plus ruhigere Unterzeile ---------- */
+.brx .sb-hero{background:radial-gradient(900px 480px at 96% -10%,rgba(62,168,208,.11),rgba(62,168,208,0) 70%),linear-gradient(180deg,#f7fbfd 0%,#fff 62%)}
+.brx .sb-h1{font-size:clamp(34px,4.2vw,60px);line-height:1.03;letter-spacing:-.045em;hyphens:manual;-webkit-hyphens:manual}
+.brx .brx-h1a{display:block;text-wrap:balance}
+.brx .brx-h1b{display:block;margin-top:18px;max-width:21em;font-size:clamp(22px,2vw,29px);line-height:1.24;letter-spacing:-.024em;font-weight:600;color:var(--ink2);text-wrap:balance}
+.brx .sb-hero .sb-lede{margin-top:22px;max-width:34em;font-size:clamp(17px,1.3vw,19px);line-height:1.58;color:var(--ink2)}
+.brx .sb-hero .acts{margin-top:32px}
+@media(min-width:1001px){
+.brx .sb-hero-sp .sb-hero-g{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(56px,5.5vw,88px)}
+.brx .sb-hero-sp .sb-hero-m .sb-hero-b img,.brx .sb-hero-sp .sb-hero-m .sb-hero-b.sb-hero-q img{aspect-ratio:1/1.04}
+}
+.brx .sb-hero-bu .sb-h1{max-width:none}
+.brx .sb-hero-bu .brx-h1b{max-width:none}
+.brx .sb-kurz{margin-top:clamp(56px,6vw,80px)}
+
+/* ---------- Abschnittsüberschriften: zentriert, groß, aber ausgewogen ---------- */
+.brx .sb-sec>.wrap>.sb-hd{max-width:940px;margin-inline:auto;text-align:center}
+.brx .sb-sec>.wrap>.sb-hd .lede{max-width:36em;margin-inline:auto}
+.brx .sb-sec .t1{font-size:clamp(34px,4.1vw,58px)!important;line-height:1.06!important;letter-spacing:-.044em!important}
+.brx .sb-bt-t .t1,.brx .sbr-wk .t1{font-size:clamp(32px,3.2vw,48px)!important;line-height:1.08!important}
+.brx .sb-bt-t .sb-hd .lede{max-width:none}
+.brx .sb-cta .t1{font-size:clamp(34px,3.6vw,54px)!important}
+@media(min-width:701px){.brx h2,.brx .sb-cta .t1{hyphens:manual!important;-webkit-hyphens:manual!important;overflow-wrap:normal}}
+.brx .sb-sec>.wrap>.sbr-nach{margin-inline:auto;text-align:center}
+.brx .sb-sec>.wrap>.sb-hd+.sbr-h3{margin-top:0}
+
+/* ---------- Warum (dunkel): Überschrift links etwas kleiner, damit sie nicht in fünf Zeilen fällt ---------- */
+@media(min-width:1001px){.brx .sbr-wk{align-items:center}}
+
+/* ---------- Einwände: ruhige Sprechblase statt dunkler Fläche ---------- */
+.brx .sbr-ew-q{color:var(--ink);background:var(--gray);box-shadow:none}
+.brx .sbr-ew-q::after{background:var(--gray)}
+.brx .gray .sbr-ew-q,.brx .gray .sbr-ew-q::after{background:#fff}
+.brx .sbr-ew-q p{color:var(--ink)}
+.brx .sbr-ew-q small,.brx .sbr-ew-q .sb-qm{color:var(--cy2)}
+
+/* ---------- Steckbrief: Branchen-Motiv links, Fakten rechts, ohne Farbbalken ---------- */
+.brx .brx-sb{display:grid;grid-template-columns:minmax(0,1fr)}
+.brx .brx-sb .sbr-sb-h{color:var(--ink);background:#fff;border-bottom:1px solid var(--gray2)}
+.brx .brx-sb .sbr-sb-h h3{color:var(--ink)}
+.brx .brx-sb .sbr-sb-ic{color:var(--cy2);background:var(--cyl);box-shadow:none}
+.brx-sb-v{display:grid;place-items:center;padding:22px 18px;background:linear-gradient(180deg,#f6fafc 0%,#e8f2f8 100%);border-bottom:1px solid var(--gray2)}
+.brx-sb-v .brx-mv{width:min(100%,320px)}
+.brx-sb-x{min-width:0}
+@media(min-width:1001px){
+.brx .brx-sb{grid-template-columns:340px minmax(0,1fr)}
+.brx-sb-v{padding:28px 22px;border-bottom:0;border-right:1px solid var(--gray2)}
+}
+
+/* ---------- Ablauf: Kopf oben, Schritte links, Aufwand und Leistungen rechts ---------- */
+.brx-abl{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.brx .sbr-ab-z{margin:0 8px;color:var(--ink);background:#fff;border:1px solid var(--fb);outline:1px solid var(--fo);outline-offset:7px;box-shadow:0 0 0 7px var(--fsh)}
+.brx .sbr-ab-z::before,.brx .sbr-ab-z::after{display:none}
+.brx .sbr-ab-z b{color:var(--ink)}
+.brx .sbr-ab-z span{color:var(--ink2)}
+.brx .gray .sbr-ab-z{background:#fff}
+.brx-abl-a .sbr-ab-wir{margin:34px 8px 8px}
+@media(min-width:1001px){
+.brx-abl{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(48px,5vw,80px);align-items:start}
+.brx-abl-a{position:sticky;top:110px}
+.brx-abl-a .sbr-ab-wir .sb-l{display:block}
+.brx-abl-a .sbr-ab-wir .sb-l li+li{margin-top:8px}
+}
+
+/* ---------- Fallstudie: Weiterlesen mittig ---------- */
+.brx .sb-sec>.wrap>.sbr-wl{justify-content:center}
+.brx .sb-sec>.wrap>.sbr-wl-n{text-align:center}
+.brx .sbr-wl span{text-align:center}
+
+/* ---------- FAQ: Kopf oben, Fragen mittig (wie die Startseite) ---------- */
+@media(min-width:1100px){
+.brx .sb-faqs>.wrap{display:block}
+.brx .sb-faqs>.wrap>.sb-hd{position:static;margin-bottom:clamp(36px,4vw,52px)}
+}
+.brx .sb-faqs .sb-faq,.brx .sb-faqs .fq-more{max-width:860px!important;margin-inline:auto}
+.brx .sb-faqs>.wrap>.fq-more{text-align:center}
+
+/* ---------- Weiterlesen: verwandte Branchen mittig ---------- */
+.brx .sb-vws>.wrap>h3{text-align:center}
+.brx .sb-vws .sb-br{justify-content:center}
+
+/* ---------- Übersicht: Karten mit Branchen-Motiv ---------- */
+.brx .sbr-bk{position:relative}
+.brx-bk-v{display:grid;place-items:center;margin:-8px -6px 16px;aspect-ratio:16/10;border-radius:18px;background:linear-gradient(180deg,#f6fafc 0%,#e8f2f8 100%)}
+.brx-bk-v .brx-mv{width:88%}
+@media(min-width:701px){
+.brx .sbr-bk .sbr-bk-ic{display:none}
+.brx .sbr-bk-t{position:absolute;top:24px;right:24px}
+.brx .sbr-bk-t i{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.brx .sbr-bk h4{margin-top:4px}
+}
+@media(max-width:700px){.brx-bk-v{display:none}}
+@media(hover:hover){.brx .sbr-bk:hover .brx-mv{transform:scale(1.03)}}
+.brx-bk-v .brx-mv{transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+
+/* ---------- Branchen-Motive (SVG) ---------- */
+.brx-mv{display:block;height:auto}
+.brx-mv .x-c{fill:#fff;stroke:#d4e1ea;stroke-width:1.5}
+.brx-mv .x-ca{fill:#fff;stroke:#3ea8d0;stroke-width:2}
+.brx-mv .x-w{fill:#fff}
+.brx-mv .x-l{fill:#e2ebf2}
+.brx-mv .x-k{fill:#14243a}
+.brx-mv .x-a{fill:#3ea8d0}
+.brx-mv .x-d{fill:#1d82bf}
+.brx-mv .x-s{fill:#e3f3fa}
+.brx-mv .x-s2{fill:#9fd8ee}
+.brx-mv .x-ls{fill:none;stroke:#cbd9e4;stroke-width:1.6;stroke-linecap:round}
+.brx-mv .x-as{fill:none;stroke:#3ea8d0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.brx-mv .x-o{opacity:.45}
+.brx-mv .x-ks{fill:none;stroke:#14243a;stroke-width:2}
+.brx-mv .x-ws{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.brx-mv .x-ar{fill:rgba(62,168,208,.16);stroke:#3ea8d0;stroke-width:1.5}
+
+/* ---------- Eingangsanimation: nur Überschriften, Fotos und Steckbrief ---------- */
+.js .brx .brx-rv.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform 1s cubic-bezier(.22,.61,.36,1)}
+.js .brx .brx-rv.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .brx .brx-rv.rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- Handy ---------- */
+@media(max-width:700px){
+.brx .sb-h1{font-size:clamp(32px,8.6vw,38px)}
+.brx .brx-h1b{margin-top:12px;font-size:clamp(19px,5.2vw,22px)}
+.brx .sb-sec .t1,.brx .sb-bt-t .t1,.brx .sbr-wk .t1{font-size:clamp(29px,8vw,34px)!important}
+.brx .sb-sec>.wrap>.sb-hd{text-align:left}
+.brx .sb-sec>.wrap>.sbr-nach{text-align:left}
+.brx .sb-faqs>.wrap>.fq-more,.brx .sb-sec>.wrap>.sbr-wl-n{text-align:left}
+.brx .sb-sec>.wrap>.sbr-wl,.brx .sb-vws .sb-br{justify-content:flex-start}
+.brx .sb-vws>.wrap>h3{text-align:left}
+}
+@media(max-width:700px){.brx h2.t1,.brx .sb-h1{hyphens:manual!important;-webkit-hyphens:manual!important;overflow-wrap:break-word}}
