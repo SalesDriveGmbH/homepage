@@ -1,0 +1,88 @@
+/* sub_wissenb.css · Zusatzbausteine der Wissensartikel der Gruppe wissenb (Branchen-Leitfäden, Kaltakquise Wien).
+   Präfix sbwissenb-. Statische Schemagrafiken, keine Animation. Kacheln mit dem Doppelrahmen aus style.css. */
+
+/* ---------- Gerahmte Schaubox (Rahmen für alle Schemagrafiken) */
+.sbwissenb-box{margin:2em 8px .6em;padding:22px 20px 18px;border-radius:var(--sb-r);background:#fff;border:1px solid var(--fb);outline:1px solid var(--fo);outline-offset:7px;box-shadow:0 0 0 7px var(--fsh);font-size:15px;line-height:1.45;color:var(--ink2)}
+.sb-prose>.sbwissenb-box{margin-top:2.2em}
+.sbwissenb-box>p.sbwissenb-k{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cy2)}
+.sbwissenb-box>p.sbwissenb-t{margin:4px 0 0;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.015em}
+.sbwissenb-box>p.sbwissenb-n{margin:14px 0 0;font-size:13px;color:var(--ink3)}
+.sbwissenb-box ul,.sbwissenb-box ol{list-style:none;margin:16px 0 0;padding:0}
+.sbwissenb-box li{margin:0}
+
+/* ---------- Orte / Rollen als Chips */
+.sbwissenb-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sbwissenb-chips li{padding:7px 13px;border-radius:999px;background:var(--gray);border:1px solid var(--gray2);font-size:14px;font-weight:600;color:var(--ink);line-height:1.2}
+.sbwissenb-chips li.h{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- Zeitleiste Projektalltag (Filmproduktion) */
+.sbwissenb-tl li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center}
+.sbwissenb-tl li+li{margin-top:10px}
+.sbwissenb-tl b{font-size:13px;font-weight:700;color:var(--ink)}
+.sbwissenb-tl .bar{display:flex;gap:4px;height:30px}
+.sbwissenb-tl .bar i{display:flex;align-items:center;padding:0 8px;border-radius:8px;font-style:normal;font-size:12px;font-weight:700;color:var(--ink);background:var(--gray2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.sbwissenb-tl .bar i.a{background:repeating-linear-gradient(135deg,var(--cyl) 0 6px,#fff 6px 12px);border:1px dashed var(--cy);color:var(--cy2)}
+.sbwissenb-tl .bar i.s{background:var(--cy);color:#fff}
+.sbwissenb-tl .bar i.t{background:var(--act);color:#fff}
+@media(max-width:560px){
+  .sbwissenb-tl li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .sbwissenb-tl li+li{margin-top:14px}
+  .sbwissenb-tl .bar{flex-wrap:wrap;height:auto}
+  .sbwissenb-tl .bar i{flex:1 1 auto!important;height:28px;padding:0 9px;font-size:11.5px}
+  .sbwissenb-tl .bar i:empty{display:none}
+}
+
+/* ---------- Statusliste (Lead-Freigaben, Skript-Freigaben) */
+.sbwissenb-cnt{display:flex;flex-wrap:wrap;gap:8px}
+.sbwissenb-cnt li{padding:6px 12px;border-radius:10px;background:var(--gray);font-size:13.5px;color:var(--ink2)}
+.sbwissenb-cnt b{color:var(--ink)}
+.sbwissenb-st li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--gray2)}
+.sbwissenb-st li:first-child{border-top:0}
+.sbwissenb-st .ini{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--gray);font-weight:800;color:var(--ink);font-size:14px}
+.sbwissenb-st .tx{min-width:0}
+.sbwissenb-st .tx b{display:block;color:var(--ink);font-size:15px}
+.sbwissenb-st .tx span{display:block;font-size:13px;color:var(--ink3)}
+.sbwissenb-st em{font-style:normal;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.sbwissenb-st em.ok{background:#e6f6ee;color:#0b7a4b}
+.sbwissenb-st em.of{background:#fff4dc;color:#8a5a00}
+.sbwissenb-st em.no{background:#fde9e9;color:#a3262a}
+@media(max-width:560px){
+  .sbwissenb-st li{grid-template-columns:36px minmax(0,1fr);gap:6px 12px;align-items:start}
+  .sbwissenb-st em{grid-column:2;justify-self:start}
+}
+.sbwissenb-op{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--cyl);color:#24414f;font-size:15px;line-height:1.55}
+.sbwissenb-op small{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--cy2);margin-bottom:6px}
+
+/* ---------- Wochenkalender (Personalberatung) */
+.sbwissenb-cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sbwissenb-cal>li{padding:10px 6px 8px;border-radius:12px;background:var(--gray);min-height:96px}
+.sbwissenb-cal>li>b{display:block;font-size:12px;font-weight:800;color:var(--ink);text-align:center;margin-bottom:8px}
+.sbwissenb-cal span{display:block;margin-top:6px;padding:6px 7px;border-radius:8px;background:#fff;border-left:3px solid var(--cy);font-size:11.5px;line-height:1.3;color:var(--ink2)}
+.sbwissenb-cal span i{display:block;font-style:normal;font-weight:700;color:var(--ink)}
+@media(max-width:560px){
+  .sbwissenb-cal{grid-template-columns:minmax(0,1fr)}
+  .sbwissenb-cal>li{min-height:0;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;align-items:start}
+  .sbwissenb-cal>li>b{text-align:left;margin:6px 0 0}
+  .sbwissenb-cal span{margin-top:0;grid-column:2}
+  .sbwissenb-cal span+span{margin-top:6px}
+}
+
+/* ---------- Punktreihen: Empfehlung vs. planbare Erstansprache (Werbeagentur) */
+.sbwissenb-dots li+li{margin-top:16px}
+.sbwissenb-dots b{display:block;font-size:14px;color:var(--ink);margin-bottom:8px}
+.sbwissenb-dots .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;padding:8px;border-radius:10px;background:var(--gray)}
+.sbwissenb-dots .row i{height:14px;border-radius:7px;background:transparent}
+.sbwissenb-dots .row i.on{background:var(--ink3)}
+.sbwissenb-dots .row.p i.on{background:var(--cy)}
+.sbwissenb-dots .ax{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:6px}
+
+/* ---------- Kontaktkarte Büro Wien */
+.sbwissenb-adr{display:grid;gap:18px}
+.sbwissenb-adr img{width:100%;height:auto;border-radius:14px}
+.sbwissenb-adr dl{margin:0;display:grid;gap:10px}
+.sbwissenb-adr dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding-bottom:10px;border-bottom:1px solid var(--gray2)}
+.sbwissenb-adr dt{font-size:13px;font-weight:700;color:var(--ink3)}
+.sbwissenb-adr dd{margin:0;color:var(--ink);font-size:15px}
+.sbwissenb-adr dd a{color:var(--act)}
+@media(min-width:700px){.sbwissenb-adr{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}}
+@media(max-width:400px){.sbwissenb-adr dl div{grid-template-columns:minmax(0,1fr);gap:2px}}

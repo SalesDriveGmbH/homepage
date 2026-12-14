@@ -1,0 +1,70 @@
+/* dmap.css: Kundenkarte im Abschnitt #dach. Städtepunkte und Bögen der alten Karte treten zurück, Kundenlogos pulsieren an ihrem Standort. */
+#dach .m2 .m2-ln,#dach .m2 .m2-p,#dach .m2 .m2-ph,#dach .m2 .m2-pd,#dach .m2 .m2-ld{display:none}
+#dach .m2 .m2-a,#dach .m2 .m2-r,#dach .m2 .m2-rg{opacity:.28}
+.dm-st{position:relative}
+.dm-pins{position:absolute;inset:0}
+.dm-pin{position:absolute;left:var(--x);top:var(--y);width:0;height:0;z-index:2}
+.dm-pin.on,.dm-pin:hover,.dm-pin:focus-within{z-index:6}
+.dm-b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dm-dot{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(62,168,208,.22);animation:dmpu 2.6s cubic-bezier(.2,.6,.3,1) infinite;animation-delay:calc(var(--k) * -.37s);pointer-events:none}
+.dm-lg{position:relative;display:flex;align-items:center;justify-content:center;height:38px;min-width:38px;max-width:104px;padding:0 11px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(16,24,40,.08),0 8px 18px -8px rgba(16,24,40,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.dm-lg.dk{background:#141416}
+.dm-lg img{display:block;max-height:21px;max-width:82px;width:auto;height:auto}
+.dm-b:hover .dm-lg,.dm-pin.on .dm-lg,.dm-b:focus-visible .dm-lg{transform:scale(1.1);box-shadow:0 0 0 2px var(--cy,#3ea8d0),0 12px 24px -10px rgba(16,24,40,.4)}
+.dm-b:focus-visible{outline:none}
+@keyframes dmpu{0%{transform:scale(.55);opacity:.95}70%,100%{transform:scale(1.55);opacity:0}}
+
+/* Kundenstimme */
+.dm-pop{position:absolute;bottom:28px;left:0;transform:translate(-50%,8px);width:min(300px,80vw);padding:16px 18px 15px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(16,24,40,.07),0 24px 48px -18px rgba(16,24,40,.38);opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;text-align:left}
+.dm-pin.b .dm-pop{bottom:auto;top:28px;transform:translate(-50%,-8px)}
+.dm-pin.l .dm-pop{transform:translate(-22%,8px)}
+.dm-pin.r .dm-pop{transform:translate(-82%,8px)}
+@media(hover:hover){.dm-pin:hover .dm-pop{opacity:1;visibility:visible;transform:translate(-50%,0)}.dm-pin.l:hover .dm-pop{transform:translate(-22%,0)}.dm-pin.r:hover .dm-pop{transform:translate(-82%,0)}.dm-pin.b:hover .dm-pop{transform:translate(-50%,0)}}
+.dm-pin.on .dm-pop,.dm-pin:focus-within .dm-pop{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dm-pin.l.on .dm-pop,.dm-pin.l:focus-within .dm-pop{transform:translate(-22%,0)}
+.dm-pin.r.on .dm-pop,.dm-pin.r:focus-within .dm-pop{transform:translate(-82%,0)}
+.dm-loc{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cy,#3ea8d0)}
+.dm-loc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.dm-q{margin:0;font-size:14.5px;line-height:1.5;font-weight:500;color:var(--ink,#1d1d1f);letter-spacing:-.005em}
+.dm-q2{color:var(--ink2,#3d3d40)}
+.dm-by{margin:12px 0 0;display:flex;flex-direction:column;gap:1px;font-size:12.5px;line-height:1.35;color:var(--ink2,#6e6e73)}
+.dm-by b{font-size:13.5px;color:var(--ink,#1d1d1f)}
+.dm-more{display:inline-flex;margin-top:12px;font-size:13px;font-weight:700;color:var(--cy2,#1d9bd1);text-decoration:none}
+.dm-more:hover{text-decoration:underline}
+
+/* Fußzeile */
+.dm-ft{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px}
+.dm-tp{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink2,#3d3d40);text-decoration:none}
+.dm-tp .stars{transform:scale(.85);transform-origin:left center}
+.dm-tp:hover span{text-decoration:underline}
+#dach .cty a{color:var(--cy2,#1d9bd1);font-weight:600;text-decoration:none}
+#dach .cty a:hover{text-decoration:underline}
+
+@media(max-width:640px){
+ .dm-lg{height:28px;min-width:28px;max-width:74px;padding:0 8px}
+ .dm-lg img{max-height:14px;max-width:58px}
+ .dm-dot{width:36px;height:36px;margin:-18px 0 0 -18px}
+ .m2c{position:relative}
+ .dm-pop,.dm-pin.b .dm-pop{position:fixed;left:16px!important;right:16px;bottom:84px;top:auto!important;width:auto;transform:translateY(12px)!important;z-index:60}
+ .dm-pin.on .dm-pop,.dm-pin:focus-within .dm-pop{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){.dm-dot{animation:none;opacity:.5}}
+/* V86: Länder ohne Beschreibung, mehr Kunden klein auf der Karte (flächendeckend im DACH-Raum) */
+.cty.cty3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.cty.cty3>div{justify-content:center;padding:12px 10px}
+.cty.cty3 .fw{width:38px;height:38px;border-radius:11px}
+.cty.cty3 b{font-size:15.5px}
+@media(max-width:600px){.cty.cty3{gap:10px!important}.cty.cty3>div{flex-direction:column;gap:8px;padding:12px 6px}.cty.cty3 b{font-size:14px}}
+.dm-lg{height:26px!important;min-width:26px!important;max-width:64px!important;padding:0 7px!important}
+.dm-lg img{max-height:12px!important;max-width:50px!important}
+.dm-dot{width:30px!important;height:30px!important;margin:-15px 0 0 -15px!important}
+.dm-pin.s .dm-dot{display:none}
+.dm-pin.s .dm-lg{height:22px!important;min-width:22px!important;max-width:54px!important;padding:0 6px!important;box-shadow:0 0 0 1px rgba(16,24,40,.08),0 4px 10px -4px rgba(16,24,40,.25)}
+.dm-pin.s .dm-lg img{max-height:10px!important;max-width:42px!important}
+@media(max-width:600px){
+.dm-lg{height:20px!important;min-width:20px!important;max-width:46px!important;padding:0 5px!important}
+.dm-lg img{max-height:9px!important;max-width:36px!important}
+.dm-pin.s .dm-lg{height:17px!important;min-width:17px!important;max-width:40px!important;padding:0 4px!important}
+.dm-pin.s .dm-lg img{max-height:7.5px!important;max-width:31px!important}
+.dm-dot{width:22px!important;height:22px!important;margin:-11px 0 0 -11px!important}
+}

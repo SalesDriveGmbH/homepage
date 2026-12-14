@@ -1,0 +1,101 @@
+/* map2.css: Gesprächskarte im Abschnitt #dach der Startseite. Überschreibt die alten Kartenregeln aus style.css und ix.css.
+   Karte: map.svg (erzeugt, Beschriftungen kollisionsfrei in drei Größenstufen d, m, s). Rahmen bleibt der gemeinsame Doppelrahmen. */
+#dach .mapc.m2c{background:#fff;border-radius:28px;overflow:hidden;--fx:0 40px 80px -42px rgba(16,24,40,.28),0 2px 8px rgba(16,24,40,.03)}
+
+/* Kopf: Logo und Kartentitel */
+.m2-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.m2-hd img{display:block;height:21px;width:auto}
+.m2-hd span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;letter-spacing:-.005em;color:var(--ink2);background:var(--gray);padding:5px 11px 5px 9px;border-radius:999px;white-space:nowrap}
+.m2-hd span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 3px rgba(62,168,208,.18)}
+
+/* Kartenfläche */
+#dach .mapw.m2w{padding:6px 14px 0;container-type:inline-size;container-name:m2}
+.m2w svg.m2{display:block;width:100%;height:auto;overflow:visible;font-family:Manrope,system-ui,-apple-system,sans-serif}
+
+/* Land: feine Punktmatrix, Haarlinien */
+.m2 .m2-dots{opacity:.62}
+.m2 .m2-dots-at{opacity:.5}
+.m2 .m2-bl{fill:none;stroke:#c3d0da;stroke-width:1px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.m2 .m2-bl-at{stroke:#7fc1dd}
+
+/* Bögen von Wien */
+.m2 .m2-a{fill:none;stroke-width:1.35px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.m2 .m2-rr{opacity:0}
+.m2 .m2-r,.m2 .m2-rg{fill:none;stroke-linecap:round}
+.m2 .m2-r{stroke:#1d9bd1;stroke-width:1.9;stroke-dasharray:2.5 300;stroke-dashoffset:3}
+.m2 .m2-rg{stroke:rgba(62,168,208,.26);stroke-width:1.9;stroke-dasharray:16 300;stroke-dashoffset:16.5}
+
+/* Städte */
+.m2 .m2-p{transform-box:fill-box;transform-origin:50% 50%}
+.m2 .m2-pd{fill:#3ea8d0;stroke:#fff;stroke-width:1px;vector-effect:non-scaling-stroke}
+.m2 .m2-ph{fill:rgba(62,168,208,.15);transform-box:fill-box;transform-origin:50% 50%}
+
+/* Beschriftung */
+.m2 .m2-ln text{fill:#3d3d40;font-weight:600;letter-spacing:.004em;paint-order:stroke;stroke:#f3f6f9;stroke-width:.24em;stroke-linejoin:round}
+.m2 .m2-ln text.m2-oa{stroke:#e3f2f9}
+.m2 .m2-ln text.m2-ow{stroke:#fff}
+.m2 .m2-cn text{fill:#a3acb5;font-weight:700;letter-spacing:.24em}
+.m2 .m2-ld{fill:none;stroke:#9fb3c1;stroke-width:1px;vector-effect:non-scaling-stroke}
+
+/* Wien: Puls und Marke */
+.m2 .m2-wp{fill:none;stroke:#3ea8d0;stroke-width:1px;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.m2 .m2-cb{fill:#fff;stroke:rgba(16,24,40,.09);stroke-width:1px;vector-effect:non-scaling-stroke}
+.m2 .m2-ar{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.m2 .m2-ct{fill:#1d1d1f;font-weight:800;letter-spacing:-.01em}
+.m2 .m2-cs{fill:#6e6e73;font-weight:600}
+.m2 .m2-cs tspan{fill:#2a8fbd;font-weight:700}
+
+/* Größenstufen nach Breite der Karte */
+.m2 .m2-lb-m,.m2 .m2-lb-s,.m2 .m2-cap-m,.m2 .m2-cap-s{display:none}
+@container m2 (max-width:459px){
+.m2 .m2-lb-d,.m2 .m2-cap-d{display:none}
+.m2 .m2-lb-m,.m2 .m2-cap-m{display:inline}
+.m2 .m2-p{transform:scale(1.33)}
+.m2 .m2-r,.m2 .m2-rg{stroke-width:2.4}
+}
+@container m2 (max-width:329px){
+.m2 .m2-lb-m,.m2 .m2-cap-m{display:none}
+.m2 .m2-lb-s,.m2 .m2-cap-s{display:inline}
+.m2 .m2-p{transform:scale(1.62)}
+.m2 .m2-r,.m2 .m2-rg{stroke-width:2.9}
+}
+
+/* Bewegung: langsam, ruhig. Licht läuft von Wien zur Stadt, die Stadt antwortet mit einem leisen Ring. */
+@media (prefers-reduced-motion:no-preference){
+.mapc.in .m2 .m2-rr{animation:m2fade 9.9s linear infinite;animation-delay:calc(var(--i) * .9s)}
+.mapc.in .m2 .m2-r{animation:m2run 9.9s cubic-bezier(.45,0,.25,1) infinite;animation-delay:calc(var(--i) * .9s)}
+.mapc.in .m2 .m2-rg{animation:m2tail 9.9s cubic-bezier(.45,0,.25,1) infinite;animation-delay:calc(var(--i) * .9s)}
+.mapc.in .m2 .m2-ph{animation:m2ping 9.9s ease-out infinite;animation-delay:calc(var(--i) * .9s)}
+.mapc.in .m2 .m2-wp{animation:m2pulse 5.2s cubic-bezier(.2,.6,.3,1) infinite}
+.mapc.in .m2 .m2-wp2{animation-delay:2.6s}
+}
+@keyframes m2run{0%{stroke-dashoffset:3}46%,100%{stroke-dashoffset:-100}}
+@keyframes m2tail{0%{stroke-dashoffset:16.5}46%,100%{stroke-dashoffset:-86.5}}
+@keyframes m2fade{0%{opacity:0}5%{opacity:1}40%{opacity:1}46%,100%{opacity:0}}
+@keyframes m2ping{0%,42%{transform:scale(1);opacity:1}47%{transform:scale(1.35);opacity:1}62%{transform:scale(2.1);opacity:0}63%{transform:scale(1);opacity:0}75%,100%{transform:scale(1);opacity:1}}
+@keyframes m2pulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(4.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.m2 .m2-rr,.m2 .m2-wp{display:none}}
+
+/* Legende */
+.m2-ft{display:flex;flex-wrap:wrap;gap:8px 20px;margin:8px 22px 0;padding:15px 0 19px;border-top:1px solid var(--gray2);font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:-.005em}
+.m2-ft span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.m2-ft i{flex:none;display:grid;place-items:center;width:20px;height:14px}
+.m2-ft i::before{content:"";display:block}
+.m2-k1::before{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#6fcdf0,#3ea8d0 55%,#1d82bf);box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(16,24,40,.08)}
+.m2-k2::before{width:20px;height:2px;border-radius:2px;background:linear-gradient(90deg,#3ea8d0,rgba(62,168,208,.3))}
+.m2-k3::before{width:7px;height:7px;border-radius:50%;background:#3ea8d0;box-shadow:0 0 0 1px #fff,0 0 0 4px rgba(62,168,208,.15)}
+
+@media(max-width:600px){
+#dach .mapc.m2c{border-radius:24px}
+.m2-hd{padding:16px 16px 0}
+.m2-hd img{height:19px}
+#dach .mapw.m2w{padding:6px 8px 0}
+.m2-ft{margin:6px 16px 0;padding:13px 0 16px;gap:7px 16px;font-size:12px}
+}
+@media(max-width:360px){
+.m2-hd{padding:14px 14px 0}
+.m2-hd img{height:17px}
+.m2-hd span{font-size:11.5px;padding:4px 9px 4px 8px}
+#dach .mapw.m2w{padding:4px 4px 0}
+.m2-ft{margin-inline:14px}
+}

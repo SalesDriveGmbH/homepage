@@ -88,6 +88,41 @@
       "source": "/branchen/software-industrie",
       "destination": "/branchen/software-saas",
       "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/wissen",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/wissen",
+      "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/ueber-uns",
+      "permanent": true
+    },
+    {
+      "source": "/zertifizierungen",
+      "destination": "/tuev",
+      "permanent": true
+    },
+    {
+      "source": "/termin",
+      "destination": "/formular",
+      "permanent": true
+    },
+    {
+      "source": "/v7",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/archive/:path*",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

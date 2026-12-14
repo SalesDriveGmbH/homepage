@@ -1,0 +1,20 @@
+/* sub_wissena.css · Zusatz für die Gruppe wissena (Wissen-Übersicht und sieben Ratgeber). Präfix sbwissena-. */
+
+/* Balkendiagramm: Wählversuche pro Erstgespräch je Kampagne (Benchmarks) */
+.sbwissena-bars{margin:2em 0 .6em}
+.sbwissena-bars figcaption{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:18px;line-height:1.4}
+.sbwissena-bars ol{display:grid;gap:18px;list-style:none;margin:0;padding:0}
+.sbwissena-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:end;margin:0}
+.sbwissena-bars-n{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.3;min-width:0}
+.sbwissena-bars-n small{display:block;font-size:13.5px;font-weight:500;color:var(--ink3);margin-top:2px}
+.sbwissena-bars b{font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.sbwissena-bars-t{grid-column:1/-1;position:relative;height:12px;border-radius:6px;background:var(--gray2)}
+.sbwissena-bars-t i{position:absolute;left:0;top:0;bottom:0;width:var(--bw);border-radius:6px;background:linear-gradient(90deg,#8fdcf5,#3ea8d0 55%,#1d6ea6)}
+.sbwissena-bars-t::after{content:"";position:absolute;left:var(--bm);top:-6px;bottom:-6px;border-left:2px dashed var(--ink)}
+.sbwissena-bars-k{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13.5px;color:var(--ink2)}
+.sbwissena-bars-k::before{content:"";width:0;height:16px;border-left:2px dashed var(--ink)}
+
+/* Einsatzgebiet als ruhige Chips (keine Links) */
+.sb-prose .sbwissena-orte,.sbwissena-orte{display:flex;flex-wrap:wrap;gap:10px;margin:1.1em 0 0;padding:0;list-style:none}
+.sbwissena-orte li{margin:0;padding:7px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;font-weight:600;line-height:1.3;color:var(--ink2)}
+.sbwissena-url{overflow-wrap:anywhere;word-break:break-word}

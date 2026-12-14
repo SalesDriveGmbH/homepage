@@ -1,0 +1,31 @@
+/* unify.css · Einheitlicher Abstand Menü zu Kopfbereich auf allen Unterseiten (Dez. 2026) */
+:root{--hgap:clamp(40px,4.4vw,64px)}
+.sb-hero,.fm-hero,.sb-hero.mz-ix{padding-top:calc(var(--ln) + var(--hgap))!important}
+.fx-hero,.wb-hero{padding-top:calc(var(--ln) + var(--hgap))!important}
+.sb-hero-t,.fm-hero-t,.fm-hero-sp .fm-hero-g,.mz-ix-g{margin-top:0!important}
+@media(min-width:1001px){
+ .sb-hero-g,.sb-hero-sp .sb-hero-g,.brx .sb-hero-sp .sb-hero-g,.fm-hero-sp .fm-hero-g,.mz-ix-g{align-items:start!important}
+}
+/* Über uns, Büro: ruhigerer Kopf */
+.fm-hero-c .fm-h1{font-size:clamp(38px,4.6vw,64px)!important;line-height:1.05;max-width:15em;margin-inline:auto;text-wrap:balance}
+.fm-hero-c .fm-lede{font-size:clamp(17px,1.4vw,20px)!important;max-width:40em;margin-inline:auto}
+/* Abschluss überall wie Startseite */
+.cta-u .fbox{--fsh:#eef2f6;--fo:rgba(16,24,40,.14);--fb:rgba(16,24,40,.12)}
+.cta-u .trow{margin-top:30px}
+.cta-u .acts .pill.lg{max-width:100%;white-space:normal;text-align:center;line-height:1.25}
+.cta-u .fph img{object-position:50% 36%}
+.fbox .ftx{container-type:inline-size}
+.fbox .ftx .t1{hyphens:manual!important;-webkit-hyphens:manual!important;font-size:clamp(32px,min(5.4vw,10.5cqi),76px)!important}
+@media(max-width:980px){.cta-u .fph img{object-position:50% 34%}}
+@media(max-width:600px){.cta-u .acts .pill.lg{width:100%;font-size:17px;padding:15px 20px;text-wrap:balance}.cta-u .fph{aspect-ratio:1/1}.cta-u .fph figcaption{left:12px;right:12px;bottom:12px;padding:10px 12px}}
+/* Lange Wörter in schmalen Kacheln (iPad, Handy) */
+:is(li,dd,div,p) > b,dd{overflow-wrap:break-word}
+.f3 li b,dd,.fm-card h3,.sb-br a,.sb-vw-x b{-webkit-hyphens:auto;hyphens:auto}
+@media(max-width:480px){.sb-fk-g.n2 b{font-size:clamp(22px,6.6vw,30px)!important}.w7lk-n b{font-size:clamp(18px,5.6vw,23px)!important}}
+/* V82: blaue Dachzeile näher an die Hauptüberschrift (überall) */
+.chip+h1,.chip+h2,.chip+h3,.chip+.t1,.chip+.t2,.eb+h2,.eb+.t1{margin-top:4px!important}
+@media(max-width:600px){.chip+h1,.chip+h2,.chip+h3,.chip+.t1,.chip+.t2,.eb+h2,.eb+.t1{margin-top:2px!important}}
+
+/* V83: Knopf oben rechts mit derselben Rundung wie die Knöpfe im Startbereich */
+.gn-in>.gn-c{border-radius:999px!important}
+@media(min-width:601px){.gn-in>.gn-c{padding:0 20px}}

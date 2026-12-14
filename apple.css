@@ -1,0 +1,20 @@
+/* apple.css: letzte Schicht für einen ruhigen, cleanen Look (Vorgabe Lukas 11.12.2026).
+   Große Überschriften, keine Farbverläufe in Abschnittsüberschriften, Chips als schlichte Kennzeile, keine Doppelrahmen. */
+:root{--fo:transparent}
+.sec{padding-block:clamp(96px,11vw,160px)}
+.t1{font-size:clamp(38px,5.4vw,76px)!important;line-height:1.04!important;letter-spacing:-.048em!important;font-weight:700!important;text-wrap:balance}
+.t2{font-size:clamp(30px,3.9vw,54px)!important;line-height:1.07!important;letter-spacing:-.042em!important;text-wrap:balance}
+.hd .lede{font-size:clamp(18px,1.55vw,22px);line-height:1.5;letter-spacing:-.015em}
+.hd .t1+.lede,.hd .t1+p{margin-top:22px}
+@media(max-width:600px){.t1{font-size:clamp(32px,9.2vw,40px)!important}.t2{font-size:clamp(28px,8.2vw,34px)!important}}
+/* Zweite Zeile der Abschnittsüberschriften: ruhiges Grau statt Verlauf */
+/* Überschriften einfarbig (Vorgabe Lukas 11.12.2026) */
+h2 .grad,h2 .gr2,h3 .grad,h3 .gr2{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit!important}
+/* Große Startüberschriften: ein klares Markenblau statt Verlauf */
+h1 .grad,h1 .gr2{background:none!important;-webkit-text-fill-color:currentColor!important;color:#1d82bf!important}
+.dark h1 .grad,.dark h1 .gr2,:not(html)[data-theme="dark"] h1 .grad,:not(html)[data-theme="dark"] h1 .gr2,.w7h h1 .grad,.w7h h1 .gr2{color:#6fcdf0!important}
+/* Chips werden zur schlichten Kennzeile über der Überschrift */
+.chip,.dark .chip,:not(html)[data-theme="dark"] .chip{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;font-size:15px;font-weight:600;letter-spacing:-.005em}
+.chip::before{display:none!important}
+.chip{color:#1d82bf}.dark .chip,:not(html)[data-theme="dark"] .chip{color:#6fcdf0}
+.chip .cn{opacity:.55;font-weight:600}
