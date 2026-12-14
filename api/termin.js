@@ -93,7 +93,7 @@ export default async function handler(req, res) {
 
   /* 4. Interne Meldung */
   try {
-    const mi = intern({ name, firma, email, telefon, website: lead && lead.url, umsatz: lead && (lead.custom && lead.custom.Umsatz), start: iso, leadId: lead && lead.id }, base);
+    const mi = intern({ name, firma, email, telefon, website: lead && lead.url, umsatz: lead && (((lead.description || "").match(/Jahresumsatz: (.*)/) || [])[1]), start: iso, leadId: lead && lead.id }, base);
     await senden({ to: (process.env.MELDUNG_TO || 'office@salesdrive.at').split(','), subject: mi.subject, html: mi.html, text: mi.text, replyTo: email });
     if (process.env.NOTIFY_WEBHOOK) await fetch(process.env.NOTIFY_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: mi.subject + ' · ' + name + ' · ' + telefon }) });
   } catch (e) { console.error('[termin] Meldung', e); }

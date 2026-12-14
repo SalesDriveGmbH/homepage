@@ -219,8 +219,8 @@ html.gn-open .draft{display:none}
 .dark .cctl .dots i{background:#3a3f47}.dark .cctl .dots i.on{background:#fff}
 .cbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--gray2);cursor:pointer;position:relative;transition:background .2s,opacity .2s}
 .dark .cbtn{background:#2a2f36}
-.cbtn::after{content:"";position:absolute;left:18px;top:16px;width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
-.cbtn.prev::after{left:19px;transform:rotate(-135deg)}
+.cbtn::after{content:"";position:absolute;left:50%;top:50%;margin:-5.5px 0 0 -5.5px;width:9px;height:9px;box-sizing:content-box;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateX(-3px) rotate(45deg)}
+.cbtn.prev::after{transform:translateX(3px) rotate(-135deg)}
 .cbtn:disabled{opacity:.35;cursor:default}
 .tpnote{margin-top:28px;font-size:14px;color:var(--ink3);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 
