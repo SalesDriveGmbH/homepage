@@ -28,7 +28,7 @@
 .dm-q{margin:0;font-size:14.5px;line-height:1.5;font-weight:500;color:var(--ink,#1d1d1f);letter-spacing:-.005em}
 .dm-q2{color:var(--ink2,#3d3d40)}
 .dm-by{margin:12px 0 0;display:flex;flex-direction:column;gap:1px;font-size:12.5px;line-height:1.35;color:var(--ink2,#6e6e73)}
-.dm-by b{font-size:13.5px;color:var(--ink,#1d1d1f)}
+.dm-by :is(b,sd-b){font-size:13.5px;color:var(--ink,#1d1d1f)}
 .dm-more{display:inline-flex;margin-top:12px;font-size:13px;font-weight:700;color:var(--cy2,#1d9bd1);text-decoration:none}
 .dm-more:hover{text-decoration:underline}
 
@@ -53,8 +53,8 @@
 .cty.cty3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
 .cty.cty3>div{justify-content:center;padding:12px 10px}
 .cty.cty3 .fw{width:38px;height:38px;border-radius:11px}
-.cty.cty3 b{font-size:15.5px}
-@media(max-width:600px){.cty.cty3{gap:10px!important}.cty.cty3>div{flex-direction:column;gap:8px;padding:12px 6px}.cty.cty3 b{font-size:14px}}
+.cty.cty3 :is(b,sd-b){font-size:15.5px}
+@media(max-width:600px){.cty.cty3{gap:10px!important}.cty.cty3>div{flex-direction:column;gap:8px;padding:12px 6px}.cty.cty3 :is(b,sd-b){font-size:14px}}
 .dm-lg{height:26px!important;min-width:26px!important;max-width:64px!important;padding:0 7px!important}
 .dm-lg img{max-height:12px!important;max-width:50px!important}
 .dm-dot{width:30px!important;height:30px!important;margin:-15px 0 0 -15px!important}

@@ -1,7 +1,7 @@
 /* pk2: Problemkarten mit kleinen Grafiken statt Warnsymbol (Vorgabe Lukas 13.12.2026) */
 .pk2 li{display:flex;flex-direction:column;padding:14px 14px 26px}
-.pk2 h3,.pk2 p{padding-inline:12px}
-.pk2 h3{margin-top:22px}
+.pk2 :is(h3,sd-h3),.pk2 p{padding-inline:12px}
+.pk2 :is(h3,sd-h3){margin-top:22px}
 .pkv{position:relative;height:138px;border-radius:16px;background:linear-gradient(180deg,#f5f8fb 0%,#eef3f7 100%);overflow:hidden;display:flex;align-items:center;justify-content:center}
 .pkv svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* 1 Anfragen */
@@ -42,7 +42,7 @@
 .pkv4{gap:16px;padding:0 18px}
 .pkv4 .qls{flex:1;max-width:150px;display:flex;flex-direction:column;gap:7px}
 .pkv4 .qls>span{display:flex;align-items:center;gap:8px;background:#fff;border-radius:8px;padding:6px 8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.pkv4 .qls b{width:10px;height:10px;border-radius:3px;border:1.5px solid #c9d2da;flex:none}
+.pkv4 .qls :is(b,sd-b){width:10px;height:10px;border-radius:3px;border:1.5px solid #c9d2da;flex:none}
 .pkv4 .qls .qb{flex:1;height:5px;border-radius:3px;background:#e4e9ee}
 .pkv4 .qck{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:700;line-height:1.2;text-align:center;color:var(--ink2)}
 .pkv4 .qck svg{width:44px;height:44px;color:var(--act);stroke-width:2.2}

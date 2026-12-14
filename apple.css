@@ -9,7 +9,7 @@
 @media(max-width:600px){.t1{font-size:clamp(32px,9.2vw,40px)!important}.t2{font-size:clamp(28px,8.2vw,34px)!important}}
 /* Zweite Zeile der Abschnittsüberschriften: ruhiges Grau statt Verlauf */
 /* Überschriften einfarbig (Vorgabe Lukas 11.12.2026) */
-h2 .grad,h2 .gr2,h3 .grad,h3 .gr2{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit!important}
+h2 .grad,h2 .gr2,:is(h3,sd-h3) .grad,:is(h3,sd-h3) .gr2{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit!important}
 /* Große Startüberschriften: ein klares Markenblau statt Verlauf */
 h1 .grad,h1 .gr2{background:none!important;-webkit-text-fill-color:currentColor!important;color:#1d82bf!important}
 .dark h1 .grad,.dark h1 .gr2,:not(html)[data-theme="dark"] h1 .grad,:not(html)[data-theme="dark"] h1 .gr2,.w7h h1 .grad,.w7h h1 .gr2{color:#6fcdf0!important}

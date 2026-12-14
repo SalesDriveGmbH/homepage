@@ -42,7 +42,7 @@ section.gray,.hbs{--fh:rgba(16,24,40,.18);--fshh:#ffffff}
 .dark,:not(html)[data-theme="dark"]{--fh:rgba(255,255,255,.16);--fshh:rgba(255,255,255,.05)}
 @media(hover:hover){.sp-hb.dk:hover,.sp-br-c.dk:hover{--fsh:#e7eaee}}
 /* Verlaufstext: Unterlängen (g, p, y) nicht abschneiden */
-.grad,.gr2,.sb-fk-g b,.sbleistung-big,.sp-big b,.wk-big b{padding-bottom:.16em;margin-bottom:-.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.grad,.gr2,.sb-fk-g :is(b,sd-b),.sbleistung-big,.sp-big :is(b,sd-b),.wk-big :is(b,sd-b){padding-bottom:.16em;margin-bottom:-.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* Vorgabe Lukas (10.12.2026): Inhalt so breit wie die Fußzeile */
 :root{--w:1272px}
 /* Abschlussbox: volle Breite, ausgewogen geteilt, Foto läuft weich ins Dunkle */
@@ -55,7 +55,7 @@ section.gray,.hbs{--fh:rgba(16,24,40,.18);--fshh:#ffffff}
 @media(max-width:980px){.fph::before{background:linear-gradient(0deg,var(--night) 0%,rgba(5,8,13,.6) 18%,rgba(5,8,13,0) 45%)}.fph{min-height:0}}
 .ftx h2 .grad{white-space:nowrap}
 /* Überschriften nie abschneiden: lange Wörter am Handy trennen */
-@media(max-width:600px){h1,h2,h3,h4{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.hx-h{hyphens:manual}}
+@media(max-width:600px){h1,h2,:is(h3,sd-h3),:is(h4,sd-h4){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.hx-h{hyphens:manual}}
 .sb-tab{overflow-x:auto}
 @media(min-width:1069px){.hx-h{font-size:min(clamp(42px,3.7vw,54px),calc((min(100vw,var(--hx-wmax)) - 2 * var(--hx-gut) - clamp(56px,6vw,104px)) * .6 / 14.3))}}
 /* Zeitleiste: Karten sind mit Position und Firma höher, daher mehr Luft oben und unten */
@@ -67,10 +67,10 @@ section.gray,.hbs{--fh:rgba(16,24,40,.18);--fshh:#ffffff}
 .rcard .qm svg{display:block;width:30px;height:23px;fill:var(--cy)}
 .rcard .by{align-items:flex-start;min-height:62px;line-height:1.4}
 .rcard .by img{flex:none}
-.rcard .by b{margin-bottom:2px}
+.rcard .by :is(b,sd-b){margin-bottom:2px}
 /* Drei Schritte: Überschriften in normaler Kartengröße */
-#ablauf .tc .bd h3,.tc .bd h3{font-size:clamp(22px,1.9vw,26px);letter-spacing:-.035em;line-height:1.15}
-@media(max-width:700px){#ablauf .tc .bd h3,.tc .bd h3{font-size:22px}}
+#ablauf .tc .bd :is(h3,sd-h3),.tc .bd :is(h3,sd-h3){font-size:clamp(22px,1.9vw,26px);letter-spacing:-.035em;line-height:1.15}
+@media(max-width:700px){#ablauf .tc .bd :is(h3,sd-h3),.tc .bd :is(h3,sd-h3){font-size:22px}}
 /* Handy: Kopfzeilen-Knopf kompakter */
 @media(max-width:600px){.gn-in>.gn-c{font-size:13px;padding:8px 13px;min-height:0;height:auto}}
 /* Team: alle nebeneinander wie am Desktop, auch am Handy */
@@ -86,7 +86,7 @@ section.gray,.hbs{--fh:rgba(16,24,40,.18);--fshh:#ffffff}
   #vergleich .cmpg .rw.hr>.k{display:none}
   #vergleich .cmpg .rw.hr>span{padding:0;background:none}
   #vergleich .cmpg .rw.hr .a small{display:none}
-  #vergleich .cmpg .rw.hr .a b{margin:0;font-size:13px;font-weight:700;color:var(--ink3);letter-spacing:0}
+  #vergleich .cmpg .rw.hr .a :is(b,sd-b){margin:0;font-size:13px;font-weight:700;color:var(--ink3);letter-spacing:0}
   #vergleich .cmpg .rw.hr .b{text-align:right}
   #vergleich .cmpg .rw.hr .b img{height:20px}
   #vergleich .cmpg .rw.hr .b small{margin-top:4px;font-size:10px}
@@ -99,7 +99,7 @@ section.gray,.hbs{--fh:rgba(16,24,40,.18);--fshh:#ffffff}
   #vergleich .cmpg .rw>.b{margin:0;padding:0;background:none;box-shadow:none;border-radius:0;color:var(--ink)}
 }
 /* Silbentrennung nur bei wirklich langen Wörtern */
-h1,h2,h3,h4,.sb-sec h2,.sb-st p,.sb-fk-g span{-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:5;hyphenate-limit-chars:12 5 5}
+h1,h2,:is(h3,sd-h3),:is(h4,sd-h4),.sb-sec h2,.sb-st p,.sb-fk-g span{-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:5;hyphenate-limit-chars:12 5 5}
 @media(max-width:360px){#hub .htab2 button{grid-column:span 3;font-size:13px}#hub .htab2 button:last-of-type{grid-column:1/-1}}
 /* Play-Buttons: unten links, kleiner, dezenter, nie im Gesicht */
 .csx .cpl{left:16px;top:auto;bottom:16px;width:42px;height:42px;margin:0;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 6px 18px -8px rgba(0,0,0,.5);opacity:.85;transition:opacity .3s,transform .3s,background .3s}

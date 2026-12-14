@@ -474,7 +474,7 @@ document.querySelectorAll('.gf-t').forEach(function (b) { b.addEventListener('cl
 (function(){var z=document.querySelector('[data-zr]');if(!z)return;
 var col=z.querySelector('.zr-col'),rl=z.querySelector('.zr-rl'),fi=rl.querySelector('i'),st=[].slice.call(z.querySelectorAll('.zr-s')),
 ns=st.map(function(s){return s.querySelector('.zr-n');}),vs=st.map(function(s){return s.querySelector('.zr-v');}),mv=st.map(function(s){return s.querySelector('.zr-mv');}),
-stg=z.querySelector('.zr-stg'),fr=z.querySelector('.zr-st'),cc=z.querySelector('.zr-c b'),tt=z.querySelector('.zr-tt'),sg=[].slice.call(z.querySelectorAll('.zr-sg i')),
+stg=z.querySelector('.zr-stg'),fr=z.querySelector('.zr-st'),cc=z.querySelector('.zr-c :is(b,sd-b)'),tt=z.querySelector('.zr-tt'),sg=[].slice.call(z.querySelectorAll('.zr-sg i')),
 mq=window.matchMedia?matchMedia('(min-width:901px)'):{matches:false},RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,cur=-1,tk=0,desk=null;
 function geo(){var r=col.getBoundingClientRect(),a=ns[0].getBoundingClientRect(),b=ns[ns.length-1].getBoundingClientRect();
  rl.style.left=(a.left+a.width/2-r.left-.5)+'px';rl.style.top=(a.top+a.height/2-r.top)+'px';rl.style.height=Math.max(0,b.top-a.top)+'px';

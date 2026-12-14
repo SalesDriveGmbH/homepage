@@ -19,12 +19,12 @@
 @media(max-width:980px){.cta-u .fph img{object-position:50% 34%}}
 @media(max-width:600px){.cta-u .acts .pill.lg{width:100%;font-size:17px;padding:15px 20px;text-wrap:balance}.cta-u .fph{aspect-ratio:1/1}.cta-u .fph figcaption{left:12px;right:12px;bottom:12px;padding:10px 12px}}
 /* Lange Wörter in schmalen Kacheln (iPad, Handy) */
-:is(li,dd,div,p) > b,dd{overflow-wrap:break-word}
-.f3 li b,dd,.fm-card h3,.sb-br a,.sb-vw-x b{-webkit-hyphens:auto;hyphens:auto}
-@media(max-width:480px){.sb-fk-g.n2 b{font-size:clamp(22px,6.6vw,30px)!important}.w7lk-n b{font-size:clamp(18px,5.6vw,23px)!important}}
+:is(li,dd,div,p) > :is(b,sd-b),dd{overflow-wrap:break-word}
+.f3 li :is(b,sd-b),dd,.fm-card :is(h3,sd-h3),.sb-br a,.sb-vw-x :is(b,sd-b){-webkit-hyphens:auto;hyphens:auto}
+@media(max-width:480px){.sb-fk-g.n2 :is(b,sd-b){font-size:clamp(22px,6.6vw,30px)!important}.w7lk-n :is(b,sd-b){font-size:clamp(18px,5.6vw,23px)!important}}
 /* V82: blaue Dachzeile näher an die Hauptüberschrift (überall) */
-.chip+h1,.chip+h2,.chip+h3,.chip+.t1,.chip+.t2,.eb+h2,.eb+.t1{margin-top:4px!important}
-@media(max-width:600px){.chip+h1,.chip+h2,.chip+h3,.chip+.t1,.chip+.t2,.eb+h2,.eb+.t1{margin-top:2px!important}}
+.chip+h1,.chip+h2,.chip+:is(h3,sd-h3),.chip+.t1,.chip+.t2,.eb+h2,.eb+.t1{margin-top:4px!important}
+@media(max-width:600px){.chip+h1,.chip+h2,.chip+:is(h3,sd-h3),.chip+.t1,.chip+.t2,.eb+h2,.eb+.t1{margin-top:2px!important}}
 
 /* V83: Knopf oben rechts mit derselben Rundung wie die Knöpfe im Startbereich */
 .gn-in>.gn-c{border-radius:999px!important}
