@@ -4,6 +4,7 @@
  * Antwort: { slots: ["2026-12-15T08:00:00.000Z", ...] }  freie Startzeiten aus Alexanders Google Kalender nach REGELN.
  */
 import { freieZeiten } from '../_google.js';
+import { ueberIntranet, intranetZeiten } from '../_intranet.js';
 export const config = { runtime: 'nodejs' };
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -14,7 +15,7 @@ export default async function handler(req, res) {
   const a = Date.parse(von + 'T00:00:00Z') - 2 * 3600000, b = Date.parse(bis + 'T23:59:59Z');
   if (b - a > 31 * 864e5 || b < a) return res.status(400).json({ error: 'range' });
   try {
-    const slots = await freieZeiten(a, b);
+    const slots = ueberIntranet() ? await intranetZeiten(a, b) : await freieZeiten(a, b);
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).json({ slots });
   } catch (e) {

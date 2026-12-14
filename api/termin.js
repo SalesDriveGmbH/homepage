@@ -13,6 +13,7 @@
  */
 import { buchen } from './_google.js';
 import { bestaetigung, intern, senden } from './_mails.js';
+import { ueberIntranet, intranetBuchen } from './_intranet.js';
 export const config = { runtime: 'nodejs' };
 
 const MAIL_RX = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/;
@@ -69,6 +70,14 @@ export default async function handler(req, res) {
 
   /* 2. Google Kalender */
   const iso = new Date(start).toISOString();
+  if (ueberIntranet()) {
+    /* Ohne eigene Google-Schlüssel bucht das Intranet-Modul Termine: Kalender, Einladung, Bestätigung, Erinnerung und Meldung an Alexander kommen von dort. */
+    try {
+      const r = await intranetBuchen({ start: iso, name, email, telefon, firma });
+      if (!r.ok) return res.status(409).json({ error: 'taken' });
+      return res.status(200).json({ ok: true, uid: r.uid });
+    } catch (e) { console.error('[termin] Intranet', e.message); return res.status(502).json({ error: 'kalender' }); }
+  }
   let gebucht;
   try { gebucht = await buchen({ start: iso, name, email, telefon, firma, website: lead && lead.url, leadId: lead && lead.id }); }
   catch (e) { console.error('[termin] Google', e.message, JSON.stringify(e.body || '')); return res.status(e.code || 502).json({ error: 'kalender' }); }
