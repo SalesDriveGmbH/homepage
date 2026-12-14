@@ -56,6 +56,7 @@ export default async function handler(req, res) {
   }
 
   const fullName = `${body.vorname} ${body.nachname}`.trim();
+  if (body.website && !/^https?:\/\//i.test(String(body.website).trim())) body.website = 'https://' + String(body.website).trim();
   const ddKandidat = body.dd_kandidat === true || /Sales Due Diligence Kandidat/.test(String(body.anliegen || ''));
   const description = [
     ddKandidat ? 'Sales Due Diligence Kandidat' : null,
@@ -81,13 +82,9 @@ export default async function handler(req, res) {
         phones: [{ phone: body.telefon, type: 'office' }],
       },
     ],
-    custom: {
-      Quelle: body.quelle || 'website-funnel',
-      Branche: body.branche || null,
-      Umsatz: body.umsatz || null,
-      Kundenwert: body.kundenwert || null,
-    },
   };
+  // Dez 2026: keine Custom Fields mehr (Close lehnt das alte custom-Dict mit leeren Werten ab).
+  // Alle Angaben stehen in der Beschreibung und zusätzlich vollständig als Notiz am Lead.
 
   if (process.env.CLOSE_LEAD_STATUS_ID) {
     leadPayload.status_id = process.env.CLOSE_LEAD_STATUS_ID;
@@ -95,16 +92,35 @@ export default async function handler(req, res) {
 
   try {
     const authHeader = 'Basic ' + Buffer.from(apiKey + ':').toString('base64');
-    const closeRes = await fetch('https://api.close.com/api/v1/lead/', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: authHeader,
-      },
-      body: JSON.stringify(leadPayload),
-    });
+    const anlegen = (payload) =>
+      fetch('https://api.close.com/api/v1/lead/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: authHeader },
+        body: JSON.stringify(payload),
+      }).then(async (r) => ({ r, j: await r.json().catch(() => ({})) }));
 
-    const closeBody = await closeRes.json().catch(() => ({}));
+    let { r: closeRes, j: closeBody } = await anlegen(leadPayload);
+    // Ungültige Website oder Status: ohne diese Angaben noch einmal, damit der Lead sicher ankommt.
+    if (!closeRes.ok && closeRes.status === 400) {
+      console.error('[lead] Close 400, zweiter Versuch ohne url/status', closeBody);
+      const { url, status_id, ...rest } = leadPayload;
+      ({ r: closeRes, j: closeBody } = await anlegen(rest));
+    }
+
+    // Alle Angaben aus dem Formular als Notiz am Lead (Vorgabe Lukas 14.12.2026).
+    if (closeRes.ok && closeBody.id) {
+      const LABEL = { vorname: 'Vorname', nachname: 'Nachname', email: 'E-Mail', telefon: 'Telefon', firma: 'Firma', position: 'Position', website: 'Website', umsatz: 'Jahresumsatz', kundenwert: 'Kundenwert', branche: 'Branche / Angebot', quelle: 'Quelle', anliegen: 'Anliegen', page: 'Seite' };
+      const zeilen = Object.keys(body)
+        .filter((k) => body[k] !== null && body[k] !== undefined && String(body[k]).trim() !== '' && typeof body[k] !== 'object')
+        .map((k) => `${LABEL[k] || k}: ${String(body[k]).slice(0, 4000)}`);
+      try {
+        await fetch('https://api.close.com/api/v1/activity/note/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: authHeader },
+          body: JSON.stringify({ lead_id: closeBody.id, note: `Anfrage über salesdrive.at${ddKandidat ? ' (Sales Due Diligence Kandidat)' : ''}\n\n${zeilen.join('\n')}` }),
+        });
+      } catch (e) { console.error('[lead] Close Notiz', e); }
+    }
 
     if (!closeRes.ok) {
       console.error('[lead] Close API error', closeRes.status, closeBody);
@@ -129,16 +145,6 @@ export default async function handler(req, res) {
 
     // Neu 2027: Anfragen unter 1 Mio € bekommen keinen Termin, aber sofort eine persönliche Eingangsbestätigung von Alexander.
     // Dazu eine interne Meldung an das Team (MELDUNG_TO). Fehler beim Versand blockieren den Ablauf nicht.
-    // V102: Sales Due Diligence Kandidaten bekommen eine eigene Notiz am Lead in Close.
-    if (ddKandidat) {
-      try {
-        await fetch('https://api.close.com/api/v1/activity/note/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: 'Basic ' + Buffer.from(apiKey + ':').toString('base64') },
-          body: JSON.stringify({ lead_id: closeBody.id, note: 'Sales Due Diligence Kandidat\n\n' + (body.anliegen || '') }),
-        });
-      } catch (e) { console.error('[lead] Close Notiz', e); }
-    }
 
     if (ddKandidat || /^Unter [12] Mio/.test(String(body.umsatz || '')) || String(body.anliegen || '').includes('Kundenwert: Unter 5.000')) {
       const base = process.env.MAIL_ASSET_BASE || 'https://salesdrive.at';
