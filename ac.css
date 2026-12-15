@@ -11,7 +11,7 @@
 .ac-sl::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px);background-size:24px 24px;-webkit-mask:radial-gradient(circle at 60% 40%,#000 25%,transparent 72%);mask:radial-gradient(circle at 60% 40%,#000 25%,transparent 72%);pointer-events:none}
 .ac-cap small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7fd3f2}
 .ac-cap small em{font-style:normal;color:rgba(255,255,255,.5);margin-left:8px;letter-spacing:.06em}
-.ac-cap h3{margin-top:8px;font-size:clamp(22px,2.3vw,32px);line-height:1.15;letter-spacing:-.02em;color:#fff}
+.ac-cap :is(h3,sd-h3){margin-top:8px;font-size:clamp(22px,2.3vw,32px);line-height:1.15;letter-spacing:-.02em;color:#fff}
 .ac-cap p{margin-top:10px;font-size:16px;line-height:1.55;color:rgba(255,255,255,.74)}
 /* Datenschutz, Markenschutz: Grafik oben, Text darunter wie bei Apple */
 .ac-dq .ac-sl{display:flex;flex-direction:column;min-height:540px}
@@ -29,13 +29,13 @@
 .ac-zs .zs-li li{color:#fff;font-size:14.5px}
 .ac-zs .zs-li svg,.ac-zs .zs-ok svg{color:#6fcdf0}
 .ac-zs .zs-g{background:rgba(111,205,240,.1);border-color:rgba(111,205,240,.35)}
-.ac-zs .zs-g b{color:#8fdcf6}.ac-zs .zs-g p{color:rgba(255,255,255,.85);font-size:14px;margin-top:4px}
-.ac-zs .zs-du{color:rgba(255,255,255,.72)}.ac-zs .zs-du b{color:#05080d;background:#fff}
+.ac-zs .zs-g :is(b,sd-b){color:#8fdcf6}.ac-zs .zs-g p{color:rgba(255,255,255,.85);font-size:14px;margin-top:4px}
+.ac-zs .zs-du{color:rgba(255,255,255,.72)}.ac-zs .zs-du :is(b,sd-b){color:#05080d;background:#fff}
 .ac-zs .zs-ok{color:#fff}
 .ac-zs .ac-cap>*{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
 .ac-zs .on .ac-cap>*{opacity:1;transform:none}
 .ac-zs .on .ac-cap>:nth-child(2){transition-delay:.06s}.ac-zs .on .ac-cap>:nth-child(3){transition-delay:.12s}.ac-zs .on .ac-cap>:nth-child(n+4){transition-delay:.2s}
-.zk-c small,.zk-c b{color:#fff!important;-webkit-text-fill-color:#fff;background:none!important}
+.zk-c small,.zk-c :is(b,sd-b){color:#fff!important;-webkit-text-fill-color:#fff;background:none!important}
 /* Navigation */
 .ac-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:22px}
 .ac-dots{display:flex;align-items:center;gap:6px;height:52px;padding:0 20px;border-radius:999px;background:rgba(16,24,40,.07);backdrop-filter:blur(12px)}

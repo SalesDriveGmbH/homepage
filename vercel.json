@@ -75,6 +75,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.salesdrive.at"
+        }
+      ],
+      "destination": "https://salesdrive.at/:path*",
+      "permanent": true
+    },
+    {
       "source": "/branchen/marken-pr",
       "destination": "/branchen/markenagenturen",
       "permanent": true

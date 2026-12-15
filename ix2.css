@@ -9,7 +9,7 @@ section>.wrap>.hd .lede{max-width:36em;margin-inline:auto;margin-top:20px;font-s
 section>.wrap>.hd .chip+.t1,section>.wrap>.hd .chip+h2{margin-top:18px}
 #stimmen>.wrap.hd .rate{justify-content:center}
 #stimmen>.wrap.hd>h2{max-width:none}
-#warum h3.pnh,#warum .pnx{text-align:center}
+#warum :is(h3,sd-h3).pnh,#warum .pnx{text-align:center}
 #warum .pnx{max-width:44em;margin-inline:auto}
 #fragen .fq-more{text-align:center}
 #buero .obl{text-align:center}
@@ -50,7 +50,7 @@ section>.wrap>.hd .lede{font-size:17px;margin-top:16px}
 .tlp.g{top:22%;color:#dcfbe9;background:rgba(48,209,128,.17);box-shadow:inset 0 0 0 1px rgba(48,209,128,.5),0 10px 30px -10px rgba(48,209,128,.7)}
 .tlp.g svg{stroke:#5fe3a1}
 .tlk{padding:18px 22px 0}
-.tlk b{display:block;font-size:17px;line-height:1.25;letter-spacing:-.015em;color:#fff;hyphens:manual}
+.tlk :is(b,sd-b){display:block;font-size:17px;line-height:1.25;letter-spacing:-.015em;color:#fff;hyphens:manual}
 .tlk span{display:block;margin-top:4px;font-size:14px;color:var(--nt,#a1a8b0)}
 @media(max-width:900px){
 .tl4{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;max-width:640px}
@@ -63,7 +63,7 @@ section>.wrap>.hd .lede{font-size:17px;margin-top:16px}
 @media(max-width:400px){
 .tlp{font-size:13px;padding:8px 11px;gap:6px}
 .c1 .tls i{width:24px;height:12px;margin-left:-12px}
-.tlk b{font-size:16px}
+.tlk :is(b,sd-b){font-size:16px}
 }
 
 /* ---------- Hub im schwarzen MacBook (wie salesdrive.at) ---------- */
@@ -96,7 +96,7 @@ section>.wrap>.hd .lede{font-size:17px;margin-top:16px}
 .mdt{display:block;padding:16px 22px 19px}
 .mdk{display:flex;align-items:center;gap:9px;font-size:14px;color:#a3acb8}
 .mdk .yt{flex:none;width:19px;height:19px;fill:#a3acb8}
-.mdt b{display:block;margin-top:5px;font-size:clamp(17px,1.45vw,20px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.mdt :is(b,sd-b){display:block;margin-top:5px;font-size:clamp(17px,1.45vw,20px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
 .mdf img{position:absolute;inset:0}
 .mdf{min-height:220px}
 @media(hover:hover){.mdc:hover .mdi img,.mdf:hover img{transform:scale(1.035)}.mdv:hover .mdpl{transform:scale(1.08)}}
@@ -204,10 +204,10 @@ section>.wrap>.hd .lede{font-size:17px;margin-top:16px}
 #hub .mbp .gcard .row{grid-template-columns:150px minmax(0,1fr) minmax(0,.9fr);gap:22px}
 #hub .mbp .gcard .row>div:last-child{grid-column:auto}
 #hub .mbp .gring{width:150px;height:150px}
-#hub .mbp .gring .c b{font-size:40px}
-#hub .mbp .gcard h5{font-size:30px}
+#hub .mbp .gring .c :is(b,sd-b){font-size:40px}
+#hub .mbp .gcard :is(h5,sd-h5){font-size:30px}
 #hub .mbp .gstat{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-#hub .mbp .gstat b{font-size:26px}
+#hub .mbp .gstat :is(b,sd-b){font-size:26px}
 #hub .mbp .htbl .hm{display:table-cell}
 #hub .mbp .it2 .bt{display:flex}
-#hub .mbp .hg2 .it2 .t b,#hub .mbp .it2 .t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:inherit}
+#hub .mbp .hg2 .it2 .t :is(b,sd-b),#hub .mbp .it2 .t :is(b,sd-b){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:inherit}
