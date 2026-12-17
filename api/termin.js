@@ -64,7 +64,7 @@ export default async function handler(req, res) {
     if (!c.skip) {
       lead = c.lead;
       if (!lead) return res.status(403).json({ error: 'lead' });
-      { const lj = JSON.stringify(lead); if (lj.includes('Unter 1 Mio') || lj.includes('Unter 2 Mio') || lj.includes('Kundenwert: Unter 5.000')) return res.status(403).json({ error: 'quality' }); }
+      { const lj = JSON.stringify(lead); if (lj.includes('Unter 1 Mio') || lj.includes('Unter 2 Mio')) return res.status(403).json({ error: 'quality' }); }
     }
   } catch (e) { console.error('[termin] Close', e); return res.status(502).json({ error: 'close' }); }
 

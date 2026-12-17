@@ -111,8 +111,9 @@ function paneOk(i) { var s = PS[i] && PS[i].getAttribute('data-step');
   return true; }
 function firstOpen() { for (var i = 0; i < N; i++) if (!paneOk(i)) return i; return N; }
 var low = function () { return false; }; /* V100: wer nicht passt, bekommt direkt die Absage */
-function dqOf(k, v) { return (k === 'wert' && v === 'w1') || (k === 'umsatz2' && v === 'v2'); }
-function neinOf(k, v) { return k === 'umsatz2' && v === 'v1'; }
+/* V106 (Lukas 17.12.2026): unter 2 Mio € geht jede Anfrage an uns, wir entscheiden selbst über den Rückruf. Ab 2 Mio € direkt zum Termin, auch bei kleinem Kundenwert. */
+function dqOf(k, v) { return k === 'umsatz2'; }
+function neinOf(k, v) { return false; }
 
 /* ---------- Sofort-Feedback (Kriterien laut Qualifizierung, wie live) ---------- */
 var ICO = { ok: 'chk', warn: 'warn', info: 'info', note: 'chk' };
@@ -120,11 +121,9 @@ function fbFor(k, v) {
   if (k === 'umsatz') return v === 'u1'
     ? { t: 'note', a: 1, h: 'Notiert.', p: 'Dazu noch eine kurze Rückfrage.' }
     : { t: 'ok', a: 1, h: 'Passt.', p: 'Wir arbeiten mit B2B-Unternehmen ab 2 Millionen € Jahresumsatz.' };
-  if (k === 'umsatz2') return v === 'v1'
-    ? { t: 'warn', a: 0, h: 'Ehrlich gesagt:', p: 'Unter 500.000 € Jahresumsatz würden Sie bei uns mehr investieren, als zurückkommt.' }
-    : { t: 'info', a: 0, h: 'Danke.', p: 'Ob eine laufende Kampagne schon passt, schauen wir uns gemeinsam an. Gleich sehen Sie, wie es weitergeht.' };
+  if (k === 'umsatz2') return { t: 'info', a: 0, h: 'Danke.', p: 'Wir sehen uns Ihre Angaben in Ruhe an. Gleich sehen Sie, wie es weitergeht.' };
   if (k === 'wert') return v === 'w1'
-    ? { t: 'info', a: 0, h: 'Danke für die Offenheit.', p: 'Eine Kampagne rechnet sich meist erst ab einem Kundenwert von 5.000 €. Gleich sehen Sie, wie es weitergeht.' }
+    ? { t: 'ok', a: 1, h: 'Notiert.', p: 'Was das für eine Kampagne bedeutet, klären wir im Gespräch.' }
     : { t: 'ok', a: 1, h: 'Passt.', p: 'Genau für solche Angebote telefonieren wir.' };
   if (k === 'kanal') return { t: 'ok', a: 1, h: 'Gut zu wissen.', p: v === 'k1' ? 'Empfehlungen sind wertvoll, aber planbar sind sie nicht. Genau diese Lücke schließt eine Kampagne.'
     : v === 'k2' ? 'Dann kommen Anfragen von selbst. Am Telefon erreichen wir zusätzlich die Entscheider, die nie aktiv suchen würden.'
@@ -199,7 +198,7 @@ function final() {
   goLabel(document.getElementById('tf-send'), lo ? 'Anfrage senden' : 'Weiter zur Terminwahl');
   var ul = document.getElementById('tf-fit'); ul.innerHTML = '';
   function li(t, txt) { var l = document.createElement('li'); l.className = t === 'ok' ? 'tf-o' : 'tf-w'; l.innerHTML = '<span class="tf-fb-ic" aria-hidden="true">' + IC[t === 'ok' ? 'chk' : 'warn'] + '</span>'; var s = document.createElement('span'); s.textContent = txt; l.appendChild(s); ul.appendChild(l); }
-  li('ok', 'Kundenwert und Jahresumsatz passen zu unseren Kriterien. Den Rest klären wir im Gespräch.');
+  li('ok', 'Ihr Jahresumsatz passt zu unseren Kriterien. Den Rest klären wir im Gespräch.');
   if (st.angebot === 'a4') li('warn', 'Voraussetzung ist ein B2B-Angebot im DACH-Raum.');
 }
 /* Pass: Desktop rechts, mobil in der Zusammenfassung */
@@ -323,12 +322,12 @@ function answersNow() {
   var a = {}; a.umsatz = V.umsatz[st.umsatz]; a.angebot = V.angebot[st.angebot]; a.ziel = V.ziel[st.ziel];
   a.name = st.name; a.firma = st.firma; a.email = st.email; a.phone = st.phone;
   a.wert = V.wert[st.wert]; a.kanal = V.kanal[st.kanal]; a.umsatz2 = V.umsatz2[st.umsatz2];
-  a.quality = (st.umsatz === 'u1' || st.wert === 'w1') ? 'low' : 'high'; a.dd = a.quality === 'low'; return a;
+  a.quality = st.umsatz === 'u1' ? 'low' : 'high'; return a;
 }
 function leadBody(a) {
   var _n = (a.name || '').trim(), _p = _n.split(/\s+/);
   return JSON.stringify({ vorname: _p[0] || _n || '-', nachname: _p.slice(1).join(' ') || _p[0] || '-', email: a.email || '', telefon: a.phone || '', firma: a.firma || '-', umsatz: a.umsatz || '', quelle: QUELLE,
-    anliegen: [a.angebot ? ('Angebot: ' + a.angebot) : '', a.wert ? ('Kundenwert: ' + a.wert) : '', a.kanal ? ('Neukunden bisher: ' + a.kanal) : '', a.umsatz2 ? ('Umsatz genauer: ' + a.umsatz2) : '', a.ziel ? ('Ziel pro Monat: ' + a.ziel) : '', ('Lead-Qualitaet: ' + a.quality), a.dd ? 'Sales Due Diligence Kandidat' : ''].filter(Boolean).join('\n'), page: '/formular', qualitaet: a.quality, kundenwert: a.wert || '', dd_kandidat: !!a.dd });
+    anliegen: [a.angebot ? ('Angebot: ' + a.angebot) : '', a.wert ? ('Kundenwert: ' + a.wert) : '', a.kanal ? ('Neukunden bisher: ' + a.kanal) : '', a.umsatz2 ? ('Umsatz genauer: ' + a.umsatz2) : '', a.ziel ? ('Ziel pro Monat: ' + a.ziel) : '', ('Lead-Qualitaet: ' + a.quality), a.quality === 'low' ? 'Unter 2 Mio: Rückruf entscheiden' : ''].filter(Boolean).join('\n'), page: '/formular', qualitaet: a.quality, kundenwert: a.wert || '' });
 }
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 function post(url, body) {
