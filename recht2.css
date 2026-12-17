@@ -80,3 +80,17 @@ main.rc-v2 .rc-pr-g em{color:var(--ink2)}
 @media(max-width:640px){.rc-v2 .rc-dl.rc-tab div{padding:11px 14px}}
 @media(max-width:640px){.rc-v2 .rc-hero{padding-top:calc(var(--ln) + 22px)}}
 @media(max-width:640px){.rc-v2 .rc-hv{display:none}}
+
+/* Kompakter Kopfbereich (17.12.2026): weniger Höhe, kleinere Überschrift, Dokumentkarte klein */
+.rc-v2 .rc-hero{padding:calc(var(--ln) + 28px) 0 32px}
+.rc-v2 .rc-hg{align-items:center;gap:32px}
+.rc-v2 .rc-ht h1{margin-top:16px;font-size:clamp(30px,3.6vw,46px);line-height:1.08}
+.rc-v2 .rc-ht .lede{margin-top:12px;font-size:17px;line-height:1.55}
+.rc-v2 .rc-meta{margin-top:16px}
+.rc-v2 .rc-doc{width:min(300px,100%);aspect-ratio:auto;height:auto}
+.rc-v2 .rc-pg{position:relative;inset:auto;padding:20px 22px}
+.rc-v2 .rc-pg-g{font-size:20px}
+.rc-v2 .rc-ln,.rc-v2 .rc-ln.s{display:none}
+.rc-v2 .rc-main{padding-top:clamp(28px,3vw,44px)}
+@media(max-width:900px){.rc-v2 .rc-hv{display:none}}
+@media(max-width:640px){.rc-v2 .rc-hero{padding:calc(var(--ln) + 16px) 0 24px}.rc-v2 .rc-ht h1{font-size:30px}.rc-v2 .rc-ht .lede{font-size:16px}}
