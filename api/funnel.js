@@ -9,7 +9,8 @@
  * Env vars:
  *   SUPABASE_URL               z. B. https://xxxx.supabase.co
  *   SUPABASE_SERVICE_ROLE_KEY  Service-Role-Schlüssel (nur serverseitig, nie im Browser)
- * Fehlen sie, antwortet die Funktion 204 und verwirft die Ereignisse still.
+ * Fehlen sie, gehen die Ereignisse an das Intranet (TERMINE_BASE, Standard https://admin.salesdrive.at,
+ * Route /api/website-funnel), das mit seinem eigenen Schlüssel in dieselbe Tabelle schreibt.
  */
 
 export const config = { runtime: 'nodejs' };
@@ -44,7 +45,18 @@ export default async function handler(req, res) {
     });
   }
   if (!rows.length) return res.status(204).end();
-  if (!url || !key) return res.status(204).end();
+  if (!url || !key) {
+    const base = (process.env.TERMINE_BASE || 'https://admin.salesdrive.at').replace(/\/$/, '');
+    try {
+      const r = await fetch(base + '/api/website-funnel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sid, d: body.d, src: body.src, cmp: body.cmp, var: body.var, ev: list }),
+      });
+      if (!r.ok) console.error('[funnel] intranet', r.status);
+    } catch (e) { console.error('[funnel] intranet', e); }
+    return res.status(204).end();
+  }
 
   try {
     const r = await fetch(url.replace(/\/$/, '') + '/rest/v1/website_funnel_events', {
