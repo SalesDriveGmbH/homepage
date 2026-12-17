@@ -57,9 +57,10 @@ export default async function handler(req, res) {
 
   const fullName = `${body.vorname} ${body.nachname}`.trim();
   if (body.website && !/^https?:\/\//i.test(String(body.website).trim())) body.website = 'https://' + String(body.website).trim();
-  const ddKandidat = body.dd_kandidat === true || /Sales Due Diligence Kandidat/.test(String(body.anliegen || ''));
+  // V106: Anfragen unter 2 Mio € Umsatz bekommen keinen Termin. Alexander und Lukas entscheiden, ob sie zurückrufen.
+  const pruefen = /^Unter [12] Mio/.test(String(body.umsatz || '')) || /Lead-Qualitaet: low/.test(String(body.anliegen || ''));
   const description = [
-    ddKandidat ? 'Sales Due Diligence Kandidat' : null,
+    pruefen ? 'Unter 2 Mio: Rückruf entscheiden' : null,
     body.position ? `Position: ${body.position}` : null,
     body.umsatz ? `Jahresumsatz: ${body.umsatz}` : null,
     body.kundenwert ? `Kundenwert: ${body.kundenwert}` : null,
@@ -117,7 +118,7 @@ export default async function handler(req, res) {
         await fetch('https://api.close.com/api/v1/activity/note/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: authHeader },
-          body: JSON.stringify({ lead_id: closeBody.id, note: `Anfrage über salesdrive.at${ddKandidat ? ' (Sales Due Diligence Kandidat)' : ''}\n\n${zeilen.join('\n')}` }),
+          body: JSON.stringify({ lead_id: closeBody.id, note: `Anfrage über salesdrive.at${pruefen ? ' (unter 2 Mio: Rückruf entscheiden)' : ''}\n\n${zeilen.join('\n')}` }),
         });
       } catch (e) { console.error('[lead] Close Notiz', e); }
     }
@@ -146,14 +147,14 @@ export default async function handler(req, res) {
     // Neu 2027: Anfragen unter 1 Mio € bekommen keinen Termin, aber sofort eine persönliche Eingangsbestätigung von Alexander.
     // Dazu eine interne Meldung an das Team (MELDUNG_TO). Fehler beim Versand blockieren den Ablauf nicht.
 
-    if (ddKandidat || /^Unter [12] Mio/.test(String(body.umsatz || '')) || String(body.anliegen || '').includes('Kundenwert: Unter 5.000')) {
+    if (pruefen) {
       const base = process.env.MAIL_ASSET_BASE || 'https://salesdrive.at';
       try {
         const m = eingang({ name: fullName }, base);
         await senden({ to: body.email, subject: m.subject, html: m.html, text: m.text });
         const mi = intern({ name: fullName, firma: body.firma, email: body.email, telefon: body.telefon, website: body.website, umsatz: body.umsatz, angebot: body.branche, leadId: closeBody.id }, base);
         // V102: Diese Anfragen gehen direkt an Alexander Kiraly und Lukas Lehner (MELDUNG_TO_DD überschreibt).
-        await senden({ to: (process.env.MELDUNG_TO_DD || 'a.kiraly@salesdrive.at,l.lehner@salesdrive.at').split(','), subject: 'Sales Due Diligence Kandidat: ' + mi.subject, html: mi.html, text: mi.text, replyTo: body.email });
+        await senden({ to: (process.env.MELDUNG_TO_DD || 'a.kiraly@salesdrive.at,l.lehner@salesdrive.at').split(','), subject: 'Unter 2 Mio, Rückruf entscheiden: ' + mi.subject, html: mi.html, text: mi.text, replyTo: body.email });
       } catch (e) { console.error('[lead] Eingangsmail', e); }
     }
 
