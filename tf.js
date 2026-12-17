@@ -415,14 +415,6 @@ function capSlots() { DAYS.forEach(function (d) { var ts = TIMES.filter(function
   var keep = [ts[0]], seg = (ts.length - 1) / (PRO_TAG - 1);
   for (var i = 1; i < PRO_TAG; i++) { var a = Math.floor(1 + (i - 1) * seg), b = Math.max(a + 1, Math.floor(1 + i * seg)); keep.push(ts[a + hash(d.key + i) % (b - a)]); }
   ts.forEach(function (t) { if (keep.indexOf(t) < 0) delete FREE[d.key + 'T' + t]; }); }); }
-function renderScar() {
-  var box = document.getElementById('tf-scar'); if (!box) return; if (!loaded) { box.hidden = true; return; }
-  var n = viennaParts(Date.now()), w0 = wkOf(ymd(Date.UTC(n.y, n.m - 1, n.d))), w1 = ymd(Date.parse(w0 + 'T12:00:00Z') + 7 * 864e5), c0 = 0, c1 = 0;
-  DAYS.forEach(function (d) { var w = wkOf(d.key); if (w === w0) c0 += freeCount(d.key); else if (w === w1) c1 += freeCount(d.key); });
-  var tx = function (k) { return k === 1 ? 'nur noch 1 Termin' : 'noch ' + k + ' Termine'; };
-  var h = c0 ? 'Diese Woche ' + tx(c0) + ' frei.' : c1 ? 'Diese Woche ausgebucht. Nächste Woche ' + tx(c1) + ' frei.' : '';
-  box.hidden = !h; document.getElementById('tf-scar-h').textContent = h;
-}
 function termInit() { if (!loaded && !loading) loadSlots(); else renderDays(); updPick(); }
 function wkOf(k) { var t = Date.parse(k + 'T12:00:00Z'), wd = new Date(t).getUTCDay(); return ymd(t - ((wd + 6) % 7) * 864e5); }
 function wkName(w) { var n = viennaParts(Date.now()), t0 = Date.UTC(n.y, n.m - 1, n.d), w0 = wkOf(ymd(t0)), diff = Math.round((Date.parse(w + 'T12:00:00Z') - Date.parse(w0 + 'T12:00:00Z')) / 6048e5);
@@ -449,7 +441,7 @@ function renderNext() {
     b.setAttribute('aria-label', relDay(x.d) + ', ' + x.t + ' Uhr'); nextEl.appendChild(b); });
 }
 function renderDays() {
-  renderWeeks(); renderNext(); renderScar(); daysEl.innerHTML = '';
+  renderWeeks(); renderNext(); daysEl.innerHTML = '';
   freeDays().filter(function (d) { return !selWk || wkOf(d.key) === selWk; }).forEach(function (d) { var n = loaded ? freeCount(d.key) : 0;
     var l = document.createElement('label'); l.className = 'tf-day';
     l.innerHTML = '<input type="radio" name="tf-day" value="' + d.key + '"' + (selDay === d.key ? ' checked' : '') + '><span class="tf-day-w">' + WDS[d.wd] + '</span><span class="tf-day-d">' + d.d + '</span><span class="tf-day-m">' + MONS[d.m] + '</span>' + (loaded ? '<span class="tf-day-n' + (n === 1 ? ' is-low' : '') + '">' + (n === 1 ? 'nur 1 frei' : n + ' frei') + '</span>' : '');
