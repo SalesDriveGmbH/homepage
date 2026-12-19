@@ -1,0 +1,96 @@
+/* recht2.css (17.12.2026): Einheitliches, ruhiges Dokument-Layout für Impressum, Datenschutz und AGB.
+   Gilt nur unter main.rc-v2, KI-Transparenz bleibt unverändert. */
+.rc-v2{--rl:#e4e7ec;--rl2:#eef0f3;--rt:#3a3d44}
+.rc-v2 .rc-hero{background:linear-gradient(180deg,#f4f7fa 0%,#fff 100%);padding-bottom:clamp(40px,5vw,72px)}
+.rc-v2 .rc-hero::after{background:var(--rl)}
+.rc-v2 .rc-ht h1{letter-spacing:-.03em}
+.rc-v2 .rc-doc{animation:none}
+.rc-v2 .rc-pg{box-shadow:0 0 0 1px var(--rl),0 40px 80px -48px rgba(16,40,70,.35)}
+.rc-v2 .rc-seal{display:none}
+
+/* Dokumentfläche */
+.rc-v2 .rc-main{background:#f5f6f8;padding:clamp(40px,5vw,72px) 0 clamp(56px,6vw,96px)}
+.rc-v2 .rc-text{background:#fff;border:1px solid var(--rl);border-radius:20px;padding:clamp(22px,4vw,56px);box-shadow:0 1px 2px rgba(16,24,40,.04),0 30px 60px -44px rgba(16,24,40,.22)}
+.rc-v2 .rc-side-i{background:#fff;border:1px solid var(--rl);border-radius:16px;padding:18px 16px}
+.rc-v2 .rc-toc a.on{background:#eef6fa}
+
+/* Abschnitte */
+.rc-v2 .rc-s{display:block;padding:30px 0;border-top:1px solid var(--rl2)}
+.rc-v2 .rc-glance+.rc-s,.rc-v2 .rc-s:first-child{border-top:0;padding-top:6px}
+.rc-v2 .rc-sk{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.rc-v2 .rc-n{display:inline;width:auto;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cy2)}
+.rc-v2 .rc-anc{position:static;opacity:0;font-size:13px;color:var(--ink3);text-decoration:none}
+.rc-v2 .rc-s:hover .rc-anc,.rc-v2 .rc-anc:focus-visible{opacity:1}
+.rc-v2 .rc-sb h2{font-size:clamp(19px,2vw,22px);font-weight:700;letter-spacing:-.015em;line-height:1.3;margin:0 0 12px;color:var(--ink)}
+.rc-v2 .rc-sb h3{font-size:16px;font-weight:700;margin:20px 0 8px}
+.rc-v2 .rc-sb p,.rc-v2 .rc-sb li{font-size:16px;line-height:1.7;color:var(--rt)}
+.rc-v2 .rc-sb{max-width:72ch}
+
+/* Angaben als ruhige Tabelle */
+.rc-v2 .rc-dl{display:block;border-top:1px solid var(--rl2);margin-top:6px}
+.rc-v2 .rc-dl div{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:4px 20px;padding:13px 0;border-radius:0;background:none;border-bottom:1px solid var(--rl2)}
+.rc-v2 .rc-dl dt{font-size:12px;letter-spacing:.08em;padding-top:3px}
+.rc-v2 .rc-dl dd{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink)}
+
+/* Auf einen Blick */
+.rc-glance{margin:0 0 26px;padding:clamp(20px,3vw,28px);border:1px solid #d9e8f0;border-radius:16px;background:#f7fbfd}
+.rc-glance h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0 0 4px;color:var(--ink)}
+.rc-glance .rc-kurz-x{font-size:14px;color:var(--ink2);margin:0 0 18px}
+.rc-glance ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.rc-glance li{padding-top:14px;border-top:1px solid #dde9f0}
+.rc-glance .rc-kn{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cy2);margin-bottom:4px}
+.rc-glance b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+.rc-glance p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2)}
+
+/* Abschluss und Fassungen */
+.rc-v2 .rc-end{margin-top:10px;padding-top:24px;border-top:1px solid var(--rl2)}
+
+/* Öffentlich prüfbar: hell und sachlich */
+main.rc-v2 .rc-pruef{background:#fff;color:var(--ink);border-top:1px solid var(--rl)}
+main.rc-v2 .rc-pruef .chip{color:var(--cy2)}
+main.rc-v2 .rc-pruef h2{color:var(--ink)}
+main.rc-v2 .rc-pr-g a{background:#fff;color:var(--ink);border:1px solid var(--rl);outline:0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+main.rc-v2 .rc-pr-g a:hover{border-color:#bfdcea;transform:none}
+main.rc-v2 .rc-pi{background:#eef6fa;color:var(--cy2);box-shadow:none}
+main.rc-v2 .rc-pr-g small{color:var(--ink3)}
+main.rc-v2 .rc-pr-g b{color:var(--ink)}
+main.rc-v2 .rc-pr-g em{color:var(--ink2)}
+
+/* iPad */
+@media(max-width:1024px){.rc-v2 .rc-text{padding:32px}}
+/* Handy */
+@media(max-width:900px){
+ .rc-v2 .rc-side-i{padding:12px}
+ .rc-v2 .rc-text{border-radius:16px}
+}
+@media(max-width:640px){
+ .rc-v2 .rc-main{padding:20px 0 48px}
+ .rc-v2 .rc-text{padding:20px 18px;margin:0 -6px}
+ .rc-v2 .rc-s{padding:24px 0}
+ .rc-v2 .rc-dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .rc-glance ul{grid-template-columns:minmax(0,1fr);gap:12px}
+ .rc-v2 .rc-sb p,.rc-v2 .rc-sb li{font-size:15.5px}
+}
+@media print{.rc-v2 .rc-main{background:none;padding:0}.rc-v2 .rc-text{border:0;box-shadow:none;padding:0}.rc-glance{break-inside:avoid}.rc-v2 .rc-pruef{display:none}}
+.rc-glance .rc-kurz-g li{background:none;border:0;border-top:1px solid #dde9f0;border-radius:0;box-shadow:none;outline:0;padding:14px 0 0;transform:none}
+.rc-glance .rc-kurz-g .rc-kn{background:none;padding:0;border-radius:0;box-shadow:none;width:auto}
+.rc-v2 .rc-dl.rc-tab{border:1px solid var(--rl);border-radius:14px;margin-top:14px}
+.rc-v2 .rc-dl.rc-tab div{padding:13px 20px;border-bottom:0}
+.rc-v2 .rc-doc{transform:none;aspect-ratio:4/3.7}
+@media(max-width:640px){.rc-v2 .rc-dl.rc-tab div{padding:11px 14px}}
+@media(max-width:640px){.rc-v2 .rc-hero{padding-top:calc(var(--ln) + 22px)}}
+@media(max-width:640px){.rc-v2 .rc-hv{display:none}}
+
+/* Kompakter Kopfbereich (17.12.2026): weniger Höhe, kleinere Überschrift, Dokumentkarte klein */
+.rc-v2 .rc-hero{padding:calc(var(--ln) + 28px) 0 32px}
+.rc-v2 .rc-hg{align-items:center;gap:32px}
+.rc-v2 .rc-ht h1{margin-top:16px;font-size:clamp(30px,3.6vw,46px);line-height:1.08}
+.rc-v2 .rc-ht .lede{margin-top:12px;font-size:17px;line-height:1.55}
+.rc-v2 .rc-meta{margin-top:16px}
+.rc-v2 .rc-doc{width:min(300px,100%);aspect-ratio:auto;height:auto}
+.rc-v2 .rc-pg{position:relative;inset:auto;padding:20px 22px}
+.rc-v2 .rc-pg-g{font-size:20px}
+.rc-v2 .rc-ln,.rc-v2 .rc-ln.s{display:none}
+.rc-v2 .rc-main{padding-top:clamp(28px,3vw,44px)}
+@media(max-width:900px){.rc-v2 .rc-hv{display:none}}
+@media(max-width:640px){.rc-v2 .rc-hero{padding:calc(var(--ln) + 16px) 0 24px}.rc-v2 .rc-ht h1{font-size:30px}.rc-v2 .rc-ht .lede{font-size:16px}}

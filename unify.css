@@ -29,3 +29,13 @@
 /* V83: Knopf oben rechts mit derselben Rundung wie die Knöpfe im Startbereich */
 .gn-in>.gn-c{border-radius:999px!important}
 @media(min-width:601px){.gn-in>.gn-c{padding:0 20px}}
+
+/* Lesbarkeit (17.12.2026): kleine blaue Beschriftungen auf Weiß etwas dunkler, damit sie den Kontrast nach WCAG AA erreichen */
+.tuv-top span,.ac-cap small,.sb-kurz-t,.sb-vw-x small,.pipe .lb span,.pipe .tx i,.wy .tx i,.s5-d small{color:#1a74aa}
+.sbreferenz-fc-z li span{color:#a1a1a6}
+.htab2 .ts{color:#5c5c61}
+/* Kartenpunkte am Handy gut antippbar */
+.dm-b{min-width:24px;min-height:24px}
+/* Länderkacheln: Namen nie mitten im Wort trennen (iPad quer) */
+.cty.cty3 :is(b,sd-b){white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+@media(min-width:901px) and (max-width:1180px){.cty.cty3{gap:8px!important}.cty.cty3>div{gap:8px;padding:10px 8px;flex-direction:column}.cty.cty3 .fw{width:34px;height:34px}}
