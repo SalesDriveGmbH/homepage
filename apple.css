@@ -16,5 +16,5 @@ h1 .grad,h1 .gr2{background:none!important;-webkit-text-fill-color:currentColor!
 /* Chips werden zur schlichten Kennzeile über der Überschrift */
 .chip,.dark .chip,:not(html)[data-theme="dark"] .chip{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;font-size:15px;font-weight:600;letter-spacing:-.005em}
 .chip::before{display:none!important}
-.chip{color:#1d82bf}.dark .chip,:not(html)[data-theme="dark"] .chip{color:#6fcdf0}
+.chip{color:#1a74aa}.dark .chip,:not(html)[data-theme="dark"] .chip{color:#6fcdf0}
 .chip .cn{opacity:.55;font-weight:600}

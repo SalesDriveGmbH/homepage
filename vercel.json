@@ -37,15 +37,6 @@
       ]
     },
     {
-      "source": "/formular",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
-    },
-    {
       "source": "/termin",
       "headers": [
         {
