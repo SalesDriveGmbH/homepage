@@ -175,3 +175,5 @@ main>.krh:first-child{min-height:min(820px,100svh)}
 main:has(.sbfirma-zert) .sb-fk-g:not(.sb-prose *) b{font-size:clamp(20px,2.7vw,40px)!important}
 @media(max-width:1240px){.sbreferenz-hero .sb-sw-ol{display:none}}
 .fm-g-tuv em{background:#157a45}
+/* Weicher Übergang vom Kopf zur Kurzantwort */
+:is(.sb-hero,.fm-hero):has(+.u27-kz)::after{content:"";position:absolute;inset:auto 0 0;height:130px;pointer-events:none;background:linear-gradient(rgba(4,7,12,0),#04070c 92%)}
