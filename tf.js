@@ -417,6 +417,13 @@ function dayLong(d) { return WD[d.wd] + ', ' + d.d + '. ' + MON[d.m]; }
 function dayOf(k) { for (var i = 0; i < DAYS.length; i++) if (DAYS[i].key === k) return DAYS[i]; return null; }
 function endTime(t) { var m = +t.slice(0, 2) * 60 + +t.slice(3, 5) + DAUER; return p2(Math.floor(m / 60)) + ':' + p2(m % 60); }
 function freeCount(k) { var n = 0; TIMES.forEach(function (t) { if (FREE[k + 'T' + t]) n++; }); return n; }
+/* V107 (Lukas 17.12.2026): Echte Verknappung. Alexander gibt pro Tag nur PRO_TAG Zeiten für Analysegespräche frei:
+   immer die früheste, dazu je eine aus dem späteren Vormittag und dem Nachmittag (je Tag fest, nicht zufällig pro Aufruf). */
+var PRO_TAG = 3;
+function capSlots() { DAYS.forEach(function (d) { var ts = TIMES.filter(function (t) { return FREE[d.key + 'T' + t]; }); if (ts.length <= PRO_TAG) return;
+  var keep = [ts[0]], seg = (ts.length - 1) / (PRO_TAG - 1);
+  for (var i = 1; i < PRO_TAG; i++) { var a = Math.floor(1 + (i - 1) * seg), b = Math.max(a + 1, Math.floor(1 + i * seg)); keep.push(ts[a + hash(d.key + i) % (b - a)]); }
+  ts.forEach(function (t) { if (keep.indexOf(t) < 0) delete FREE[d.key + 'T' + t]; }); }); }
 function termInit() { if (!loaded && !loading) loadSlots(); else renderDays(); updPick(); }
 function wkOf(k) { var t = Date.parse(k + 'T12:00:00Z'), wd = new Date(t).getUTCDay(); return ymd(t - ((wd + 6) % 7) * 864e5); }
 function wkName(w) { var n = viennaParts(Date.now()), t0 = Date.UTC(n.y, n.m - 1, n.d), w0 = wkOf(ymd(t0)), diff = Math.round((Date.parse(w + 'T12:00:00Z') - Date.parse(w0 + 'T12:00:00Z')) / 6048e5);
@@ -446,7 +453,7 @@ function renderDays() {
   renderWeeks(); renderNext(); daysEl.innerHTML = '';
   freeDays().filter(function (d) { return !selWk || wkOf(d.key) === selWk; }).forEach(function (d) { var n = loaded ? freeCount(d.key) : 0;
     var l = document.createElement('label'); l.className = 'tf-day';
-    l.innerHTML = '<input type="radio" name="tf-day" value="' + d.key + '"' + (selDay === d.key ? ' checked' : '') + '><span class="tf-day-w">' + WDS[d.wd] + '</span><span class="tf-day-d">' + d.d + '</span><span class="tf-day-m">' + MONS[d.m] + '</span>' + (loaded ? '<span class="tf-day-n">' + n + ' frei</span>' : '');
+    l.innerHTML = '<input type="radio" name="tf-day" value="' + d.key + '"' + (selDay === d.key ? ' checked' : '') + '><span class="tf-day-w">' + WDS[d.wd] + '</span><span class="tf-day-d">' + d.d + '</span><span class="tf-day-m">' + MONS[d.m] + '</span>' + (loaded ? '<span class="tf-day-n' + (n === 1 ? ' is-low' : '') + '">' + (n === 1 ? 'nur 1 frei' : n + ' frei') + '</span>' : '');
     l.querySelector('input').setAttribute('aria-label', dayLong(d) + (loaded ? ', ' + n + ' freie Zeiten' : ''));
     daysEl.appendChild(l); });
 }
@@ -483,7 +490,7 @@ function loadSlots(refocus) {
       Object.keys(ds).forEach(function (s) { if (!dayOf(s)) { var dt = new Date(Date.parse(s + 'T12:00:00Z')); DAYS.push({ key: s, wd: dt.getUTCDay(), d: dt.getUTCDate(), m: dt.getUTCMonth(), y: dt.getUTCFullYear() }); } });
       DAYS.sort(function (a, b) { return a.key < b.key ? -1 : 1; });
     } else list.forEach(function (iso) { var k = keyOf(String(iso)); if (k && k >= minK && TIMES.indexOf(k.slice(11)) >= 0) FREE[k] = 1; });
-    loaded = true; loading = false;
+    capSlots(); loaded = true; loading = false;
     if (!selDay || !freeCount(selDay)) { selDay = ''; for (var i = 0; i < DAYS.length; i++) if (freeCount(DAYS[i].key)) { selDay = DAYS[i].key; break; } } if (selDay) selWk = wkOf(selDay);
     if (selTime && !FREE[selDay + 'T' + selTime]) selTime = '';
     renderDays(); renderSlots(); updPick();

@@ -514,5 +514,7 @@ a.tf-back{display:inline-flex;align-items:center;text-decoration:none}
 .tf-pre-f svg{width:17px;height:17px;fill:none;stroke:var(--tf-b);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:600px){.tf-pre{padding:18px 18px 18px 20px;border-radius:18px}.tf-pre p{font-size:15.5px}.tf-pre .tf-pre-h{font-size:17px}.tf-pre-ic{width:32px;height:32px}.tf-pre-f{gap:8px}.tf-pre-f li{font-size:14px;padding:7px 12px 7px 9px}}
 
+.tf-day-n.is-low{color:#b06d00}
+.tf-day:has(input:checked) .tf-day-n.is-low{color:#fff}
 /* Vollständige Nummer unter dem Telefonfeld, damit eine falsche Vorwahl sofort auffällt */
 .tf-fh.tf-tel-ok{color:var(--ink);font-weight:600;font-size:15px}
