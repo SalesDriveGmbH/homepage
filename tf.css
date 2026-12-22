@@ -516,3 +516,5 @@ a.tf-back{display:inline-flex;align-items:center;text-decoration:none}
 
 .tf-day-n.is-low{color:#b06d00}
 .tf-day:has(input:checked) .tf-day-n.is-low{color:#fff}
+/* Vollständige Nummer unter dem Telefonfeld, damit eine falsche Vorwahl sofort auffällt */
+.tf-fh.tf-tel-ok{color:var(--ink);font-weight:600;font-size:15px}

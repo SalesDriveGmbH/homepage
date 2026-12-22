@@ -29,3 +29,24 @@
 /* V83: Knopf oben rechts mit derselben Rundung wie die Knöpfe im Startbereich */
 .gn-in>.gn-c{border-radius:999px!important}
 @media(min-width:601px){.gn-in>.gn-c{padding:0 20px}}
+
+/* Lesbarkeit (17.12.2026): kleine blaue Beschriftungen auf Weiß etwas dunkler, damit sie den Kontrast nach WCAG AA erreichen */
+.tuv-top span,.ac-cap small,.sb-kurz-t,.sb-vw-x small,.pipe .lb span,.pipe .tx i,.wy .tx i,.s5-d small{color:#1a74aa}
+.sbreferenz-fc-z li span{color:#a1a1a6}
+.htab2 .ts{color:#5c5c61}
+/* Kartenpunkte am Handy gut antippbar */
+.dm-b{min-width:24px;min-height:24px}
+/* Länderkacheln: Namen nie mitten im Wort trennen (iPad quer) */
+.cty.cty3 :is(b,sd-b){white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+@media(min-width:901px) and (max-width:1180px){.cty.cty3{gap:8px!important}.cty.cty3>div{gap:8px;padding:10px 8px;flex-direction:column}.cty.cty3 .fw{width:34px;height:34px}}
+
+/* Lesbarkeit kleiner Texte auf hellem Grund (WCAG AA) */
+.sec:not(.dark) .sb-zl-c small{color:#1a74aa}
+.wg3-v{color:#955608}.wg3-v.g{color:#177545}
+/* Tabellenrahmen nicht abschneiden, Warnsignale mit rotem X */
+@media(min-width:721px){.sb-tab.sb-vg{padding:9px}}
+.sb-l-check.sb-l-x li::before{background:#fde8e8}
+.sb-l-check.sb-l-x li::after{left:7px;top:calc(.42em + 3px);width:8px;height:10px;border:0;transform:none;background:linear-gradient(45deg,transparent 43%,#d42f2f 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#d42f2f 43% 57%,transparent 57%)}
+/* Kleine Beschriftungen auf hellem Grund besser lesbar (Kontrast über 4,5) */
+.sec:not(.dark) .sbr-ew-q>small,.sec:not(.dark) .sbr-ew-a>small,.sec:not(.dark) :not(.sbr-ab-w)>.sbr-ab-n,.sec:not(.dark) .sbr-ab-s:not(.sbr-ab-w) .sbr-ab-m>small,.sec:not(.dark) .sb-kt-x>small,.sec:not(.dark) .sb-kurz-t,.sec:not(.dark) .sb-ab-k,.sb-kurz .sb-kurz-t,.sb-ab .sb-ab-k,.mz :is(.mz-hero,.mz-ix) .sb-kurz-t,.mz .sb-kurz .sb-kurz-t,.sec:not(.dark) .sb-hw:not(.sb-hw-achtung):not(.mz-take)>.sb-hw-t{color:#176a9c}
+.mz-k-x small{color:#176a9c}

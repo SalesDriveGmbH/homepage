@@ -724,3 +724,15 @@ html:has(.hvo-sm) .gn-in{background:rgba(0,0,0,.9)!important;box-shadow:inset 0 
 .hvq-sw .hvq-ph img{object-position:58% 36%}
 }
 @media(max-width:980px){.hvq .hvq-ph{z-index:1}}
+
+/* Handy-Startbereich (19.12.2026, Entwurf 3): Foto bis unter die Kopfzeile, weich ins Schwarz, Kopfzeile als Glasleiste */
+@media(max-width:600px){
+ html:not(.gn-sc):not(.gn-open) .gn-in{background:rgba(18,22,30,.62);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+ .hvq{padding-top:0}
+ section.hvq.hvq-sw .hvq-ph{height:clamp(320px,102vw,420px);-webkit-mask:linear-gradient(0deg,transparent 0%,rgba(0,0,0,.06) 10%,rgba(0,0,0,.2) 20%,rgba(0,0,0,.42) 31%,rgba(0,0,0,.66) 42%,rgba(0,0,0,.86) 53%,#000 64%);mask:linear-gradient(0deg,transparent 0%,rgba(0,0,0,.06) 10%,rgba(0,0,0,.2) 20%,rgba(0,0,0,.42) 31%,rgba(0,0,0,.66) 42%,rgba(0,0,0,.86) 53%,#000 64%)}
+ .hvq-sw .hvq-ph::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%)}
+ .hvq-sw .hvq-ph img{object-position:50% 18%}
+ section.hvq .hv-in{margin-top:clamp(-110px,-26vw,-80px)}
+ .hv-btn{white-space:nowrap;font-size:clamp(14px,4.1vw,17px);padding-left:20px;padding-right:20px;gap:8px;justify-content:center}
+}
+@media(max-width:360px){section.hvq .hv-pill{max-width:100%;font-size:11.5px;padding-left:10px;padding-right:10px;gap:6px}section.hvq .hv-pill span{white-space:nowrap}section.hvq .hv-pill{font-size:clamp(10.5px,3.4vw,13px)}}

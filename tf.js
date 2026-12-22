@@ -45,8 +45,16 @@ function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
 function inp(k) { return document.getElementById('tf-' + k); }
 /* Ländervorwahl: Auswahl plus Nummer ergeben die vollständige Nummer. Wer selbst +.. oder 00.. eintippt, behält seine Eingabe. */
 var ccEl = document.getElementById('tf-cc');
-function fullTel(v) { v = String(v || '').trim(); if (!v) return ''; if (/^00/.test(v)) v = '+' + v.slice(2); if (v.charAt(0) === '+') return v;
-  return (ccEl ? ccEl.value : '+43') + ' ' + v.replace(/^0+/, ''); }
+function fullTel(v) { v = String(v || '').trim().replace(/\(0\)/g, ' ').replace(/^00/, '+'); if (!v) return '';
+  if (v.charAt(0) === '+') return v.replace(/^\+\s*(4[139])[\s\/.-]*0+/, '+$1 ').replace(/\s+/g, ' ');
+  var cc = ccEl ? ccEl.value : ''; if (!cc) return v; var n = v.replace(/\D/g, '');
+  if (n.length >= 12 && n.indexOf(cc.slice(1)) === 0) return cc + ' ' + n.slice(2).replace(/^0+/, '');
+  return cc + ' ' + v.replace(/^[\s(]*0+\)?\s*/, '').replace(/\s+/g, ' '); }
+/* Passt die Nummer zum gewählten Land? Sonst einmal nachfragen, bevor es weitergeht. */
+var telJa = '';
+function telFrage(v) { var m = /^\+(4[139])(\d+)$/.exec(v.replace(/[^\d+]/g, '')); if (!m) return ''; var c = m[1], n = m[2], l = '', f = { 43: 'Österreich', 49: 'Deutschland', 41: 'die Schweiz' };
+  if (c !== '49' && /^1[567]\d{8,9}$/.test(n)) l = '49'; else if (c !== '43' && /^6(50|60|64|76|77|78)\d{6,8}$/.test(n)) l = '43'; else if (c !== '41' && /^7[5-9]\d{7}$/.test(n)) l = '41';
+  return l ? 'Das sieht nach einer Handynummer für ' + f[l] + ' aus, gewählt ist ' + f[c] + '. Bitte prüfen Sie das Land. Stimmt alles, klicken Sie noch einmal auf Weiter.' : ''; }
 function ccShow() { if (!ccEl) return; ccEl.parentNode.setAttribute('data-cc', ccEl.value); ccEl.parentNode.querySelector('.tf-cc-v').textContent = ccEl.value; }
 
 var PS = $$('.tf-pane', panes);
@@ -96,9 +104,9 @@ var RULE = {
 name: function (v) { return v ? '' : 'Bitte geben Sie Ihren Namen an.'; },
 firma: function (v) { if (!v) return 'Bitte geben Sie Ihre Website an.'; return /\S\.\S/.test(v) && !/\s/.test(v) ? '' : 'Bitte prüfen Sie die Website, zum Beispiel ihrefirma.at.'; },
 email: function (v) { if (!v) return 'Bitte geben Sie Ihre E-Mail-Adresse an.'; return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Bitte prüfen Sie die E-Mail-Adresse, zum Beispiel name@firma.at.'; },
-phone: function (v) { if (!v) return 'Bitte geben Sie Ihre Telefonnummer an.'; return v.replace(/[^0-9]/g, '').length >= 6 ? '' : 'Bitte geben Sie eine vollständige Telefonnummer an.'; }
+phone: function (v) { if (!v) return 'Bitte geben Sie Ihre Telefonnummer an.'; if (v.charAt(0) !== '+') return 'Bitte wählen Sie zuerst Ihr Land aus.'; return /^\+[1-9]\d{7,14}$/.test(v.replace(/[^\d+]/g, '')) ? '' : 'Bitte geben Sie eine vollständige Telefonnummer an.'; }
 };
-function check(el, show) { var k = el.getAttribute('data-k'), v = el.value.trim(), m = RULE[k](v), box = el.closest('.tf-field');
+function check(el, show) { var k = el.getAttribute('data-k'), v = k === 'phone' ? fullTel(el.value) : el.value.trim(), m = RULE[k](v), box = el.closest('.tf-field');
   if (!m) { if (v) validBox(box); else clearBox(box); } else if (show) invalid(box, m); else clearBox(box); return m; }
 function paneOk(i) { var s = PS[i] && PS[i].getAttribute('data-step');
   if (s === 'wert') return st.umsatz === 'u1' || !!st.wert;
@@ -216,6 +224,7 @@ function restore() {
   CH.forEach(function (k) { if (d[k] && V[k][d[k]]) { st[k] = d[k]; var r = $('input[name="' + k + '"][value="' + d[k] + '"]', panes); if (r) { r.checked = true; any = true; } } });
   TX.forEach(function (k) { if (typeof d[k] === 'string' && d[k]) { st[k] = d[k].trim(); inp(k).value = d[k]; any = true; } });
   var cm = /^(\+4[139])\s*(.*)$/.exec(st.phone || ''); if (cm && ccEl) { ccEl.value = cm[1]; inp('phone').value = cm[2]; ccShow(); }
+  st.phone = fullTel(inp('phone').value); tip();
   return any;
 }
 
@@ -252,7 +261,8 @@ function next() {
     if (dqOf(s, st[s])) { absage(s); return; }
     if (s === 'umsatz') { go(st.umsatz === 'u1' ? P_U2 : P_W, false); return; }
     if (s === 'wert') { send($('.tf-go', p)); return; } }
-  else { var bad = null; $$('.tf-in', p).forEach(function (el) { st[el.getAttribute('data-k')] = el.value.trim(); if (check(el, true) && !bad) bad = el; });
+  else { var bad = null; $$('.tf-in', p).forEach(function (el) { var k = el.getAttribute('data-k'); st[k] = k === 'phone' ? fullTel(el.value) : el.value.trim(); if (check(el, true) && !bad) bad = el;
+      if (k === 'phone' && !bad) { tip(); var tq = telFrage(st.phone); if (tq && telJa !== st.phone) { telJa = st.phone; invalid(el.closest('.tf-field'), tq); bad = el; } } });
     if (bad) { try { bad.focus(); } catch (_) {} return; } }
   /* Wer schon bis zur Zusammenfassung kam und über den Pass zurückspringt, landet danach wieder dort (oder bei der ersten offenen Frage) */
   var t = far >= N ? firstOpen() : cur + 1; if (t <= cur) t = cur + 1;
@@ -301,18 +311,17 @@ document.addEventListener('keydown', function (e) {
 $$('.tf-in', panes).forEach(function (el) { var k = el.getAttribute('data-k');
   el.addEventListener('input', function () { st[k] = k === 'phone' ? fullTel(el.value) : el.value.trim(); save(); passVal(k, false); passState(); var f = el.closest('.tf-field'); if (f.classList.contains('is-bad') || f.classList.contains('is-ok')) check(el, false); });
   el.addEventListener('change', function () { passVal(k, true); });
-  el.addEventListener('blur', function () { if (el.value.trim()) check(el, true); if (k === 'phone') tip(true); });
-  if (k === 'phone') el.addEventListener('input', function () { tip(false); });
-  if (k === 'phone' && ccEl) ccEl.addEventListener('change', function () { ccShow(); st.phone = fullTel(el.value); save(); passVal('phone', false); passState(); });
+  el.addEventListener('blur', function () { if (el.value.trim() && !(k === 'phone' && telJa === st.phone && el.closest('.tf-field').classList.contains('is-bad'))) check(el, true); if (k === 'phone') tip(); });
+  if (k === 'phone') el.addEventListener('input', function () { var m = /^(\+|00)\s*(4[139])/.exec(el.value.trim()); if (m && ccEl && ccEl.value !== '+' + m[2]) { ccEl.value = '+' + m[2]; ccShow(); } tip(); });
+  if (k === 'phone' && ccEl) ccEl.addEventListener('change', function () { ccShow(); if (/^(\+|00)\s*4[139]/.test(el.value.trim())) el.value = el.value.trim().replace(/^(\+|00)\s*4[139]\s*/, ''); st.phone = fullTel(el.value); save(); passVal('phone', false); passState(); if (el.value.trim()) check(el, true); tip(); });
   el.addEventListener('keydown', function (e) { if (e.key !== 'Enter') return; var all = $$('.tf-in', el.closest('.tf-pane')), i = all.indexOf(el);
     if (i < all.length - 1 && !RULE[k](el.value.trim())) { e.preventDefault(); all[i + 1].focus(); } });
 });
 $$('.tf-pf', pass).forEach(function (b) { if (b.tagName !== 'BUTTON') return; b.addEventListener('click', function () { var i = +b.getAttribute('data-go'); if (i <= far && cur <= N) go(i, i < cur, !!$('.tf-in', PS[i])); }); });
-/* Telefon ohne Ländervorwahl: nur ein sanfter Hinweis, die Eingabe bleibt unverändert */
-var ph = inp('phone'), phH = document.getElementById('tf-h-phone'), phT0 = phH ? phH.textContent : '';
-function tip(blur) { if (!ph || !phH) return; var v = ph.value.replace(/[\s()\/.-]/g, ''); var on = /^0[1-9]/.test(v) && (blur || v.length >= 5);
-  if (!on && !blur && !phH.classList.contains('tf-tip')) return;
-  phH.classList.toggle('tf-tip', on); var txt = on ? 'Tipp: Schreiben Sie die Ländervorwahl davor, zum Beispiel +43 für Österreich oder +49 für Deutschland.' : phT0; if (phH.textContent !== txt) phH.textContent = txt; }
+/* Unter dem Feld steht immer die vollständige Nummer, unter der wir anrufen */
+var phH = document.getElementById('tf-h-phone'), phT0 = phH ? phH.textContent : '';
+function tip() { if (!phH) return; var ok = st.phone && !RULE.phone(st.phone), txt = ok ? 'Wir rufen Sie an unter ' + st.phone : phT0;
+  phH.classList.toggle('tf-tel-ok', !!ok); if (phH.textContent !== txt) phH.textContent = txt; }
 
 function busy(btn, on) { btn.classList.toggle('is-busy', on); btn.setAttribute('aria-busy', on ? 'true' : 'false'); btn.disabled = !!on; }
 function setErr(id, msg) { var e = document.getElementById(id); e.textContent = msg || ''; e.classList.toggle('on', !!msg); }
@@ -573,7 +582,7 @@ function hideToast() { if (!toast || toast.hidden) return; clearTimeout(toastT);
 if (toast) document.getElementById('tf-reset').addEventListener('click', function () { wipe();
   ALL.forEach(function (k) { st[k] = ''; }); $$('input[type=radio]', panes).forEach(function (r) { r.checked = false; }); TX.forEach(function (k) { inp(k).value = ''; clearBox(inp(k).closest('.tf-field')); });
   $$('.tf-fb', panes).forEach(function (f) { f.classList.remove('on'); }); $$('.tf-go', panes).forEach(function (g) { goLabel(g, 'Weiter'); g.classList.remove('tf-att'); });
-  far = 0; selDay = ''; selTime = ''; if (ccEl) { ccEl.value = '+43'; ccShow(); } hideToast(); if (cur === 0) { ui(); focusPane(0, false); } else go(0, true); ui(); });
+  far = 0; selDay = ''; selTime = ''; if (ccEl) { ccEl.value = ''; ccShow(); } tip(); hideToast(); if (cur === 0) { ui(); focusPane(0, false); } else go(0, true); ui(); });
 panes.addEventListener('change', function () { hideToast(); });
 
 /* ---------- Neu ausfüllen: alle gespeicherten Angaben dieser Sitzung löschen (auch per Link mit ?neu oder #neu) ---------- */
