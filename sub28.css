@@ -1,0 +1,132 @@
+/* sub28.css: Fallstudien und Karriere, zweite Ausbaustufe */
+.fx-lo img{mix-blend-mode:normal}
+/* Kopf der Fallstudie: Text links, Video rechts, Zahlenkette darunter */
+.fx-hero-gl{background:radial-gradient(46% 60% at 78% 34%,rgba(34,110,232,.42),rgba(34,110,232,0) 72%),radial-gradient(40% 40% at 0% 100%,rgba(62,168,208,.16),rgba(62,168,208,0) 70%)!important}
+.u28-kette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:36px;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.12);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 80px -50px rgba(34,110,232,.9)}
+.u28-kette li{padding:20px 20px 18px;background:#0a101b}
+.u28-kette b{display:block;font-size:clamp(26px,2.700vw,38px);line-height:1;letter-spacing:-.045em;font-weight:700;color:#fff;white-space:nowrap}
+.u28-kette span{display:block;margin-top:8px;font-size:14px;line-height:1.3;color:#a9b3c4}
+.u28-kette .z{grid-column:1/-1;background:linear-gradient(135deg,#2f86ff,#1558c9)}
+.u28-kette .z span{color:#e3eeff}
+.fx-hero+.u27-kz{background:linear-gradient(#05080d 64px,#fff 64px)}
+@media(min-width:760px){.u28-kette{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.450fr)}.u28-kette .z{grid-column:auto}}
+@media(min-width:1000px){
+.u28-hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.120fr);column-gap:clamp(36px,4vw,64px);align-items:center}
+.u28-hw>:not(.fx-hero-tx):not(.fx-stage){grid-column:1/-1}
+.u28-hw .fx-hero-tx{margin:0;text-align:left;max-width:none}
+.u28-hw .fx-hero-tx .chip{margin-top:22px}
+.u28-hw .fx-h1{font-size:clamp(38px,3.700vw,56px)!important;line-height:1.04;margin-inline:0;max-width:none;text-align:left}
+.u28-hw .lede{margin:20px 0 0}
+.u28-hw .acts{justify-content:flex-start;margin-top:28px}
+.u28-hw .fx-stage{margin:0;max-width:none;width:100%}
+.u28-hw .fx-fl-e{right:-10px;bottom:-22px}.u28-hw .fx-fl-p{left:auto;right:18px;top:18px}
+.u28-kette{margin-top:56px}}
+/* Vorher und nachher */
+.fx-vs-b{background:radial-gradient(90% 90% at 100% 0%,#4b9bff,rgba(75,155,255,0) 60%),linear-gradient(150deg,#1f6fe6,#0f479f)!important}
+.fx-vs-u{color:#dce9ff!important}.fx-vs-b .fx-vs-x{color:#e6efff!important}
+.u28-kal{display:block;width:100%;max-width:380px;height:auto;margin-top:auto;padding-top:34px}
+.fx-vs-m svg{stroke:#1a66d6}
+.fx-vs-li{background:#e8f0fe;color:#1a66d6}.fx-vs-l .fx-vs-k{color:#1a66d6}
+/* Ausgangslage mit Porträt */
+.u28-po{position:relative;margin:0;border-radius:28px;overflow:hidden;background:#0a101b;border:6px solid #fff;box-shadow:0 0 0 1px #dfe5ee,0 40px 70px -46px rgba(16,40,70,.55)}
+.u28-po img{display:block;width:100%;height:100%;min-height:100%;object-fit:cover;object-position:50% 20%}
+.u28-po figcaption{position:absolute;inset:auto 0 0;padding:70px 22px 20px;font-size:14px;line-height:1.4;color:#d5dce8;background:linear-gradient(rgba(4,7,12,0),rgba(4,7,12,.86))}
+.u28-po figcaption b{display:block;font-size:18px;color:#fff}
+.sec.fx-s .sb-hd:not(.center) .t1#ausgangslage{max-width:20em}
+.u28-al{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+@media(min-width:760px){.u28-al{grid-template-columns:minmax(0,.800fr) minmax(0,1fr)!important}.u28-al .fx-sb{grid-column:1/-1}.u28-al .fx-al-t{align-self:center}
+.u28-al .fx-sb dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.u28-al{grid-template-columns:minmax(0,.900fr) minmax(0,1.150fr) minmax(0,.850fr)!important;gap:36px!important}.u28-al .fx-sb{grid-column:auto}.u28-al .fx-sb dl{grid-template-columns:minmax(0,1fr);gap:12px}}
+/* Zahlenkette als Stufen */
+.u28-tr{margin:clamp(44px,5vw,68px) 0 0}
+.u28-tr ol{display:grid;gap:10px}
+.u28-tr li>div{height:100%;padding:20px 22px;border-radius:22px;background:linear-gradient(180deg,rgba(70,140,255,.2),rgba(70,140,255,.05));box-shadow:inset 0 0 0 1px rgba(130,175,255,.24)}
+.u28-tr ol b{display:block;font-size:clamp(34px,3.500vw,50px);line-height:1;letter-spacing:-.05em;color:#fff;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.u28-tr ol span{display:block;margin-top:9px;font-size:15.500px;line-height:1.3;font-weight:600;color:#e6ecf6}
+.u28-tr ol em{display:block;margin-top:6px;font-style:normal;font-size:13.500px;line-height:1.35;color:#9fb0c9}
+.u28-tr .z>div{background:linear-gradient(160deg,#3f92ff,#1455c6);box-shadow:0 40px 80px -34px rgba(47,134,255,.9)}
+.u28-tr .z em{color:#dce9ff}
+@media(min-width:900px){.u28-tr ol{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.350fr);gap:12px;align-items:end}
+.u28-tr li{height:calc(190px + var(--i)*38px)}
+.u28-tr.rv li>div{transform:translateY(40px);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s;transition-delay:calc(var(--i)*.14s)}
+.u28-tr.rv.in li>div{transform:none;opacity:1}}
+.u28-tr.rv{opacity:1;transform:none}
+.u28-pk{display:grid;gap:26px;margin-top:16px;padding:clamp(22px,3vw,36px);border-radius:26px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.u28-pk-t>b{font-size:clamp(20px,1.800vw,25px);letter-spacing:-.03em;color:#fff}
+.u28-pk-t ul{display:grid;gap:9px;margin-top:16px;font-size:15.500px;color:#c6d0df}
+.u28-pk-t li{display:flex;align-items:center;gap:11px}
+.u28-pk i{display:block;width:16px;height:16px;border-radius:50%;flex:none}
+.u28-pk .k{background:#3f92ff;box-shadow:0 0 0 4px rgba(63,146,255,.25)}.u28-pk .a{background:#9cc8ff}.u28-pk .e{background:rgba(255,255,255,.17)}
+.u28-pk-p{display:flex;flex-wrap:wrap;gap:12px;align-content:center}
+.u28-pk-p i{width:24px;height:24px}.u28-pk-p.gr i{width:36px;height:36px}.u28-pk-p.gr{gap:16px}.u28-pk-p.kl i{width:19px;height:19px}
+@media(min-width:900px){.u28-pk{grid-template-columns:minmax(0,.850fr) minmax(0,1.150fr);align-items:center;gap:48px}}
+/* Kundenstimme */
+.u28-q{display:grid;max-width:none!important;text-align:left!important;border-radius:32px;overflow:hidden;color:#fff;background:radial-gradient(70% 90% at 100% 0%,rgba(47,134,255,.5),rgba(47,134,255,0) 70%),#0a101b;box-shadow:0 50px 100px -60px rgba(16,40,70,.7)}
+.u28-q-p{display:block;width:100%;height:100%;max-height:420px;object-fit:cover;object-position:50% 18%}
+.u28-q>:not(.u28-q-p){margin-inline:clamp(24px,4vw,60px)!important}
+.u28-q .fx-q-m{margin-top:32px!important;color:#5ea6ff!important;background:none;-webkit-text-fill-color:#5ea6ff;text-align:left}
+.u28-q blockquote p{color:#fff!important;font-size:clamp(20px,2.050vw,30px)!important;line-height:1.36!important;text-align:left}
+.u28-q figcaption{justify-content:flex-start!important;margin-block:28px 36px!important;color:#b9c4d6!important;text-align:left}
+.u28-q figcaption b{color:#fff!important}
+.u28-q figcaption>img{display:none}
+.u28-q .fx-q-lo{margin-left:auto;padding:10px 14px;border:0!important;border-radius:14px;background:#fff}
+@media(min-width:860px){.u28-q{grid-template-columns:minmax(0,.720fr) minmax(0,1.280fr);grid-template-rows:1fr auto auto 1fr}.u28-q-p{grid-row:1/-1;max-height:none;position:relative;min-height:480px;height:0;min-width:100%}.u28-q>:not(.u28-q-p){grid-column:2}.u28-q .fx-q-m{align-self:end}}
+/* Karriere: Stellen als Fotokarten */
+.u28-st.krx-st{--krx-t:var(--ink);--krx-m:var(--ink2)}
+.u28-st .krx-feat{--krx-t:#fff;--krx-m:#b4bfd0;color:#fff}
+.u28-st .krx-filter button{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #dbe2ec}
+.u28-st .krx-filter button[aria-pressed="true"]{background:#1a66d6;color:#fff;box-shadow:none}
+.u28-st .krx-list{display:grid;gap:22px}
+@media(min-width:680px){.u28-st .krx-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.u28-st .krx-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.u28-jk.krx-row{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:6px solid #fff;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #dbe2ec,0 34px 60px -46px rgba(16,40,70,.6)}
+.u28-jk.krx-row[hidden]{display:none}
+.u28-jk figure{position:relative;margin:0;border-radius:22px;overflow:hidden}
+.u28-jk figure img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover}
+.u28-jk figure span{position:absolute;left:12px;bottom:12px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.94);font-size:13px;font-weight:700;color:#12305c}
+.u28-jk-x{display:flex;flex-direction:column;flex:1;padding:20px 18px 18px}
+.u28-jk h4{font-size:21px;line-height:1.2;letter-spacing:-.03em}.u28-jk h4 a{color:var(--ink)!important}
+.u28-jk p{margin-top:9px;font-size:15.500px;line-height:1.5;color:var(--ink2)}
+.u28-jk .u28-jk-g{margin-top:auto;padding-top:18px}
+.u28-jk-g b{display:block;font-size:31px;line-height:1;letter-spacing:-.045em;color:#1a66d6;font-weight:700}
+.u28-jk-g small{display:block;margin-top:7px;font-size:14px;color:var(--ink2)}
+.u28-jk-m{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.u28-jk-m span{padding:6px 10px;border-radius:9px;background:#eef2f8;font-size:13px;font-weight:600;color:#3c4a60}
+.u28-jk-a{display:flex;align-items:center;gap:16px;margin-top:18px}
+.u28-jk-a .pill{flex:1;width:auto;margin:0;justify-content:center}
+.u28-st .krx-lnk{color:#1a66d6}.u28-st .krx-feat .krx-lnk{color:#8fc0ff}
+.u28-st .krx-note{color:var(--ink2)}.u28-st .krx-more{color:var(--ink)}
+.u28-st .krx-init{background:linear-gradient(120deg,#0b1424,#12305c);color:#fff}.u28-st .krx-init b{color:#fff}.u28-st .krx-init span{color:#c0cbdb}
+/* Karriere: Vorteile als Fotokacheln */
+.u28-vt{display:grid;gap:16px;margin-top:clamp(32px,4vw,52px)}
+.u28-v{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:200px;padding:24px;border-radius:26px;overflow:hidden;background:#f2f5fa;isolation:isolate}
+.u28-v h3{font-size:20px;line-height:1.2;letter-spacing:-.03em;color:var(--ink)}.u28-v p{margin-top:8px;font-size:15.500px;line-height:1.5;color:var(--ink2)}
+.u28-v.f{min-height:300px;justify-content:flex-end;background:#0a101b}
+.u28-v.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.u28-v.f::after{content:"";position:absolute;inset:25% 0 0;z-index:-1;background:linear-gradient(rgba(4,7,12,0),rgba(4,7,12,.9))}
+.u28-v.f h3,.u28-v.bl h3{color:#fff}.u28-v.f p{color:#dbe2ec}
+.u28-v.bl{background:radial-gradient(90% 90% at 100% 0,#4b9bff,rgba(75,155,255,0) 60%),linear-gradient(150deg,#1f6fe6,#0f479f)}.u28-v.bl p{color:#e3edff}
+.u28-v.bl>b{font-size:92px;line-height:.8;letter-spacing:-.07em;color:#fff}
+@media(min-width:680px){.u28-vt{grid-template-columns:repeat(2,minmax(0,1fr))}.u28-v.f{grid-column:span 2}}
+@media(min-width:1000px){.u28-vt{grid-template-columns:repeat(4,minmax(0,1fr))}.u28-v.f{min-height:320px}.u28-v.f3{order:0}}
+.krx-c1 .krx-big{margin:0 0 26px}
+/* Stellenseiten: Gehalt */
+.sbkarriere-gk{color:#fff;border:0;outline-color:#dbe2ec;background:radial-gradient(80% 80% at 100% 0,#4b9bff,rgba(75,155,255,0) 60%),linear-gradient(150deg,#1f6fe6,#0f479f)!important}
+.sbkarriere-gk::before{display:none}
+.sbkarriere-gk .sbkarriere-gk-t,.sbkarriere-gk li small{color:#dce9ff}
+.sbkarriere-gk li{border-color:rgba(255,255,255,.2)}
+.sbkarriere-gk li b,.sbkarriere-gk li:first-child b{color:#fff!important;background:none!important;-webkit-text-fill-color:#fff}
+.sbkarriere-gk li:first-child b{font-size:clamp(34px,3.600vw,50px)}
+.sbkarriere-gk li span{color:#fff}
+.u28-gb{margin-top:14px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2)}
+.u28-gb>div{height:14px;border-radius:9px;background:rgba(159,240,189,.95);overflow:hidden}.u28-gb>div i{display:block;height:100%;background:#fff;border-radius:9px 0 0 9px}
+.u28-gb p{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:14px}.u28-gb span{display:flex;align-items:center;gap:8px}.u28-gb p i{width:10px;height:10px;border-radius:50%;background:#fff}.u28-gb p .v{background:#9ff0bd}
+@media(prefers-reduced-motion:reduce){.u28-tr.rv li>div{transform:none;opacity:1;transition:none}}
+.u28-q.np{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.u28-q.np>:not(.u28-q-p){grid-column:1}.u28-q.np figcaption>img{display:block}
+.u28-hw .fx-fl{display:none}
+.u28-hw .fx-vn-note{margin-top:18px;max-width:none}
+.fx-s .sb-hd:not(.center),[aria-labelledby="ihr-fall"] .sb-hd,[aria-labelledby="vorteile"] .sb-hd,[aria-labelledby="buero"] .sb-hd,[aria-labelledby="ablauf"] .sb-hd{max-width:none!important}
+.fx-s .sb-hd:not(.center) .t1,[aria-labelledby="ihr-fall"] .t1,[aria-labelledby="vorteile"] .t1,[aria-labelledby="buero"] .t1,[aria-labelledby="ablauf"] .t1{max-width:19em!important}
+.fx-s .sb-hd.center .t1{max-width:17em!important;margin-inline:auto}
+@media(min-width:860px){.u28-q:not(.np){position:relative;min-height:500px}.u28-q-p{position:absolute;left:0;top:0;bottom:0;width:36%;height:100%!important;min-height:0;min-width:0;max-height:none}}
+@media(max-width:1099px){.u28-po.br{aspect-ratio:3/2}}
