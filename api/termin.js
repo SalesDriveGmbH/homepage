@@ -11,6 +11,7 @@
  * Env: GOOGLE_SA_EMAIL, GOOGLE_SA_KEY, GOOGLE_CAL_USER, CLOSE_API_KEY, RESEND_API_KEY,
  *      optional MAIL_FROM, MAIL_REPLY_TO, MAIL_ASSET_BASE, MELDUNG_TO (Standard office@salesdrive.at), NOTIFY_WEBHOOK
  */
+import { telefonPruefen } from './_telefon.js';
 import { buchen } from './_google.js';
 import { bestaetigung, intern, senden } from './_mails.js';
 import { ueberIntranet, intranetBuchen } from './_intranet.js';
@@ -52,9 +53,9 @@ export default async function handler(req, res) {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
   b = b || {};
   const name = String(b.name || '').trim().slice(0, 120), email = String(b.email || '').trim().slice(0, 160);
-  const telefon = String(b.telefon || '').trim().slice(0, 40), firma = String(b.firma || '').trim().slice(0, 160);
+  const tel = telefonPruefen(String(b.telefon || '').slice(0, 40)), telefon = tel.sicher || !tel.nummer ? tel.nummer : tel.nummer + ' (Vorwahl prüfen)', firma = String(b.firma || '').trim().slice(0, 160);
   const start = Date.parse(b.start);
-  if (!name || !MAIL_RX.test(email) || telefon.length < 6 || isNaN(start)) return res.status(400).json({ error: 'fields' });
+  if (!name || !MAIL_RX.test(email) || tel.nummer.replace(/\D/g, '').length < 6 || isNaN(start)) return res.status(400).json({ error: 'fields' });
   if (start < Date.now() + 30 * 60000 || start > Date.now() + 60 * 864e5) return res.status(400).json({ error: 'start' });
 
   /* 1. Close: nur High-Leads buchen */

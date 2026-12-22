@@ -14,6 +14,7 @@
  *   RESEND_API_KEY, MAIL_FROM, MELDUNG_TO: Eingangsbestätigung für Anfragen unter 1 Mio € (siehe api/_mails.js).
  */
 
+import { telefonPruefen } from './_telefon.js';
 import { eingang, intern, senden } from './_mails.js';
 
 export const config = { runtime: 'nodejs' };
@@ -55,11 +56,15 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: false, queued: false, reason: 'no_api_key' });
   }
 
+  // Close rät bei Nummern ohne Vorwahl das Land. Deshalb hier vereinheitlichen und Unklares sichtbar markieren.
+  const tel = telefonPruefen(body.telefon);
+  body.telefon = tel.nummer;
   const fullName = `${body.vorname} ${body.nachname}`.trim();
   if (body.website && !/^https?:\/\//i.test(String(body.website).trim())) body.website = 'https://' + String(body.website).trim();
   // V106: Anfragen unter 2 Mio € Umsatz bekommen keinen Termin. Alexander und Lukas entscheiden, ob sie zurückrufen.
   const pruefen = /^Unter [12] Mio/.test(String(body.umsatz || '')) || /Lead-Qualitaet: low/.test(String(body.anliegen || ''));
   const description = [
+    tel.sicher ? null : `ACHTUNG Telefonnummer ohne eindeutige Vorwahl, bitte vor dem Anruf prüfen: ${body.telefon}`,
     pruefen ? 'Unter 2 Mio: Rückruf entscheiden' : null,
     body.position ? `Position: ${body.position}` : null,
     body.umsatz ? `Jahresumsatz: ${body.umsatz}` : null,
@@ -80,7 +85,7 @@ export default async function handler(req, res) {
         name: fullName,
         title: body.position || null,
         emails: [{ email: body.email, type: 'office' }],
-        phones: [{ phone: body.telefon, type: 'office' }],
+        phones: tel.sicher ? [{ phone: body.telefon, type: 'office' }] : [], // unklare Nummer steht oben in der Beschreibung,
       },
     ],
   };
