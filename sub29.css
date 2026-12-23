@@ -553,7 +553,6 @@ main.sb .mz-side-c{background:var(--s9-pap)!important;color:var(--s9-ink)!import
 main.sb .mz-side-c *:not(.mz-side-b){color:var(--s9-ink)!important}
 main.sb .mz-side-c::before,main.sb .mz-side-c::after{content:none!important}
 main.sb .mz-side-ck li::before{background:none!important}
-main.sb .mz-side-b{background:var(--s9-bl)!important;box-shadow:none!important}
 main.sb .sb-hw-t{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600!important;color:var(--s9-ink)!important}
 main.sb .sb-hw *{color:inherit}
 main.sb .mz-take :is(li,p,b){color:var(--s9-ink)!important}
@@ -688,7 +687,6 @@ main.sb .fx-vs-k{align-content:start!important;justify-content:flex-start!import
 main.sb .mz-au>figure{border:0!important;outline:0!important;border-top:1px solid var(--s9-l)!important;border-radius:0!important;background:none!important;padding:24px 0 0!important}
 main.sb .mz-au>figure img{border-radius:var(--s9-rr)!important}
 main.sb .mz-side-x>em{background:var(--s9-bl)!important;color:#fff!important;font-style:normal!important}
-main.sb .mz-side-b::after{background:var(--s9-bl)!important}
 main.sb .mz-cta{background:var(--s9-nacht)!important;border:0!important;outline:0!important;border-radius:var(--s9-rr)!important}
 main.sb .sbwissenb-chips>li{border:0!important;background:none!important;padding:0!important;border-radius:0!important}
 /* Rechner */
@@ -894,3 +892,16 @@ html body main.sb .mz-side-c :is(.mz-side-x em,.mz-side-x em *){color:#fff!impor
 .fph figcaption{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @media(max-width:900px){main.sb :is(.sb-hero,.krh-hero,.krx-hero)::after{content:""!important;position:absolute!important;z-index:3;pointer-events:none;inset:0 0 auto 0!important;width:auto!important;height:110px!important;background:linear-gradient(rgba(5,8,14,.82),rgba(5,8,14,0))!important;opacity:1!important;transform:none!important}}
 main.sb .sbl-pill.no{color:#3d4654!important}
+/* Seitenleiste Wissen: Foto frei, Text darunter */
+@media(min-width:1001px){
+html body main.sb .mz-side-b::after{content:none!important}
+html body main.sb .mz-side-b img{aspect-ratio:5/4!important;object-position:50% 30%!important;transform:none!important}
+html body main.sb .mz-side-c{transform:none!important}
+html body main.sb .mz-side-x{margin:0!important;padding:18px 16px 16px!important}
+html body main.sb .mz-side-x small{font-size:13px!important;font-weight:500!important;letter-spacing:0!important;white-space:normal;color:var(--s9-mu)!important}
+html body main.sb .mz-side-x b{margin-top:4px!important;font-size:19px!important;line-height:1.22!important;font-weight:600!important}
+html body main.sb .mz-side-x>span{margin-top:8px!important;font-size:14.5px!important;line-height:1.5!important;color:var(--s9-mu)!important}
+html body main.sb .mz-side-ck{display:none!important}
+html body main.sb .mz-side-x>em{margin-top:16px!important;padding:13px 8px!important;font-size:14.5px!important;font-weight:600!important;line-height:1.2!important;box-shadow:none!important;white-space:normal!important}
+html body main.sb .mz-side-x>em svg{display:none!important}
+}
