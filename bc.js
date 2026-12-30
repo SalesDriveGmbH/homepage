@@ -41,7 +41,7 @@
     else if (red >= 3) { cls = 'r'; html = `<p><b>Drei oder mehr rote Felder?</b> Dann wissen Sie jetzt, dass da etwas ist. Liegt es an zu wenigen Gesprächen mit Entscheidern, klären wir im kostenlosen Analysegespräch, ob Telefonakquise das löst.</p>${complete ? '' : `<p class="bc-left">Noch ${18 - answered} ${18 - answered === 1 ? 'Frage' : 'Fragen'} offen.</p>`}`; }
     else if (!complete) html = `<p><b>Noch ${18 - answered} ${18 - answered === 1 ? 'Frage' : 'Fragen'} offen.</b> Die Ampeln füllen sich, sobald alle drei Fragen einer Bruchstelle beantwortet sind.</p>`;
     else if (red > 0) { cls = 'y'; html = `<p><b>${red === 1 ? 'Ein rotes Feld' : 'Zwei rote Felder'}.</b> Das ist eine klare Spur. Schauen Sie dort zuerst hin. Fehlt es an neuen Gesprächen, sprechen Sie mit uns.</p>`; }
-    else if (cnt.g2 > 0) { cls = 'y'; html = '<p><b>Kein rotes Feld.</b> Gelbe Felder sind Stellen, die heute noch halten, aber nicht von selbst. Schauen Sie dort zuerst hin, bevor Ihr Team wächst.</p>'; }
+    else if (cnt.g2 > 0) { cls = 'y'; html = '<p><b>Kein rotes Feld.</b> Bei den gelben Feldern kann es noch gut gehen. Schauen Sie dort zuerst hin, bevor Ihr Team wächst.</p>'; }
     else { cls = 'g'; html = '<p><b>Alles grün.</b> An diesen sechs Stellen ist Ihr Vertrieb gut aufgestellt. Ein Blick von außen lohnt sich trotzdem, bevor Sie in Wachstum investieren.</p>'; }
     if (html !== lastMsg) { msg.innerHTML = html; lastMsg = html; }
     msg.dataset.c = cls;
