@@ -1103,3 +1103,35 @@ main.sb .sb-bt-t .sb-il+p,main.sb .sb-il+p{margin-top:22px!important}
 @media(max-width:700px){main.sb .sb-sec .sbr-wk-l.sbr-wk-l :is(.chip,.t1,.t2,h2){text-align:center!important;margin-inline:auto!important}}
 @media(min-width:600px) and (max-width:899px){main .sb-cta .fph img[src*="lukasp"]{object-position:50% 14%!important}}
 @media(min-width:600px) and (max-width:899px){main .sb-cta .fph img[src*="alexq"]{object-position:50% 30%!important}}
+/* ---------- Letzte Reste ohne Karte: jetzt derselbe Rahmen wie auf der Startseite (30.12.2026) ---------- */
+main.sb .sec:not(.dark) :is(.fx-sb,.sbl-tk-i,.sbr-kg-a,.sbr-kg-b,.fm-kc,.fm-pr-c,.fm-np-c),main.sb .sec:not(.dark) .fm-kc.fm-kc-wide,main.sb .sbkarriere-gk,main.sb .sbwissenb-box{background:#fff!important;border:var(--st-b)!important;border-radius:var(--st-r)!important;box-shadow:var(--st-s)!important;padding:26px 28px 28px!important}
+main.sb .fm-kc-g{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important}
+main.sb .sec .fm-kc,main.sb .sec .fm-kc.fm-kc-wide{grid-column:auto!important;margin:0!important;height:auto!important}
+main.sb .fm-kc-t{display:block!important}
+main.sb .fm-kc-t>h3{font-size:22px!important;font-weight:700!important;letter-spacing:-.03em!important;margin:6px 0 4px!important}
+main.sb .fm-kc-t>.fm-kc-s{margin-bottom:12px!important}
+main.sb .fm-pr{gap:22px!important}
+main.sb .fm-np{gap:22px!important}
+main.sb .sbr-gr{border-top-color:#dfe5ec!important}
+main.sb .fm-kont a{border-top-color:#dfe5ec!important}
+/* Zahlen im Verlauf mit feinen Trennern statt Strichen */
+main.sb .fm-sb-k{gap:24px 0!important}
+main.sb .fm-sb-k li{border:0!important;padding:4px 14px!important;text-align:center!important}
+main.sb .fm-sb-k li:nth-child(even){border-left:1px solid #e3e6eb!important}
+main.sb .fm-sb-k b{font-weight:700!important;letter-spacing:-.045em!important;background:linear-gradient(100deg,#0e1a24,#1d6f9f)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+main.sb :is(.fm-split-t,.fm-rg-h,.fm-sb-l,.fm-stg-x) :is(.t1,.t2,h2){font-weight:700!important;letter-spacing:-.045em!important;font-size:clamp(32px,3.75vw,54px)!important;line-height:1.06!important}
+main.sb :is(.u28-tr,.u28-kette) .z b,main.sb .u28-kette li:last-child b{color:#34d17a!important}
+@media(max-width:700px){main.sb .fm-kc-g{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}main.sb .sec:not(.dark) :is(.fx-sb,.sbl-tk-i,.sbr-kg-a,.sbr-kg-b,.fm-kc,.fm-pr-c,.fm-np-c),main.sb .sec:not(.dark) .fm-kc.fm-kc-wide,main.sb .sbkarriere-gk,main.sb .sbwissenb-box{padding:20px!important}}
+/* Zahlen auf Dunkel: feine Trenner dazwischen, mittig, wie in der Zahlenleiste vorne */
+main.sb .fm-zl{gap:36px 0!important}
+main.sb .fm-z,main.sb .u28-tr li>div,main.sb .u28-tr .z>div,main.sb .u28-kette li,main.sb .fx-er ul li{border-top:0!important;text-align:center!important;padding:4px 14px!important}
+main.sb .fm-z b,main.sb .u28-tr ol b,main.sb .u28-kette b,main.sb .fx-er ul b{font-weight:700!important;letter-spacing:-.045em!important}
+main.sb .fm-z .stars{margin-inline:auto!important}
+main.sb :is(.u28-tr ol,.u28-kette,.fx-er ul){column-gap:0!important}
+@media(min-width:701px){main.sb .fm-z:not(:nth-child(4n+1)),main.sb :is(.u28-tr ol,.u28-kette,.fx-er ul)>li+li{border-left:1px solid rgba(255,255,255,.14)!important}}
+main.sb .sbr-kg{align-items:stretch!important}
+@media(min-width:900px){main.sb .fm-zl{display:flex!important;flex-wrap:wrap!important;justify-content:center!important}main.sb .fm-z{flex:0 0 25%!important}main.sb .fm-z:nth-child(5){border-left:0!important}}
+@media(max-width:700px){main.sb .u28-tr ol{display:grid!important;row-gap:22px!important}main.sb .fx-er ul{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:14px!important}main.sb .fx-er ul li{display:block!important;padding:4px 6px!important}main.sb .fx-er ul :is(b,span){display:block!important}main.sb .fx-er ul b{font-size:24px!important}main.sb .u28-q :is(blockquote,.u28-q-t){margin-top:22px!important}}
+@media(max-width:700px){main.sb .u28-tr ol li+li{margin-top:20px!important}}
+main.sb .krh-btn,main.sb .krh-act .krh-btn{background:var(--st-btn)!important;box-shadow:var(--st-btns)!important;font-weight:700!important}
+main.sb .sbkarriere-ak .sbkarriere-ak-i{background:#fff!important;border:var(--st-b)!important;border-radius:var(--st-r)!important;box-shadow:var(--st-s)!important}
