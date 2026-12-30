@@ -905,3 +905,63 @@ html body main.sb .mz-side-ck{display:none!important}
 html body main.sb .mz-side-x>em{margin-top:16px!important;padding:13px 8px!important;font-size:14.5px!important;font-weight:600!important;line-height:1.2!important;box-shadow:none!important;white-space:normal!important}
 html body main.sb .mz-side-x>em svg{display:none!important}
 }
+/* Stellenkarten: Titel, Text, Gehalt, Eckdaten und Knopf auf gemeinsamen Linien */
+main.sb .u28-jk{background:none!important;border-radius:0!important;overflow:visible!important}
+main.sb .u28-jk figure{border-radius:var(--s9-rr)!important;overflow:hidden!important}
+main.sb .u28-jk figure img{aspect-ratio:3/2!important}
+main.sb .u28-jk figure::after{content:none!important}
+main.sb .u28-jk figure span{position:static!important;display:none!important}
+main.sb .u28-jk-x{padding:20px 0 0!important}
+main.sb .u28-jk h4{font-size:clamp(20px,1.5vw,22px)!important;font-weight:600!important;letter-spacing:-.022em!important;margin:0!important}
+main.sb .u28-jk h4+p{margin-top:8px!important;font-size:16px!important}
+main.sb .u28-jk .u28-jk-g{margin-top:20px!important;padding-top:16px!important;border-top:1px solid var(--s9-l)}
+main.sb .u28-jk-g b{font-size:26px!important;letter-spacing:-.03em!important;line-height:1.1!important}
+main.sb .u28-jk-g small{font-size:14.5px!important;line-height:1.45!important}
+main.sb .u28-jk-m{margin-top:10px!important}
+main.sb .u28-jk-m span{font-size:14.5px!important}
+main.sb .u28-jk-a{margin-top:20px!important;gap:22px!important}
+main.sb .u28-jk-a .pill{flex:none!important;padding-inline:26px!important}
+@media(min-width:701px){
+main.sb .krx-list{row-gap:clamp(48px,5vw,72px)!important;column-gap:clamp(24px,2.6vw,40px)!important}
+main.sb .u28-jk.krx-row:not([hidden]){display:grid!important;grid-template-rows:subgrid;grid-row:span 6;row-gap:0!important}
+main.sb .u28-jk-x{display:grid!important;grid-template-rows:subgrid;grid-row:span 5}
+main.sb .u28-jk-a{align-self:end}
+}
+/* Kundenlogos: gleich schwer, gleich ruhig */
+main.sb .sb-lg ul{align-items:center}
+main.sb .sb-lg li{display:flex!important;align-items:center;justify-content:flex-start!important;padding:10px 0!important;min-height:64px!important}
+main.sb .sb-lg li img{width:auto!important;height:auto!important;max-width:min(112px,100%)!important;max-height:26px!important;object-fit:contain;filter:brightness(0);opacity:.62}
+main.sb .sb-lg li img.m{max-height:34px!important}
+main.sb .sb-lg li img.q{max-height:46px!important}
+main.sb .dark .sb-lg li img{filter:brightness(0) invert(1);opacity:.75}
+/* Zahlen bündig zum Text */
+main.sb :is(.sb-fk-g b,.sb-fs-z b,.u28-jk-g b){font-variant-numeric:proportional-nums!important;margin-left:0!important}
+/* Wissen: Kleinigkeiten */
+main.sb .sbwissena-orte{gap:6px 24px!important}main.sb .sbwissena-orte li{padding:0!important}
+main.sb .mz-take .sb-l-check>li+li::after{top:calc(14px + .34em)!important}
+main.sb .sb-fs-n .go{display:inline-block;margin:8px 0 0!important;padding-left:0!important}
+main.sb .sb-fs-n .go::before{content:""!important;display:block}
+main.sb .sb-prose h3:has(+.sb-zl){margin-bottom:22px!important}
+main.sb .sbwissenb-chips li{color:var(--s9-ink)!important;background:none!important;padding:0!important;box-shadow:none!important}
+main.sb .sbwissena-bars-k{padding-left:0!important}
+main.sb .u28-jk figure{overflow:visible!important;align-self:start}
+main.sb .u28-jk figure img{display:block!important;width:100%!important;height:auto!important;border-radius:var(--s9-rr)!important}
+main.sb .u28-jk-m{gap:2px 18px!important}
+main.sb .u28-jk-m span:not(:last-child)::after{content:none!important}
+@media(max-width:700px){main.sb .krx-list{row-gap:52px!important}}
+main.sb .krx-more{margin-bottom:0!important;font-size:clamp(20px,1.7vw,25px)!important;font-weight:600!important;letter-spacing:-.018em}
+main.sb .sb-lg ul{padding:0!important}
+main.sb .sb-lg li img[src*="eventum"]{filter:grayscale(1) brightness(.75)!important;opacity:.85}
+main.sb .sb-q>footer,main.sb .sb-q footer{color:var(--s9-mu)!important}main.sb .dark .sb-q footer{color:rgba(255,255,255,.72)!important}
+main.sb .fm-live small{color:var(--s9-mu)!important}
+@media(min-width:701px){main.sb .u28-jk.krx-row:not([hidden]),main.sb .u28-jk-x{grid-template-columns:minmax(0,1fr)!important}
+main.sb .u28-jk.krx-row:not([hidden]){align-items:start!important}main.sb .u28-jk-x{row-gap:0!important;align-items:start}}
+main.sb .sb-lg ul{margin-inline:0!important}
+main.sb .sb-il,main.sb .sbr-recht .sb-il{padding-inline:0!important}
+main.sb .sb-lg li,main.sb .sb-lg ul{overflow:visible!important}
+html body main.sb li.me small{color:rgba(255,255,255,.85)!important}
+html body main.sb .fm-live small{color:rgba(255,255,255,.72)!important}
+main.sb .sbwissenb-chips{gap:6px 24px!important}
+@media(min-width:701px){main.sb .krx-list{grid-auto-rows:auto!important;align-content:start!important}}
+@media(min-width:701px){main.sb .krx-list{row-gap:0!important}main.sb .u28-jk-a{padding-bottom:clamp(48px,5vw,72px)}main.sb .krx-list{margin-bottom:calc(clamp(48px,5vw,72px)*-.4)!important}}
+main.sb .u28-jk h4+p{text-wrap:pretty}
