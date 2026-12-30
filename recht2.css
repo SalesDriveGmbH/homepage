@@ -94,3 +94,13 @@ main.rc-v2 .rc-pr-g em{color:var(--ink2)}
 .rc-v2 .rc-main{padding-top:clamp(28px,3vw,44px)}
 @media(max-width:900px){.rc-v2 .rc-hv{display:none}}
 @media(max-width:640px){.rc-v2 .rc-hero{padding:calc(var(--ln) + 16px) 0 24px}.rc-v2 .rc-ht h1{font-size:30px}.rc-v2 .rc-ht .lede{font-size:16px}}
+
+/* Handschrift der Startseite (30.12.2026) */
+main.rc-v2 .rc-pruef{text-align:center}
+main.rc-v2 .rc-pruef .t1{font-size:clamp(32px,4.45vw,64px)!important;font-weight:700!important;letter-spacing:-.045em!important;margin-inline:auto!important;text-align:center!important}
+main.rc-v2 .rc-pruef .chip{justify-content:center;text-align:center;margin-inline:auto}
+main.rc-v2 .rc-pr-g{text-align:left}
+main.rc-v2 .rc-pr-g a,main.rc-v2 .rc-text{border:1px solid rgba(16,24,40,.09)!important;border-radius:24px!important;box-shadow:0 0 0 5px rgba(16,24,40,.03),inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(16,24,40,.05),0 22px 44px -28px rgba(16,24,40,.28)!important}
+main.rc-v2 .rc-ht h1{font-weight:700;letter-spacing:-.045em}
+main.rc-v2 .rc-main{background:radial-gradient(60% 900px at 0 0,rgba(62,168,208,.1),rgba(62,168,208,0) 70%),#f3f6f9}
+main.rc-v2 .rc-kn,main.rc-v2 .rc-s :is(.rc-n,.rc-nr){color:#1a74aa}

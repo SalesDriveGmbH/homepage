@@ -17,7 +17,7 @@
 
 export const config = { runtime: 'nodejs' };
 
-const ANGEBOTE = ['Sales Due Diligence', 'Sales Sparring', 'Externer Vertriebsleiter'];
+const ANGEBOTE = ['Sales Due Diligence', 'Sales Sparring', 'Externer Vertriebsleiter', 'Bruchstellen-Check'];
 const MAIL_RX = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/;
 const MAX_FELDER = 25;
 const MAX_KEY = 80;
